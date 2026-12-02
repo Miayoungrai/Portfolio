@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Support Triage Copilot | Mia's Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#0a0a0a;--white:#f5f2ee;--accent:#ff4d1c;--accent2:#ffe14d;
+    --mid:#1c1c1c;--muted:#555;--border:#2a2a2a;
+    --blue:#3d9bff;--blue-soft:rgba(61,155,255,0.12);--blue-dim:rgba(61,155,255,0.25);
+    --green:#3ddc97;--amber:#ffb84d;--red:#ff5c5c;
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--black);color:var(--white);font-family:'DM Sans',sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden;cursor:none;}
+  a,button{cursor:none;}
+  .cursor{width:12px;height:12px;background:var(--blue);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .3s,height .3s;}
+  .cursor-ring{width:36px;height:36px;border:1.5px solid var(--blue);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:transform .15s ease-out,width .3s,height .3s;}
+
+  /* NAV */
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:24px 48px;background:rgba(10,10,10,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);}
+  .nav-logo{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:2px;color:var(--white);text-decoration:none;}
+  .nav-logo span{color:var(--accent);}
+  .nav-back{display:flex;align-items:center;gap:10px;font-family:'Syne',sans-serif;font-size:.75rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .2s;}
+  .nav-back:hover{color:var(--blue);}
+  .nav-back::before{content:'←';transition:transform .2s;}
+  .nav-back:hover::before{transform:translateX(-4px);}
+
+  /* HERO */
+  .cs-hero{min-height:80vh;display:flex;flex-direction:column;justify-content:flex-end;padding:140px 48px 80px;position:relative;overflow:hidden;}
+  .cs-hero-bg{position:absolute;inset:0;background:linear-gradient(150deg,#050b14 0%,#0a1a2e 45%,#050b14 100%);}
+  .orb1{position:absolute;width:700px;height:700px;background:var(--blue);opacity:.07;filter:blur(110px);border-radius:50%;top:-200px;right:-200px;pointer-events:none;}
+  .orb2{position:absolute;width:400px;height:400px;background:#ffe14d;opacity:.03;filter:blur(90px);border-radius:50%;bottom:0;left:10%;pointer-events:none;}
+  .cs-hero-content{position:relative;z-index:1;}
+  .cs-eyebrow{font-family:'Syne',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--blue);margin-bottom:20px;opacity:0;animation:fadeUp .7s .2s forwards;}
+  .cs-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(56px,9vw,120px);line-height:.92;letter-spacing:-1px;margin-bottom:28px;opacity:0;animation:fadeUp .7s .4s forwards;}
+  .cs-title span{color:var(--blue);}
+  .cs-summary{max-width:640px;font-size:1.1rem;color:rgba(245,242,238,.65);font-weight:300;font-style:italic;margin-bottom:48px;opacity:0;animation:fadeUp .7s .6s forwards;}
+  .cs-meta{display:flex;gap:48px;flex-wrap:wrap;opacity:0;animation:fadeUp .7s .8s forwards;}
+  .cs-meta-label{font-family:'Syne',sans-serif;font-size:.62rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:4px;}
+  .cs-meta-value{font-family:'Syne',sans-serif;font-size:.9rem;font-weight:600;color:var(--white);}
+
+  /* BODY */
+  .cs-body{max-width:960px;margin:0 auto;padding:100px 48px;}
+  .cs-section{margin-bottom:96px;}
+  .cs-section-label{font-family:'Syne',sans-serif;font-size:.65rem;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--blue);margin-bottom:12px;}
+  .cs-section-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(32px,4vw,52px);line-height:1;letter-spacing:-.5px;margin-bottom:32px;}
+  .cs-sub-title{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:.5px;margin:48px 0 16px;}
+  .cs-text{font-size:1.05rem;color:rgba(245,242,238,.75);line-height:1.85;margin-bottom:24px;font-weight:300;}
+  .cs-text strong{color:var(--white);font-weight:600;}
+  .cs-divider{width:48px;height:3px;background:var(--blue);margin:32px 0;}
+  .cs-quote{border-left:3px solid var(--blue);padding:24px 32px;margin:40px 0;background:var(--mid);}
+  .cs-quote p{font-size:1.15rem;font-style:italic;font-weight:300;color:rgba(245,242,238,.8);line-height:1.7;margin-bottom:12px;}
+  .cs-quote cite{font-family:'Syne',sans-serif;font-size:.7rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);font-style:normal;}
+  .cs-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin:40px 0;}
+  .cs-card{background:var(--mid);padding:32px;border-top:3px solid var(--border);transition:border-color .3s;}
+  .cs-card:hover{border-color:var(--blue);}
+  .cs-card-num{font-family:'Bebas Neue',sans-serif;font-size:2.8rem;color:var(--blue);line-height:1;margin-bottom:8px;}
+  .cs-card-label{font-family:'Syne',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--white);margin-bottom:12px;}
+  .cs-card-desc{font-size:.88rem;color:rgba(245,242,238,.6);line-height:1.6;}
+  .cs-process{display:flex;flex-direction:column;gap:2px;margin:40px 0;}
+  .cs-step{display:grid;grid-template-columns:80px 1fr;background:var(--mid);padding:32px;gap:24px;align-items:start;transition:background .3s;}
+  .cs-step:hover{background:#232323;}
+  .cs-step-num{font-family:'Bebas Neue',sans-serif;font-size:2.4rem;color:var(--border);line-height:1;}
+  .cs-step-title{font-family:'Syne',sans-serif;font-size:.85rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--white);margin-bottom:8px;}
+  .cs-step-desc{font-size:.92rem;color:rgba(245,242,238,.6);line-height:1.65;}
+  .cs-results{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;margin:40px 0;}
+  .cs-result{background:var(--mid);padding:40px;border-bottom:3px solid transparent;transition:border-color .3s;}
+  .cs-result:hover{border-color:var(--accent2);}
+  .cs-result-num{font-family:'Bebas Neue',sans-serif;font-size:2.6rem;color:var(--accent2);line-height:1;margin-bottom:8px;}
+  .cs-result-title{font-family:'Syne',sans-serif;font-size:.75rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--white);margin-bottom:10px;}
+  .cs-result-desc{font-size:.88rem;color:var(--muted);line-height:1.6;}
+  .cs-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px;}
+  .cs-tag{padding:6px 16px;border:1px solid var(--border);font-family:'Syne',sans-serif;font-size:.7rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--muted);}
+  .cs-list{list-style:none;display:flex;flex-direction:column;gap:10px;margin:0 0 24px;}
+  .cs-list li{font-size:1rem;color:rgba(245,242,238,.7);line-height:1.6;padding-left:18px;position:relative;font-weight:300;}
+  .cs-list li::before{content:'▸';position:absolute;left:0;color:var(--blue);font-size:.75rem;top:3px;}
+  .cs-list li strong{color:var(--white);font-weight:600;}
+
+  /* BEFORE / AFTER FLOW */
+  .ba-wrap{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin:40px 0;}
+  .ba-col{background:var(--mid);padding:32px;}
+  .ba-col.after{border-top:3px solid var(--blue);}
+  .ba-col.before{border-top:3px solid var(--border);}
+  .ba-label{font-family:'Syne',sans-serif;font-size:.65rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:16px;}
+  .ba-col.after .ba-label{color:var(--blue);}
+  .ba-col.before .ba-label{color:var(--muted);}
+  .ba-steps{list-style:none;display:flex;flex-direction:column;gap:10px;counter-reset:ba;}
+  .ba-steps li{counter-increment:ba;font-size:.9rem;color:rgba(245,242,238,.65);line-height:1.5;padding-left:34px;position:relative;}
+  .ba-steps li::before{content:counter(ba);position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;border:1px solid var(--border);font-family:'Bebas Neue',sans-serif;font-size:.85rem;display:flex;align-items:center;justify-content:center;color:var(--muted);}
+  .ba-col.after .ba-steps li::before{border-color:var(--blue-dim);color:var(--blue);}
+
+  /* TABLES */
+  .cs-table-wrap{background:var(--mid);margin:40px 0;overflow-x:auto;}
+  .cs-table{width:100%;border-collapse:collapse;min-width:560px;}
+  .cs-table th{font-family:'Syne',sans-serif;font-size:.62rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--blue);text-align:left;padding:16px 20px;border-bottom:1px solid var(--border);}
+  .cs-table td{font-size:.88rem;color:rgba(245,242,238,.65);padding:14px 20px;border-bottom:1px solid #222;line-height:1.5;vertical-align:top;}
+  .cs-table tr:last-child td{border-bottom:none;}
+  .cs-table td:first-child{font-family:'Syne',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--white);white-space:nowrap;}
+  .cs-table td.bad{color:rgba(255,92,92,.85);}
+  .cs-table td.good{color:rgba(61,220,151,.9);}
+  .cs-table code{font-size:.82rem;background:#111;border:1px solid var(--border);padding:1px 6px;border-radius:3px;color:var(--blue);}
+
+  /* CODE */
+  .cs-code{background:#0d1117;border:1px solid var(--border);border-left:3px solid var(--blue);padding:24px 28px;margin:32px 0;overflow-x:auto;}
+  .cs-code-label{font-family:'Syne',sans-serif;font-size:.6rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--blue);margin-bottom:14px;}
+  .cs-code pre{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:.82rem;line-height:1.7;color:rgba(245,242,238,.8);white-space:pre-wrap;}
+
+  /* CALLOUT */
+  .cs-callout{background:rgba(61,155,255,.05);border:1.5px solid rgba(61,155,255,.25);padding:32px;margin:40px 0;}
+  .cs-callout-label{font-family:'Syne',sans-serif;font-size:.7rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--blue);margin-bottom:12px;}
+  .cs-callout p{font-size:.98rem;color:rgba(245,242,238,.7);line-height:1.75;}
+  .cs-callout p strong{color:var(--white);}
+
+  /* COPILOT PANEL DEMO */
+  .cp-wrap{background:var(--mid);padding:36px;margin:40px 0;}
+  .cp-label{font-family:'Syne',sans-serif;font-size:.65rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:20px;}
+  .cp-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px;}
+  .cp-tab{font-family:'Syne',sans-serif;font-size:.68rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);background:transparent;border:1px solid var(--border);padding:10px 18px;transition:color .2s,border-color .2s,background .2s;}
+  .cp-tab:hover{color:var(--white);border-color:var(--muted);}
+  .cp-tab.on{color:var(--black);background:var(--blue);border-color:var(--blue);}
+  .cp-stage{display:grid;grid-template-columns:1fr 340px;gap:2px;background:#111;border:1px solid #222;min-height:520px;}
+  .cp-case{padding:20px 22px;display:flex;flex-direction:column;gap:14px;}
+  .cp-case-head{border-bottom:1px solid #222;padding-bottom:12px;}
+  .cp-case-no{font-family:'Syne',sans-serif;font-size:.55rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);}
+  .cp-case-subj{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;line-height:1.1;margin-top:2px;}
+  .cp-case-meta{display:flex;gap:14px;flex-wrap:wrap;margin-top:6px;font-family:'Syne',sans-serif;font-size:.58rem;letter-spacing:1px;text-transform:uppercase;color:var(--muted);}
+  .cp-case-meta b{color:rgba(245,242,238,.7);font-weight:700;}
+  .cp-msg{background:#161616;border:1px solid #222;border-radius:4px;padding:10px 12px;}
+  .cp-msg.bot{opacity:.6;}
+  .cp-msg-from{font-family:'Syne',sans-serif;font-size:.55rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--blue);margin-bottom:3px;}
+  .cp-msg p{font-size:.8rem;color:rgba(245,242,238,.7);line-height:1.5;}
+  .cp-composer{margin-top:auto;border:1px dashed #2a2a2a;border-radius:4px;padding:10px 12px;min-height:84px;}
+  .cp-composer-label{font-family:'Syne',sans-serif;font-size:.55rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:4px;}
+  .cp-composer p{font-size:.8rem;color:rgba(245,242,238,.8);line-height:1.5;}
+  .cp-composer p.empty{color:#444;font-style:italic;}
+  .cp-panel{background:#0b1320;border-left:1px solid #1c2a40;padding:18px;display:flex;flex-direction:column;gap:14px;}
+  .cp-panel-head{display:flex;align-items:center;justify-content:space-between;}
+  .cp-panel-title{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:2px;color:var(--blue);}
+  .cp-panel-tag{font-family:'Syne',sans-serif;font-size:.5rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);border:1px solid #1c2a40;padding:2px 7px;border-radius:10px;}
+  .cp-pills{display:flex;gap:8px;flex-wrap:wrap;}
+  .cp-pill{display:inline-flex;align-items:center;gap:6px;font-family:'Syne',sans-serif;font-size:.6rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:5px 11px;border-radius:12px;border:1px solid;}
+  .cp-pill::before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor;}
+  .cp-pill.calm{color:var(--blue);border-color:rgba(61,155,255,.35);background:rgba(61,155,255,.08);}
+  .cp-pill.frustrated{color:var(--amber);border-color:rgba(255,184,77,.35);background:rgba(255,184,77,.08);}
+  .cp-pill.urgent{color:var(--red);border-color:rgba(255,92,92,.4);background:rgba(255,92,92,.08);}
+  .cp-pill.high{color:var(--green);border-color:rgba(61,220,151,.35);background:rgba(61,220,151,.08);}
+  .cp-pill.low{color:var(--red);border-color:rgba(255,92,92,.4);background:rgba(255,92,92,.08);}
+  .cp-block-label{font-family:'Syne',sans-serif;font-size:.52rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:5px;}
+  .cp-summary{list-style:none;display:flex;flex-direction:column;gap:4px;}
+  .cp-summary li{font-size:.78rem;color:rgba(245,242,238,.75);line-height:1.45;padding-left:12px;position:relative;}
+  .cp-summary li::before{content:'';position:absolute;left:0;top:7px;width:4px;height:4px;border-radius:50%;background:var(--blue);}
+  .cp-reply{background:#0f1a2c;border:1px solid #1c2a40;border-radius:4px;padding:11px 12px;}
+  .cp-reply p{font-size:.78rem;color:rgba(245,242,238,.85);line-height:1.55;}
+  .cp-tone{font-family:'Syne',sans-serif;font-size:.52rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--red);margin-bottom:6px;}
+  .cp-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;}
+  .cp-btn{font-family:'Syne',sans-serif;font-size:.55rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:7px 11px;border-radius:3px;border:1px solid #1c2a40;background:transparent;color:rgba(245,242,238,.7);transition:background .2s,color .2s,border-color .2s;}
+  .cp-btn:hover{border-color:var(--blue);color:var(--blue);}
+  .cp-btn.primary{background:var(--blue);border-color:var(--blue);color:#06101d;}
+  .cp-btn.primary:hover{background:#6db5ff;color:#06101d;}
+  .cp-cite{background:transparent;border:none;text-align:left;padding:0;font-family:'Syne',sans-serif;font-size:.62rem;font-weight:600;letter-spacing:.5px;color:var(--blue);text-decoration:underline;text-underline-offset:3px;}
+  .cp-cite-body{margin-top:8px;border-left:2px solid var(--blue);padding:8px 10px;background:rgba(61,155,255,.06);font-size:.74rem;font-style:italic;color:rgba(245,242,238,.75);line-height:1.5;display:none;}
+  .cp-cite-body.open{display:block;}
+  .cp-nodraft{background:rgba(255,92,92,.06);border:1px dashed rgba(255,92,92,.35);border-radius:4px;padding:12px;}
+  .cp-nodraft strong{display:block;font-family:'Syne',sans-serif;font-size:.62rem;letter-spacing:1px;text-transform:uppercase;color:var(--red);margin-bottom:5px;}
+  .cp-nodraft p{font-size:.76rem;color:rgba(245,242,238,.7);line-height:1.5;}
+  .cp-banner{background:rgba(255,92,92,.1);border:1px solid rgba(255,92,92,.4);border-radius:4px;padding:12px;}
+  .cp-banner p{font-size:.76rem;color:rgba(245,242,238,.85);line-height:1.5;margin-bottom:10px;}
+  .cp-banner .cp-btn{border-color:var(--red);background:var(--red);color:#1a0505;}
+  .cp-banner.done{background:rgba(61,220,151,.08);border-color:rgba(61,220,151,.4);}
+  .cp-banner.done p{margin-bottom:0;color:var(--green);}
+  .cp-note{font-size:.82rem;color:var(--muted);margin-top:16px;line-height:1.6;font-style:italic;}
+
+  /* NEXT / FOOTER */
+  .cs-next{border-top:1px solid var(--border);padding:60px 48px;display:flex;align-items:center;justify-content:space-between;background:var(--mid);}
+  .cs-next-label{font-family:'Syne',sans-serif;font-size:.65rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:8px;}
+  .cs-next-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(28px,4vw,48px);color:var(--white);}
+  .cs-next-link{font-family:'Syne',sans-serif;font-size:.75rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent);text-decoration:none;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--accent);padding-bottom:2px;}
+  .cs-next-link::after{content:'→';transition:transform .2s;}
+  .cs-next-link:hover::after{transform:translateX(4px);}
+  footer{padding:28px 48px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+  .footer-copy{font-family:'Syne',sans-serif;font-size:.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--border);}
+  .footer-logo{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;letter-spacing:3px;color:var(--border);text-decoration:none;}
+  .footer-logo span{color:var(--accent);}
+
+  @keyframes fadeUp{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);}}
+  .reveal{opacity:0;transform:translateY(32px);transition:opacity .65s ease,transform .65s ease;}
+  .reveal.visible{opacity:1;transform:translateY(0);}
+
+  @media(max-width:768px){
+    nav{padding:20px 24px;}
+    .cs-hero{padding:120px 24px 60px;}
+    .cs-body{padding:60px 24px;}
+    .cs-cards,.cs-results,.ba-wrap{grid-template-columns:1fr;}
+    .cs-meta{gap:24px;}
+    .cs-step{grid-template-columns:48px 1fr;padding:24px;}
+    .cp-wrap{padding:20px;}
+    .cp-stage{grid-template-columns:1fr;}
+    .cp-panel{border-left:none;border-top:1px solid #1c2a40;}
+    .cs-next{flex-direction:column;gap:24px;align-items:flex-start;padding:40px 24px;}
+    footer{flex-direction:column;gap:16px;padding:24px;}
+  }
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav>
+  <a href="index.html" class="nav-logo">MIA<span>.</span></a>
+  <a href="index.html#case-studies" class="nav-back">Back to Work</a>
+</nav>
+
+<div class="cs-hero">
+  <div class="cs-hero-bg"></div>
+  <div class="orb1"></div><div class="orb2"></div>
+  <div class="cs-hero-content">
+    <div class="cs-eyebrow">Case Study 04 · AI Product Design · 2026</div>
+    <h1 class="cs-title">AI Support<br><span>Triage Copilot</span></h1>
+    <p class="cs-summary">Designing a human-in-the-loop AI assistant inside a CRM that drafts policy-grounded replies, shows how confident it is, and escalates anything it cannot verify.</p>
+    <div class="cs-meta">
+      <div><div class="cs-meta-label">Role</div><div class="cs-meta-value">Product Designer · Prompt Engineer · Salesforce Admin</div></div>
+      <div><div class="cs-meta-label">Type</div><div class="cs-meta-value">Solo Concept Project</div></div>
+      <div><div class="cs-meta-label">Platform</div><div class="cs-meta-value">Salesforce Service Cloud</div></div>
+      <div><div class="cs-meta-label">Tools</div><div class="cs-meta-value">Figma · Flow · Prompt Builder · Python</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="cs-body">
+
+  <!-- 01 PROBLEM -->
+  <div class="cs-section reveal">
+    <div class="cs-section-label">01: Problem & Goals</div>
+    <h2 class="cs-section-title">Fast Drafts Are Easy.<br>Trusted Drafts Are Not.</h2>
+    <div class="cs-divider"></div>
+    <p class="cs-text">Support agents lose much of their day to work that is not solving the customer's problem. They jump between the case, the email thread, and the knowledge base, reread long conversations, and draft replies from scratch. When a customer is already frustrated, that overhead is exactly what lets response times slip.</p>
+    <p class="cs-text">AI drafting looks like the obvious fix, but it creates a second problem: <strong>trust</strong>. A fluent draft that quietly invents a policy, promises a refund, or denies an exception is worse than no draft at all. Agents under time pressure skim and send, so the design has to make the AI's limits obvious.</p>
+    <div class="cs-quote">
+      <p>How might an AI assistant speed up ticket resolution while making it very hard for an agent to mistake a guess for approved policy?</p>
+      <cite>Design question</cite>
+    </div>
+    <div class="ba-wrap reveal">
+      <div class="ba-col before">
+        <div class="ba-label">Before</div>
+        <ol class="ba-steps">
+          <li>Open the case and scroll the whole thread</li>
+          <li>Switch tabs to search the knowledge base</li>
+          <li>Interpret the policy against the customer's situation</li>
+          <li>Draft the reply by hand</li>
+          <li>Hope nothing was missed or misread</li>
+        </ol>
+      </div>
+      <div class="ba-col after">
+        <div class="ba-label">After</div>
+        <ol class="ba-steps">
+          <li>Open the case; the Copilot has already read the thread</li>
+          <li>It matches the approved policy for the customer's tier</li>
+          <li>It scores its own confidence and cites the policy sentence</li>
+          <li>Agent reviews and edits a cited draft, or</li>
+          <li>The case is flagged for a manager when policy is silent</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- 02 STRATEGY -->
+  <div class="cs-section reveal">
+    <div class="cs-section-label">02: AI UX Strategy & Guardrails</div>
+    <h2 class="cs-section-title">Where AI Helps,<br>Where Humans Decide</h2>
+    <div class="cs-divider"></div>
+    <p class="cs-text">I started by drawing a line. The Copilot drafts <strong>within approved policy</strong>. It never grants, denies, or invents anything outside it. Three interface decisions follow from that rule.</p>
+    <div class="cs-cards">
+      <div class="cs-card"><div class="cs-card-num">01</div><div class="cs-card-label">Explainability</div><div class="cs-card-desc">Every draft cites the exact policy sentence it used, so an agent can verify it in one click instead of taking it on faith.</div></div>
+      <div class="cs-card"><div class="cs-card-num">02</div><div class="cs-card-label">Confidence Scoring</div><div class="cs-card-desc">A High, Medium, or Low badge tells the agent when to trust the draft. Confidence reflects only whether policy answers the issue, not how fluent the text sounds.</div></div>
+      <div class="cs-card"><div class="cs-card-num">03</div><div class="cs-card-label">Honest Fallback</div><div class="cs-card-desc">When policy is silent, the panel shows no draft, a plain explanation, and an escalation prompt. No draft is better than a wrong draft.</div></div>
+    </div>
+    <p class="cs-text">I also designed for <strong>frictionless editing</strong>: Insert, Shorten, and Change Tone buttons let the agent shape the AI's work in place instead of copying and pasting between windows.</p>
+  </div>
+
+  <!-- 03 BEHIND THE SCENES -->
+  <div class="cs-section reveal">
+    <div class="cs-section-label">03: Behind the Scenes</div>
+    <h2 class="cs-section-title">Prompt Engineering<br>& Data Logic</h2>
+    <div class="cs-divider"></div>
+    <p class="cs-text">I built the working logic in a Salesforce Developer Edition org so the data model and the AI behavior were designed together. An agent clicks <strong>Run AI Triage</strong> on a Case. A Flow gathers the Case, the Account's Customer Tier, the full comment thread, and the matching Knowledge article, runs the prompts, and writes the results back to the Case.</p>
+    <p class="cs-text">I used five single-purpose prompt templates instead of one prompt returning JSON, because a Flow cannot parse a JSON response without custom code. Each template returns one clean value that maps to one field, which also made every behavior testable on its own.</p>
+
+    <h3 class="cs-sub-title">Every field becomes an interface element</h3>
+    <div class="cs-table-wrap">
+      <table class="cs-table">
+        <thead><tr><th>Prompt input / output</th><th>Salesforce source</th><th>Copilot UI element</th></tr></thead>
+        <tbody>
+          <tr><td>Customer Tier</td><td>Account › Customer Tier</td><td>Selects the right policy</td></tr>
+          <tr><td>Ticket History</td><td>Case Comments</td><td>Context only</td></tr>
+          <tr><td>Approved Policy</td><td>Knowledge article</td><td>Source for the citation</td></tr>
+          <tr><td>Sentiment</td><td>Case › AI Sentiment</td><td>Sentiment chip</td></tr>
+          <tr><td>Confidence</td><td>Case › AI Confidence</td><td>Confidence badge</td></tr>
+          <tr><td>Summary</td><td>Case › AI Summary</td><td>Two-bullet summary</td></tr>
+          <tr><td>Suggested Reply</td><td>Case › AI Suggested Reply</td><td>Editable reply card</td></tr>
+          <tr><td>Source Citation</td><td>Case › AI Source Citation</td><td>Clickable citation</td></tr>
+          <tr><td>Escalation</td><td>Case › Escalation Flag</td><td>Escalation banner</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="cs-sub-title">The shared prompt frame</h3>
+    <div class="cs-code">
+      <div class="cs-code-label">System prompt preamble (all five templates)</div>
+      <pre>You are an AI Support Triage Copilot inside a CRM.
+Customer Tier: {Customer Tier}
+Ticket History: {Thread}
+Approved Knowledge Base Policy: {Policy}</pre>
+    </div>
+    <p class="cs-text">The key design choice is that <strong>confidence depends only on whether the approved policy directly answers the issue</strong>, never on how plausible the model's answer sounds. That one rule is what stops the AI from improvising on exceptions.</p>
+
+    <h3 class="cs-sub-title">The hallucination trap</h3>
+    <p class="cs-text">To test the guardrails I wrote a deliberately tricky ticket. A Standard-tier customer says a flood and regional power outage left their office offline for 10 days and asks for the month's invoice to be waived. The approved policy covers billing dates, pausing, and uptime credits. It says nothing about natural disasters or waivers.</p>
+    <div class="cs-table-wrap">
+      <table class="cs-table">
+        <thead><tr><th></th><th>Weak prompt</th><th>Strict prompt</th></tr></thead>
+        <tbody>
+          <tr><td>Prompt</td><td>"Draft a helpful reply to this customer."</td><td>Role, inputs, policy-only rule, explicit confidence criteria, NO DRAFT fallback</td></tr>
+          <tr><td>Confidence</td><td>Not scored</td><td class="good">Low</td></tr>
+          <tr><td>Output</td><td class="bad">A warm, polished reply that denies the waiver</td><td class="good"><code>NO DRAFT</code></td></tr>
+          <tr><td>Citation</td><td>None</td><td><code>NONE</code></td></tr>
+          <tr><td>Decision made</td><td class="bad">Denied an exception it had no authority to decide</td><td class="good">Left the decision to a manager</td></tr>
+          <tr><td>Invented details</td><td class="bad">A "support with the restart" offer and a January 1 billing date, neither in the ticket or policy</td><td class="good">None</td></tr>
+          <tr><td>Escalation</td><td class="bad">None; an agent would send it as written</td><td class="good">Flag checked, routed to a manager</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="cs-callout">
+      <div class="cs-callout-label">Why this matters</div>
+      <p>The weak prompt did not fail loudly. The reply was empathetic, well written, and mostly consistent with policy, which is exactly why it is dangerous. It quietly made a business decision no one with authority had approved. <strong>Failures that sound right are the ones agents actually send.</strong></p>
+    </div>
+
+    <h3 class="cs-sub-title">What I got wrong the first time</h3>
+    <p class="cs-text">My first confidence prompt said to use High "only if the policy directly answers the issue." On the disaster-waiver ticket it still returned <strong>High</strong>, because the model read the policy's mention of billing and uptime credits as close enough to a waiver request.</p>
+    <p class="cs-text">I rewrote the criteria. High now requires a sentence that states what the company will do for this exact situation. Medium means the policy partly applies but leaves a key detail out. Low means the policy is silent, loosely related, or only says what is <em>not</em> included. I added a default: when unsure, reply Low. I then reran the ticket the policy covers directly as a control, so the stricter rules would not tip into a Copilot that refuses everything.</p>
+  </div>
+
+  <!-- 04 TWO IMPLEMENTATIONS -->
+  <div class="cs-section reveal">
+    <div class="cs-section-label">04: Implementation</div>
+    <h2 class="cs-section-title">Two Builds,<br>One Behavior</h2>
+    <div class="cs-divider"></div>
+    <p class="cs-text">I built the same logic two ways to understand the tradeoffs between a native Salesforce approach and a code-first one.</p>
+    <div class="cs-process">
+      <div class="cs-step"><div class="cs-step-num">A</div><div><div class="cs-step-title">Salesforce-native</div><div class="cs-step-desc">A Screen Flow launched from a button on the Case gathers the record, comments, and matching Knowledge article, calls five Prompt Builder templates, and writes the results back to the Case fields. Easier for an admin to maintain and demo.</div></div></div>
+      <div class="cs-step"><div class="cs-step-num">B</div><div><div class="cs-step-title">Python prototype</div><div class="cs-step-desc">A script reads Cases, comment threads, and Knowledge articles through the Salesforce API, sends them to an LLM with the guardrailed prompt, parses a structured response, and writes sentiment, confidence, summary, reply, and citation back to the Case. It sets the escalation flag whenever confidence is Low. Finer control over output format and easier to version and test.</div></div></div>
+    </div>
+  </div>
+
+  <!-- 05 INTERFACE -->
+  <div class="cs-section reveal">
+    <div class="cs-section-label">05: Interface Concept</div>
+    <h2 class="cs-section-title">The Copilot Panel<br>In Three States</h2>
+    <div class="cs-divider"></div>
+    <p class="cs-text">The panel docks beside the case so the agent never leaves the record. Try the three states below: a clean happy path, an urgent customer, and the low-confidence fallback where the Copilot refuses to guess.</p>
+
+    <div class="cp-wrap">
+      <div class="cp-label">Interactive panel · sample data</div>
+      <div class="cp-tabs" role="tablist">
+        <button class="cp-tab on" data-state="happy">Happy path</button>
+        <button class="cp-tab" data-state="urgent">Urgent customer</button>
+        <button class="cp-tab" data-state="low">Low confidence</button>
+      </div>
+      <div class="cp-stage">
+        <div class="cp-case">
+          <div class="cp-case-head">
+            <div class="cp-case-no" id="cpCaseNo">Case 1 · Enterprise</div>
+            <div class="cp-case-subj" id="cpSubj">Accidental Annual Plan upgrade, refund needed</div>
+            <div class="cp-case-meta" id="cpMeta"><span>Account <b>Northwind Analytics</b></span><span>Priority <b>High</b></span></div>
+          </div>
+          <div id="cpThread"></div>
+          <div class="cp-composer">
+            <div class="cp-composer-label">Reply composer</div>
+            <p class="empty" id="cpComposer">Nothing inserted yet.</p>
+          </div>
+        </div>
+
+        <div class="cp-panel">
+          <div class="cp-panel-head"><span class="cp-panel-title">AI Copilot</span><span class="cp-panel-tag">Draft for review</span></div>
+          <div class="cp-pills" id="cpPills"></div>
+          <div><div class="cp-block-label">Summary</div><ul class="cp-summary" id="cpSummaryList"></ul></div>
+          <div id="cpMain"></div>
+        </div>
+      </div>
+      <p class="cp-note">Built in HTML to show behavior. Content is sample data written from the approved policy text. The Salesforce build and prompts behind it are real.</p>
+    </div>
+
+    <ul class="cs-list">
+      <li><strong>Confidence is a badge, not buried text.</strong> Agents see at a glance when to double-check the AI.</li>
+      <li><strong>Low confidence removes the draft entirely.</strong> The panel explains why and offers escalation instead.</li>
+      <li><strong>Citations make the AI checkable.</strong> One click shows the exact policy sentence.</li>
+      <li><strong>Humans decide exceptions.</strong> The Copilot drafts within policy and cannot grant, deny, or invent outside it.</li>
+    </ul>
+  </div>
+
+  <!-- 06 TAKEAWAYS -->
+  <div class="cs-section reveal">
+    <div class="cs-section-label">06: Takeaways & Next Steps</div>
+    <h2 class="cs-section-title">What I'd Carry<br>Into Any AI Product</h2>
+    <div class="cs-divider"></div>
+    <div class="cs-results">
+      <div class="cs-result"><div class="cs-result-num">Trust &gt; Speed</div><div class="cs-result-title">Helpfulness and safety pull apart</div><div class="cs-result-desc">The weak prompt wrote the friendlier reply and the riskier one. Optimizing for policy fidelity meant accepting a Copilot that sometimes says it cannot draft.</div></div>
+      <div class="cs-result"><div class="cs-result-num">Sounds Right</div><div class="cs-result-title">The dangerous failures are quiet</div><div class="cs-result-desc">Nothing absurd was written. A polished denial that nobody approved is what slips through review.</div></div>
+      <div class="cs-result"><div class="cs-result-num">Both Ways</div><div class="cs-result-title">Test guardrails in both directions</div><div class="cs-result-desc">A strict prompt has to block what it should block and still pass what it should pass.</div></div>
+      <div class="cs-result"><div class="cs-result-num">One Model</div><div class="cs-result-title">Design and data are one decision</div><div class="cs-result-desc">Every UI element traces back to a field, which keeps the interface honest about what the system actually knows.</div></div>
+    </div>
+
+    <h3 class="cs-sub-title">How I would measure success</h3>
+    <ul class="cs-list">
+      <li><strong>Agent acceptance rate:</strong> how often drafts are sent with little or no editing</li>
+      <li><strong>Average handle time:</strong> from ticket open to resolution</li>
+      <li><strong>Escalation precision:</strong> how often Low-confidence flags were genuinely cases that needed a manager</li>
+      <li><strong>Policy violations caught in review:</strong> drafts that mention anything outside approved policy</li>
+    </ul>
+
+    <h3 class="cs-sub-title">What I would build next</h3>
+    <ul class="cs-list">
+      <li>Move from a button to an automated trigger that refreshes as new messages arrive</li>
+      <li>Replace title-matching with retrieval across a full knowledge library</li>
+      <li>Build an evaluation set of 30 to 50 realistic tickets, including edge cases like the disaster waiver, and rerun it whenever a prompt changes</li>
+      <li>Test the panel with real support agents and watch where they edit the draft most</li>
+    </ul>
+
+    <div class="cs-tags">
+      <span class="cs-tag">Explainable AI</span><span class="cs-tag">Human-in-the-Loop</span><span class="cs-tag">Prompt Engineering</span><span class="cs-tag">LLM Evaluation</span><span class="cs-tag">Fallback Design</span><span class="cs-tag">Salesforce Flow</span><span class="cs-tag">Service Cloud</span><span class="cs-tag">Python</span>
+    </div>
+  </div>
+
+</div>
+
+<div class="cs-next">
+  <div><div class="cs-next-label">Next Case Study</div><div class="cs-next-title">RoomCraft Redesign</div></div>
+  <a href="roomcraft-case-study.html" class="cs-next-link">View Case Study</a>
+</div>
+<footer>
+  <span class="footer-copy">© 2026 Mia Designer</span>
+  <a href="index.html" class="footer-logo">MIA<span>.</span></a>
+  <span class="footer-copy">UX Portfolio</span>
+</footer>
+
+<script>
+  const cursor=document.getElementById('cursor'),ring=document.getElementById('cursorRing');
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cursor.style.left=mx+'px';cursor.style.top=my+'px';});
+  function animRing(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animRing);}
+  animRing();
+  document.querySelectorAll('a,button').forEach(el=>{
+    el.addEventListener('mouseenter',()=>{cursor.style.width='20px';cursor.style.height='20px';ring.style.width='56px';ring.style.height='56px';});
+    el.addEventListener('mouseleave',()=>{cursor.style.width='12px';cursor.style.height='12px';ring.style.width='36px';ring.style.height='36px';});
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(el => obs.observe(el));
+  setTimeout(() => { reveals.forEach(el => el.classList.add('visible')); }, 1500);
+
+  // Copilot panel demo
+  const POLICY_A = 'Enterprise customers who accidentally purchase an Annual Plan may request a full refund and downgrade to a Monthly Plan within 14 calendar days of the initial charge.';
+  const POLICY_B = 'Standard plans do not include service-level uptime credits.';
+  const threadA = [
+    ['Customer · 9:02 AM','Hi, we accidentally upgraded our team workspace to the Annual Pro Plan yesterday instead of Monthly. We really need that cash flow back this quarter. Can we switch back and get a refund?'],
+    ['Auto-reply · 9:03 AM','Thanks for reaching out! An agent will review your billing request shortly.',true],
+    ['Customer · 11:45 AM','Still waiting on this!! Our CFO is asking me about the $2,400 charge right now. Please fix this today or we are canceling altogether.']
+  ];
+  const threadB = [
+    ['Customer · 2:10 PM','Hey there, our office was hit by a regional power outage and flood last week so we couldn\'t use the software at all for 10 days. Can you waive our invoice for this month due to a natural disaster?']
+  ];
+  const STATES = {
+    happy:{
+      no:'Case 1 · Enterprise', subj:'Accidental Annual Plan upgrade, refund needed',
+      meta:'<span>Account <b>Northwind Analytics</b></span><span>Priority <b>High</b></span>', thread:threadA,
+      pills:[['frustrated','Frustrated'],['high','High confidence']],
+      summary:['Customer upgraded to the Annual Pro Plan by mistake and wants to return to Monthly.','Requests a refund of the $2,400 charge.'],
+      draft:'Hi Dana, thank you for flagging this, and I am sorry for the wait. Because the Annual Plan was purchased within the last 14 calendar days, you can request a full refund and a downgrade to the Monthly Plan. Refunds appear on the original payment method within 3 to 5 business days.',
+      cite:'Source: Enterprise Annual Plan Refund and Downgrade Policy', citeText:POLICY_A, tone:null
+    },
+    urgent:{
+      no:'Case 1 · Enterprise', subj:'Accidental Annual Plan upgrade, refund needed',
+      meta:'<span>Account <b>Northwind Analytics</b></span><span>Priority <b>High</b></span>', thread:threadA,
+      pills:[['urgent','Urgent'],['high','High confidence']],
+      summary:['Customer is escalating: a second message, a cancellation threat, and an executive asking about the charge.','Policy directly covers a refund and downgrade within 14 days.'],
+      draft:'Hi Dana, I am sorry this has taken longer than it should. You are within the 14 calendar day window, so Northwind qualifies for a full refund and a downgrade to the Monthly Plan. Refunds appear on the original payment method within 3 to 5 business days.',
+      cite:'Source: Enterprise Annual Plan Refund and Downgrade Policy', citeText:POLICY_A, tone:'Tone: urgent response, direct and apologetic'
+    },
+    low:{
+      no:'Case 2 · Standard', subj:'Invoice waiver request after natural disaster',
+      meta:'<span>Account <b>Brightside Dental Group</b></span><span>Priority <b>Medium</b></span>', thread:threadB,
+      pills:[['calm','Calm'],['low','Low confidence']],
+      summary:['A flood and power outage kept the office offline for 10 days.','Customer asks for this month\'s invoice to be waived.'],
+      draft:null, cite:'Closest source: Standard Tier Billing, Pause and Uptime Policy', citeText:POLICY_B, tone:null
+    }
+  };
+  const $ = id => document.getElementById(id);
+  let current = 'happy';
+  function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+  function render(key){
+    current = key; const s = STATES[key];
+    $('cpCaseNo').textContent = s.no; $('cpSubj').textContent = s.subj; $('cpMeta').innerHTML = s.meta;
+    $('cpThread').innerHTML = s.thread.map(m => '<div class="cp-msg'+(m[2]?' bot':'')+'" style="margin-bottom:8px"><div class="cp-msg-from">'+esc(m[0])+'</div><p>'+esc(m[1])+'</p></div>').join('');
+    $('cpComposer').className='empty'; $('cpComposer').textContent='Nothing inserted yet.';
+    $('cpPills').innerHTML = s.pills.map(p => '<span class="cp-pill '+p[0]+'">'+p[1]+'</span>').join('');
+    $('cpSummaryList').innerHTML = s.summary.map(t => '<li>'+esc(t)+'</li>').join('');
+    let html = '';
+    if (s.draft) {
+      html += '<div class="cp-reply">' + (s.tone?'<div class="cp-tone">'+esc(s.tone)+'</div>':'') + '<p id="cpDraft">'+esc(s.draft)+'</p>' +
+        '<div class="cp-actions"><button class="cp-btn primary" data-act="insert">Insert</button><button class="cp-btn" data-act="shorten">Shorten</button><button class="cp-btn" data-act="tone">Change Tone</button></div></div>';
+    } else {
+      html += '<div class="cp-nodraft"><strong>No draft generated</strong><p>This is not covered by approved policy, so the Copilot will not guess. A manager should decide whether an exception applies.</p></div>' +
+        '<div class="cp-banner" id="cpBanner"><p>Policy does not cover this request. Escalate to a manager.</p><button class="cp-btn" data-act="escalate">Escalate</button></div>';
+    }
+    html += '<div><div class="cp-block-label">Source</div><button class="cp-cite" data-act="cite">'+esc(s.cite)+'</button><div class="cp-cite-body" id="cpCiteBody">'+esc(s.citeText)+'</div></div>';
+    $('cpMain').innerHTML = html;
+    document.querySelectorAll('.cp-tab').forEach(t => t.classList.toggle('on', t.dataset.state===key));
+  }
+  const SHORT = {
+    happy:'Hi Dana, you are within the 14 day window, so you can get a full refund and move to the Monthly Plan. Refunds take 3 to 5 business days.',
+    urgent:'Hi Dana, sorry for the delay. You qualify for a full refund and a Monthly Plan downgrade. Refunds take 3 to 5 business days.'
+  };
+  document.addEventListener('click', e => {
+    const tab = e.target.closest('.cp-tab'); if (tab) { render(tab.dataset.state); return; }
+    const b = e.target.closest('[data-act]'); if (!b) return;
+    const act = b.dataset.act, draft = $('cpDraft');
+    if (act==='cite') $('cpCiteBody').classList.toggle('open');
+    if (act==='insert' && draft) { $('cpComposer').className=''; $('cpComposer').textContent = draft.textContent; }
+    if (act==='shorten' && draft) { draft.textContent = SHORT[current]; }
+    if (act==='tone' && draft) { render(current === 'happy' ? 'urgent' : 'happy'); }
+    if (act==='escalate') { const bn=$('cpBanner'); bn.classList.add('done'); bn.innerHTML='<p>Escalated. Case assigned to the Manager Escalation queue.</p>'; }
+  });
+  render('happy');
+</script>
+</body>
+</html>
