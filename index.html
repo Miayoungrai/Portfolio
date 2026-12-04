@@ -219,7 +219,7 @@
     margin-bottom: 40px;
   }
   .headshot-circle {
-    width: 200px; height: 200px; border-radius: 50%;
+    width: 230px; height: 230px; border-radius: 50%;
     border: 3px dashed rgba(255,77,28,0.35);
     background: var(--black);
     display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -227,7 +227,7 @@
     background: repeating-linear-gradient(45deg, transparent, transparent 8px, rgba(255,77,28,0.03) 8px, rgba(255,77,28,0.03) 16px);
   }
   .headshot-circle img {
-    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 50%;
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 6%; border-radius: 50%;
   }
   .headshot-icon { font-size: 2rem; opacity: 0.3; }
   .headshot-label {
@@ -614,6 +614,9 @@
   .case-card:first-child .case-img { background-size:auto 76%; background-repeat:no-repeat; background-position:right 5% center; mix-blend-mode:normal; opacity:.95; }
   .case-card:first-child .case-content { background: linear-gradient(to right, rgba(10,10,10,0.9) 0%, rgba(10,10,10,0.55) 45%, transparent 70%); }
   .case-card:first-child:hover .case-img { opacity:1; }
+  .plat { position:absolute; top:22px; right:22px; z-index:3; display:inline-flex; align-items:center; gap:8px; padding:7px 14px 7px 10px; border-radius:999px; background:rgba(10,10,10,.62); backdrop-filter:blur(8px); border:1px solid rgba(255,255,255,.16); font-family:'Syne',sans-serif; font-size:.58rem; font-weight:700; letter-spacing:1.6px; text-transform:uppercase; color:#f5f2ee; }
+  .plat svg { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  .plat.sf svg { stroke:#35c3f0; }
   .case-chips { display:flex; flex-wrap:wrap; gap:6px; margin:-8px 0 20px; }
   .case-chips span { font-family:'Syne',sans-serif; font-size:.58rem; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; padding:4px 10px; border:1px solid rgba(var(--fg),.22); border-radius:20px; color:rgba(var(--fg),.75); background:rgba(10,10,10,.4); }
 
@@ -759,7 +762,7 @@
   <div class="about-right reveal">
     <div class="headshot-wrap">
       <div class="headshot-circle">
-        <img src="your-photo.jpg" alt="Mia">
+        <img src="img/mia-headshot.jpg" alt="Mia Young">
       </div>
     </div>
     <div class="about-stat">
@@ -784,6 +787,7 @@
   <div class="case-grid">
 
     <div class="case-card reveal">
+      <span class="plat sf"><svg viewBox="0 0 24 24"><path d="M7 18a4 4 0 010-8 5 5 0 019.6-1A4.5 4.5 0 0117 18H7z"/></svg>Salesforce</span>
       <div class="case-bg case-bg-4"></div>
       <div class="case-img" style="background-image:url('img/copilot-panel.svg')"></div>
       <div class="case-bg case-bg-4" style="background:none">
@@ -799,6 +803,7 @@
     </div>
 
     <div class="case-card reveal">
+      <span class="plat "><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg>Mobile app</span>
       <div class="case-bg case-bg-1"></div>
       <div class="case-img" style="background-image:url('img/thumb-roomcraft.jpg')"></div>
       <div class="case-bg case-bg-1" style="background:none">
@@ -814,6 +819,7 @@
     </div>
 
     <div class="case-card reveal">
+      <span class="plat "><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg>Mobile app</span>
       <div class="case-bg case-bg-2"></div>
       <div class="case-img" style="background-image:url('img/thumb-jobbrief.jpg')"></div>
       <div class="case-bg case-bg-2" style="background:none">
@@ -829,6 +835,7 @@
     </div>
 
     <div class="case-card reveal">
+      <span class="plat "><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8a3 3 0 016 0"/></svg>Ecommerce</span>
       <div class="case-bg case-bg-3"></div>
       <div class="case-img" style="background-image:url('img/thumb-luxury.jpg')"></div>
       <div class="case-bg case-bg-3" style="background:none">

@@ -133,6 +133,12 @@ aside h3{font-family:Syne,sans-serif;font-size:.62rem;font-weight:700;letter-spa
 aside .rel{display:flex;flex-wrap:wrap;gap:6px}
 aside .rel button{min-height:36px;padding:4px 12px;border:1px solid var(--border);background:var(--black);font-size:.85rem;color:rgba(var(--fg),.7);transition:all .2s}
 aside .rel button:hover{border-color:var(--accent);color:var(--white)}
+.ai{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.chip .ai{stroke:var(--k)}.chip[aria-pressed=true] .ai{stroke:currentColor}
+.list summary .ai{width:20px;height:20px;stroke:var(--k)}
+aside .tag .ai{stroke:var(--k);width:16px;height:16px}
+.plat{display:inline-flex;align-items:center;gap:6px;margin-left:12px;padding:4px 10px;border:1px solid #00a1e0;border-radius:999px;color:#00a1e0;font-family:Syne,sans-serif;font-size:.6rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;vertical-align:middle}
+.plat .ai{width:14px;height:14px}
 .case-link{display:inline-flex;align-items:center;gap:10px;margin:4px 0 8px;font-family:Syne,sans-serif;font-size:.72rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--white);text-decoration:none;border-bottom:1px solid var(--accent);padding-bottom:2px;transition:color .2s}
 .case-link::after{content:'→';transition:transform .2s}
 .case-link:hover{color:var(--accent)}.case-link:hover::after{transform:translateX(4px)}
@@ -169,6 +175,11 @@ const D=[
   ["Journey mapping and analytics","Mapping end to end customer journeys and reading journey analytics to find friction.","Hands on journey analytics work alongside conversational AI and virtual agents."],
   ["Wireframes and prototypes","Moving from sketches to clickable flows to test ideas early.","RoomCraft went from sketch to high fidelity prototype.","roomcraft-case-study.html"],
   ["UI and visual design","Clean, consistent interfaces with an editorial eye shaped by interior design.","Blended editorial aesthetics with intuitive UX for a luxury furnishings brand.","luxury-furnishings-case-study.html"],
+  ["Adobe Photoshop","Image editing, compositing and polishing visuals.","Proficient, and part of my everyday design toolkit."],
+  ["Adobe Illustrator","Vector graphics, icons and logos that scale cleanly.","Proficient, and part of my everyday design toolkit."],
+  ["Adobe InDesign","Layout for editorial pieces, decks and print.","Proficient, and part of my everyday design toolkit."],
+  ["Adobe Fresco","Digital drawing and painting with natural brushes.","Proficient in Fresco."],
+  ["Adobe XD","Wireframing and clickable prototypes in the Adobe ecosystem.","Used alongside Figma on the RoomCraft redesign.","roomcraft-case-study.html"],
   ["Data dense dashboards","Designing dashboards where many numbers stay readable and actionable.","Jobbrief turns a scattered job search into one pipeline that shows where to focus.","jobtracker-case-study.html"],
   ["Design critique","Giving and taking structured feedback on designs and AI workflows.","Practiced critique of data-dense dashboards and AI workflows, anchored in real project experience."],
   ["Trust and security UX","Designing experiences where users feel safe with their data and access.","The core theme of my UX and CRM design work."]]},
@@ -218,6 +229,16 @@ const D=[
   ["Training and documentation","Clear docs, guides and training that help people adopt tools.","Documentation, user training and knowledge articles."],
   ["Debugging and problem solving","Tracking down root causes methodically.","Resolved API naming errors, org mismatches and field type issues across Trailhead challenges."]]}
 ];
+const IC=[
+ '<path d="M4 20l4-1 11-11-3-3L5 16l-1 4z"/><path d="M14 6l3 3"/>',
+ '<path d="M7 18a4 4 0 010-8 5 5 0 019.6-1A4.5 4.5 0 0117 18H7z"/>',
+ '<path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4z"/><path d="M18 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>',
+ '<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 6l-3 12"/>',
+ '<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7L12 3z"/>',
+ '<path d="M4 11V8a2 2 0 012-2h12a2 2 0 012 2v3"/><path d="M3 11a2 2 0 014 0v2h10v-2a2 2 0 014 0v6H3v-6z"/><path d="M5 17v2M19 17v2"/>',
+ '<path d="M20 12a8 8 0 10-3 6.2"/><path d="M20 5v5h-5"/>'];
+const ico=i=>`<svg class="ai" viewBox="0 0 24 24" aria-hidden="true">${IC[i]}</svg>`;
+const CLOUD='<svg class="ai" viewBox="0 0 24 24" aria-hidden="true">'+IC[1]+'</svg>';
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const total=D.reduce((a,b)=>a+b.k.length,0);
 document.getElementById('stats').innerHTML=`<div class="stat"><b>${D.length}</b><span>Skill areas</span></div><div class="stat"><b>${total}</b><span>Skills</span></div><div class="stat"><b>7+</b><span>Years designing</span></div>`;
@@ -225,7 +246,7 @@ const open=new Set([0]);let sel=null,q='',firstDraw=true;
 const s=document.getElementById('s'),main=document.getElementById('main'),panel=document.getElementById('panel');
 const match=(b,i)=>!q||D[b].k[i].slice(0,3).join(' ').toLowerCase().includes(q);
 const bMatch=b=>!q||D[b].k.some((_,i)=>match(b,i))||D[b].n.toLowerCase().includes(q);
-function chips(){document.getElementById('chips').innerHTML=D.map((b,i)=>`<button class="chip" data-b="${i}" style="--k:var(--c${i})" aria-pressed="${open.has(i)}"><i></i>${esc(b.s)}</button>`).join('')}
+function chips(){document.getElementById('chips').innerHTML=D.map((b,i)=>`<button class="chip" data-b="${i}" style="--k:var(--c${i})" aria-pressed="${open.has(i)}">${ico(i)}${esc(b.s)}</button>`).join('')}
 function draw(){
   const W=s.clientWidth,H=s.clientHeight;if(!W)return;
   const cx=W/2,cy=H/2,R1x=Math.max(122,Math.min(W*.15,180));
@@ -258,13 +279,13 @@ function draw(){
 }
 const ro=new ResizeObserver(()=>{firstDraw=true;draw();firstDraw=false});ro.observe(s);
 function list(){
-  document.getElementById('list').innerHTML=D.map((b,bi)=>`<details ${open.has(bi)||q&&bMatch(bi)?'open':''} style="--k:var(--c${bi})"><summary><i></i>${esc(b.n)}<small>${b.k.length} skills</small></summary><ul>${b.k.map((k,i)=>`<li class="${q&&!match(bi,i)?'dim':''}"><button data-b="${bi}" data-i="${i}" class="${sel&&sel[0]===bi&&sel[1]===i?'sel':''}">${esc(k[0])}</button></li>`).join('')}</ul></details>`).join('');
+  document.getElementById('list').innerHTML=D.map((b,bi)=>`<details ${open.has(bi)||q&&bMatch(bi)?'open':''} style="--k:var(--c${bi})"><summary>${ico(bi)}${esc(b.n)}<small>${b.k.length} skills</small></summary><ul>${b.k.map((k,i)=>`<li class="${q&&!match(bi,i)?'dim':''}"><button data-b="${bi}" data-i="${i}" class="${sel&&sel[0]===bi&&sel[1]===i?'sel':''}">${esc(k[0])}</button></li>`).join('')}</ul></details>`).join('');
 }
 function showPanel(){
   if(!sel){panel.style.setProperty('--k','var(--accent)');panel.innerHTML=`<span class="tag"><i></i>Overview</span><h2>UX and CRM designer</h2><p>Seven years of design that started in physical spaces and moved into digital products, CRM and AI.</p><p class="proof" style="--k:var(--c5)">Raised my client close rate from 65% to 99% by introducing VR/AR presentations.</p><p class="proof" style="--k:var(--c3)">About 20% growth in timely design execution after I proposed a weekly deep collaboration meeting.</p><h3>Explore an area</h3><div class="rel">${D.map((b,i)=>`<button data-go="${i}">${esc(b.s)}</button>`).join('')}</div>`;return}
   const [bi,i]=sel,b=D[bi],k=b.k[i];
   panel.style.setProperty('--k',`var(--c${bi})`);
-  panel.innerHTML=`<span class="tag"><i></i>${esc(b.n)}</span><h2>${esc(k[0])}</h2><p>${esc(k[1])}</p><p class="proof">${esc(k[2])}</p>${k[3]?`<a class="case-link" href="${esc(k[3])}">View case study</a>`:''}<h3>More in ${esc(b.s)}</h3><div class="rel">${b.k.map((x,j)=>j===i?'':`<button data-b="${bi}" data-i="${j}">${esc(x[0])}</button>`).join('')}</div><h3>About this area</h3><p style="font-size:.9rem">${esc(b.sum)}</p>`;
+  panel.innerHTML=`<span class="tag">${ico(bi)}${esc(b.n)}</span><h2>${esc(k[0])}</h2><p>${esc(k[1])}</p><p class="proof">${esc(k[2])}</p>${k[3]?`<a class="case-link" href="${esc(k[3])}">View case study</a>${/ai-copilot/.test(k[3])?`<span class="plat">${CLOUD}Salesforce build</span>`:''}`:''}<h3>More in ${esc(b.s)}</h3><div class="rel">${b.k.map((x,j)=>j===i?'':`<button data-b="${bi}" data-i="${j}">${esc(x[0])}</button>`).join('')}</div><h3>About this area</h3><p style="font-size:.9rem">${esc(b.sum)}</p>`;
 }
 function render(){chips();draw();list();showPanel();hover()}
 function pick(bi,i){sel=[bi,i];open.add(bi);render()}
