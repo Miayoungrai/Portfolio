@@ -1,299 +1,922 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Skills Map | Mia Young</title>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skills | Mia: UX Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
 <style>
-/* Matches the UX Portfolio site: same tokens, fonts, nav and cursor as index.html */
-:root{--black:#0a0a0a;--white:#f5f2ee;--accent:#ff4d1c;--accent2:#ffe14d;--mid:#1c1c1c;--muted:#8a8a8a;--border:#2a2a2a;
---c0:#ff4d1c;--c1:#6fb0ff;--c2:#b18cff;--c3:#5fdc95;--c4:#ff7fb8;--c5:#ffe14d;--c6:#f5f2ee;color-scheme:dark}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;min-width:0}
-html{scroll-behavior:smooth}
-body{background:var(--black);color:var(--white);font:16px/1.6 'DM Sans',sans-serif;overflow-x:hidden}
-button,input{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.label{font-family:Syne,sans-serif;font-size:.7rem;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--accent)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-@media (pointer:fine){html,html *{cursor:none}}
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f2ee;
+    --accent: #ff4d1c;
+    --accent2: #ffe14d;
+    --mid: #1c1c1c;
+    --muted: #555;
+    --border: #2a2a2a;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+  html, html * { cursor: none; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* CUSTOM CURSOR */
+  .cursor {
+    width: 12px; height: 12px;
+    background: #ff4d1c;
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 99999;
+    top: 0; left: 0;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1.5px solid #ff4d1c;
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 99998;
+    top: 0; left: 0;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 24px 48px;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 2px;
+    color: var(--white);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 160px 48px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg-text {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(120px, 22vw, 320px);
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(var(--fg),0.04);
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
+    letter-spacing: -4px;
+  }
+  .hero-eyebrow {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(64px, 10vw, 140px);
+    line-height: 0.92;
+    letter-spacing: -1px;
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+  .hero-title .line2 { color: var(--accent); }
+  .hero-subtitle {
+    max-width: 480px;
+    font-size: 1.05rem;
+    color: rgba(var(--fg),0.6);
+    font-weight: 300;
+    margin-bottom: 48px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+    font-style: italic;
+  }
+  .hero-actions {
+    display: flex; align-items: center; gap: 24px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--black);
+    padding: 14px 36px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    cursor: none;
+    transition: background 0.2s, transform 0.2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--accent2); transform: translateY(-2px); }
+  .btn-outline {
+    border: 1px solid rgba(var(--fg),0.3);
+    color: var(--white);
+    padding: 14px 36px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: none;
+    transition: border-color 0.2s, color 0.2s;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--white); color: var(--white); }
+  .hero-scroll {
+    position: absolute;
+    right: 48px; bottom: 80px;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    opacity: 0; animation: fadeUp 0.8s 1.2s forwards;
+  }
+  .hero-scroll span {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    writing-mode: vertical-rl;
+  }
+  .scroll-line {
+    width: 1px; height: 60px;
+    background: linear-gradient(to bottom, var(--accent), transparent);
+    animation: scrollPulse 2s infinite;
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 1; transform: scaleY(1); }
+    50% { opacity: 0.4; transform: scaleY(0.6); }
+  }
+
+  /* SECTION BASE */
+  section { padding: 120px 48px; }
+  .section-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 6vw, 80px);
+    line-height: 1;
+    letter-spacing: -0.5px;
+    margin-bottom: 64px;
+  }
+
+
+  /* HEADSHOT */
+  .headshot-wrap {
+    display: flex; flex-direction: column; align-items: center; gap: 16px;
+    margin-bottom: 40px;
+  }
+  .headshot-circle {
+    width: 200px; height: 200px; border-radius: 50%;
+    border: 3px dashed rgba(255,77,28,0.35);
+    background: var(--black);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 10px; position: relative; overflow: hidden;
+    background: repeating-linear-gradient(45deg, transparent, transparent 8px, rgba(255,77,28,0.03) 8px, rgba(255,77,28,0.03) 16px);
+  }
+  .headshot-circle img {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 50%;
+  }
+  .headshot-icon { font-size: 2rem; opacity: 0.3; }
+  .headshot-label {
+    font-family: "Syne", sans-serif; font-size: 0.6rem; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase; color: var(--accent);
+    text-align: center; padding: 0 16px;
+  }
+  .headshot-hint {
+    font-family: "Syne", sans-serif; font-size: 0.65rem;
+    letter-spacing: 1px; color: var(--muted); text-align: center;
+  }
+
+  /* ABOUT */
+  #about {
+    background: var(--mid);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .about-right {
+    display: flex; flex-direction: column; align-items: center; gap: 32px;
+  }
+  .about-left { }
+  .about-intro {
+    font-size: clamp(1.1rem, 2vw, 1.4rem);
+    line-height: 1.7;
+    color: rgba(var(--fg),0.8);
+    margin-bottom: 32px;
+  }
+  .about-intro strong { color: var(--accent); font-style: normal; font-weight: 400; }
+  .about-tags {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 32px;
+  }
+  .tag {
+    padding: 6px 16px;
+    border: 1px solid var(--border);
+    font-family: 'Syne', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .tag:hover { border-color: var(--accent); color: var(--accent); }
+  .about-right {
+    display: flex; flex-direction: column; gap: 32px;
+  }
+  .about-stat {
+    padding-left: 24px;
+    border-left: 3px solid var(--accent);
+  }
+  .about-stat .num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    line-height: 1;
+    color: var(--white);
+  }
+  .about-stat .label {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  /* CASE STUDIES */
+  #case-studies { background: var(--black); }
+  .case-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+  .case-card {
+    position: relative;
+    overflow: hidden;
+    background: var(--mid);
+    aspect-ratio: 4/3;
+    cursor: none;
+  }
+  .case-card:first-child { grid-column: 1 / -1; aspect-ratio: 16/7; }
+  .case-bg {
+    position: absolute; inset: 0;
+    transition: transform 0.6s cubic-bezier(0.25,0.46,0.45,0.94);
+  }
+  .case-card:hover .case-bg { transform: scale(1.05); }
+  .case-bg-1 { background: linear-gradient(135deg, #1a0a2e 0%, #3d1a6e 50%, #1a0a2e 100%); }
+  .case-bg-2 { background: linear-gradient(135deg, #0a1a2e 0%, #1a3d6e 50%, #0a1a2e 100%); }
+  .case-bg-3 { background: linear-gradient(135deg, #0a2e1a 0%, #1a6e3d 50%, #0a2e1a 100%); }
+  .case-bg-4 { background: linear-gradient(135deg, #050b14 0%, #0f3a6e 50%, #050b14 100%); }
+  .case-shapes {
+    position: absolute; inset: 0;
+    overflow: hidden;
+    opacity: 0.3;
+  }
+  .shape {
+    position: absolute;
+    border-radius: 50%;
+  }
+  .s1 { width: 300px; height: 300px; background: var(--accent); top: -80px; right: -80px; opacity: 0.15; filter: blur(60px); }
+  .s2 { width: 200px; height: 200px; background: var(--accent2); bottom: 20px; left: 20px; opacity: 0.1; filter: blur(40px); }
+  .case-content {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 40px;
+    background: linear-gradient(to top, rgba(10,10,10,0.94) 0%, rgba(10,10,10,0.78) 42%, rgba(10,10,10,0.3) 100%);
+  }
+  .case-tag {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+  .case-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(28px, 3.5vw, 48px);
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+  .case-desc {
+    font-size: 0.9rem;
+    color: rgba(var(--fg),0.6);
+    max-width: 500px;
+    margin-bottom: 24px;
+    font-weight: 300;
+  }
+  .case-link {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--white);
+    text-decoration: none;
+    border-bottom: 1px solid var(--accent);
+    padding-bottom: 2px;
+    transition: color 0.2s;
+  }
+  .case-link::after { content: '→'; transition: transform 0.2s; }
+  .case-link:hover { color: var(--accent); }
+  .case-link:hover::after { transform: translateX(4px); }
+
+  /* SKILLS */
+  #skills { background: var(--mid); }
+  .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+  .skill-block {
+    background: var(--black);
+    padding: 40px;
+    transition: background 0.3s;
+    cursor: none;
+  }
+  .skill-block:hover { background: #141414; }
+  .skill-icon {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    display: block;
+  }
+  .skill-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+    color: var(--white);
+  }
+  .skill-desc {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 24px;
+  }
+  .skill-bar-wrap {
+    height: 2px;
+    background: var(--border);
+    width: 100%;
+  }
+  .skill-bar {
+    height: 2px;
+    background: var(--accent);
+    width: 0;
+    transition: width 1.2s cubic-bezier(0.25,0.46,0.45,0.94);
+  }
+  .skill-pct {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-align: right;
+    margin-top: 6px;
+  }
+  .tools-section {
+    margin-top: 64px;
+    padding-top: 48px;
+    border-top: 1px solid var(--border);
+  }
+  .tools-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 24px;
+  }
+  .tools-list { display: flex; flex-wrap: wrap; gap: 12px; }
+  .tool-chip {
+    padding: 8px 20px;
+    border: 1px solid var(--border);
+    font-family: 'Syne', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: rgba(var(--fg),0.5);
+    transition: all 0.2s;
+  }
+  .tool-chip:hover { border-color: var(--accent); color: var(--white); }
+
+  /* CONTACT */
+  #contact {
+    background: var(--black);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .contact-left {}
+  .contact-big {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 7vw, 100px);
+    line-height: 0.9;
+    letter-spacing: -1px;
+  }
+  .contact-big .highlight { color: var(--accent); }
+  .contact-sub {
+    margin-top: 24px;
+    font-size: 1rem;
+    color: var(--muted);
+    max-width: 360px;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+  .contact-links { margin-top: 40px; display: flex; flex-direction: column; gap: 16px; }
+  .contact-link {
+    display: flex; align-items: center; gap: 16px;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .contact-link:hover { color: var(--accent); }
+  .contact-link .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+  .contact-right {}
+  .contact-form { display: flex; flex-direction: column; gap: 20px; }
+  .contact-cta { display: flex; flex-direction: column; gap: 28px; justify-content: center; height: 100%; }
+  .contact-cta-text { font-size: 1.05rem; color: rgba(var(--fg),.6); line-height: 1.8; font-weight: 300; }
+  .contact-cta-btn { display: inline-block; text-align: center; text-decoration: none; padding: 18px 40px; font-size: 0.9rem; }
+  .form-group { display: flex; flex-direction: column; gap: 8px; }
+  .form-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .form-input, .form-textarea {
+    background: var(--mid);
+    border: 1px solid var(--border);
+    color: var(--white);
+    padding: 14px 18px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+    cursor: none;
+    resize: none;
+  }
+  .form-input:focus, .form-textarea:focus { border-color: var(--accent); }
+  .form-textarea { height: 140px; }
+
+  /* FOOTER */
+  footer {
+    padding: 32px 48px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--black);
+  }
+  .footer-copy {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--border);
+  }
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem;
+    letter-spacing: 3px;
+    color: var(--border);
+    text-decoration: none;
+  }
+  .footer-logo span { color: var(--accent); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .js-ready .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible, .reveal {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .js-ready .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* DIVIDER */
+  .divider {
+    width: 60px; height: 3px;
+    background: var(--accent);
+    margin-bottom: 32px;
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 20px 24px; }
+    #hero { padding: 120px 24px 60px; }
+    section { padding: 80px 24px; }
+    #about, #contact { grid-template-columns: 1fr; gap: 40px; }
+    .case-grid { grid-template-columns: 1fr; }
+    .case-card:first-child { grid-column: 1; aspect-ratio: 4/3; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+    footer { flex-direction: column; gap: 16px; padding: 24px; }
+    .nav-links { display: none; }
+  }
+
+  /* ===== HOME REDESIGN ADDITIONS ===== */
+  .hero-roles { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:40px; opacity:0; animation:fadeUp .8s .7s forwards; }
+  .role-pill { display:inline-flex; align-items:center; gap:10px; padding:9px 18px 9px 12px; border:1px solid rgba(var(--fg),0.16); border-radius:40px; font-family:'Syne',sans-serif; font-size:.72rem; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:rgba(var(--fg),.8); background:rgba(var(--fg),.02); transition:border-color .2s,color .2s,transform .2s; }
+  .role-pill svg { width:20px; height:20px; stroke:var(--accent); fill:none; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+  .role-pill:hover { border-color:var(--accent); color:var(--white); transform:translateY(-2px); }
+  .hero-collage { position:absolute; right:48px; top:130px; width:min(40vw,560px); height:62vh; pointer-events:none; opacity:0; animation:fadeUp 1s .9s forwards; }
+  .hc-card { position:absolute; border-radius:10px; overflow:hidden; border:1px solid rgba(var(--fg),.1); box-shadow:0 30px 70px rgba(0,0,0,.6); background:#111; animation:floaty 7s ease-in-out infinite; }
+  .hc-card img { display:block; width:100%; height:100%; object-fit:cover; }
+  .hc-card .hc-tag { position:absolute; left:10px; bottom:10px; font-family:'Syne',sans-serif; font-size:.55rem; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:4px 9px; background:rgba(10,10,10,.82); border-radius:10px; color:var(--white); }
+  .hc-1 { width:72%; aspect-ratio:3/2; top:0; right:0; transform:rotate(3deg); }
+  .hc-2 { width:56%; aspect-ratio:3/2; top:34%; left:0; transform:rotate(-4deg); animation-delay:-2s; z-index:2; }
+  .hc-3 { width:52%; aspect-ratio:3/2; bottom:0; right:6%; transform:rotate(2deg); animation-delay:-4s; z-index:3; }
+  @keyframes floaty { 0%,100%{ translate:0 0; } 50%{ translate:0 -12px; } }
+  .hero-badge { position:absolute; z-index:4; display:flex; align-items:center; gap:8px; padding:8px 14px; background:rgba(10,10,10,.9); border:1px solid rgba(255,77,28,.45); border-radius:30px; font-family:'Syne',sans-serif; font-size:.6rem; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--white); animation:floaty 6s ease-in-out infinite; }
+  .hero-badge svg { width:16px; height:16px; stroke:var(--accent); fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  .hb-1 { top:-14px; left:12%; animation-delay:-1s; }
+  .hb-2 { bottom:30%; right:-8px; animation-delay:-3s; }
+
+  .cert-stack { display:flex; flex-direction:column; gap:12px; margin-top:36px; }
+  .cert-stack .about-cert { margin-top:0; }
+  .about-cert { display:flex; align-items:center; gap:14px; margin-top:36px; padding:16px 20px; border:1px solid var(--border); background:rgba(var(--fg),.015); max-width:430px; }
+  .about-cert svg { width:34px; height:34px; flex:none; stroke:var(--accent2); fill:none; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
+  .about-cert b { display:block; font-family:'Syne',sans-serif; font-size:.78rem; letter-spacing:1px; text-transform:uppercase; }
+  .about-cert span { font-size:.82rem; color:var(--muted); }
+  .focus-strip { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; margin-top:44px; }
+  .focus-item { background:var(--black); padding:20px 18px; text-align:left; }
+  .focus-item svg { width:26px; height:26px; stroke:var(--accent); fill:none; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; margin-bottom:10px; }
+  .focus-item b { display:block; font-family:'Syne',sans-serif; font-size:.68rem; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:4px; }
+  .focus-item span { font-size:.8rem; color:var(--muted); line-height:1.5; display:block; }
+
+  .case-img { position:absolute; inset:0; background-size:cover; background-position:center; opacity:.34; mix-blend-mode:luminosity; transition:opacity .5s, transform .6s cubic-bezier(0.25,0.46,0.45,0.94); }
+  .case-card:hover .case-img { opacity:.7; transform:scale(1.05); }
+  .case-card:first-child .case-img { background-size:auto 76%; background-repeat:no-repeat; background-position:right 5% center; mix-blend-mode:normal; opacity:.95; }
+  .case-card:first-child .case-content { background: linear-gradient(to right, rgba(10,10,10,0.9) 0%, rgba(10,10,10,0.55) 45%, transparent 70%); }
+  .case-card:first-child:hover .case-img { opacity:1; }
+  .case-chips { display:flex; flex-wrap:wrap; gap:6px; margin:-8px 0 20px; }
+  .case-chips span { font-family:'Syne',sans-serif; font-size:.58rem; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; padding:4px 10px; border:1px solid rgba(var(--fg),.22); border-radius:20px; color:rgba(var(--fg),.75); background:rgba(10,10,10,.4); }
+
+  .skill-filters { display:flex; flex-wrap:wrap; gap:10px; margin:-24px 0 40px; }
+  .sf-btn { font-family:'Syne',sans-serif; font-size:.7rem; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:10px 20px; border:1px solid var(--border); background:transparent; color:var(--muted); transition:all .2s; }
+  .sf-btn:hover { color:var(--white); border-color:var(--muted); }
+  .sf-btn.on { background:var(--accent); color:var(--black); border-color:var(--accent); }
+  .skill-block.hide { display:none; }
+  .skill-icon-svg { width:44px; height:44px; margin-bottom:22px; display:block; stroke:var(--accent); fill:none; stroke-width:1.4; stroke-linecap:round; stroke-linejoin:round; transition:transform .3s; }
+  .skill-block:hover .skill-icon-svg { transform:translateY(-4px) rotate(-4deg); }
+  .skill-group { font-family:'Syne',sans-serif; font-size:.58rem; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:var(--accent2); margin-bottom:10px; }
+  .skill-proof { display:inline-flex; align-items:center; gap:8px; font-family:'Syne',sans-serif; font-size:.62rem; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--white); text-decoration:none; border-bottom:1px solid var(--accent); padding-bottom:2px; }
+  .skill-proof::after { content:'→'; transition:transform .2s; }
+  .skill-proof:hover::after { transform:translateX(4px); }
+  .tools-groups { display:grid; grid-template-columns:repeat(3,1fr); gap:32px; }
+  .tools-group-title { font-family:'Syne',sans-serif; font-size:.62rem; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:var(--accent); margin-bottom:14px; }
+  .tool-chip { cursor:none; }
+  @media (max-width: 900px) {
+    .hero-collage { display:none; }
+    .focus-strip { grid-template-columns:1fr; }
+    .tools-groups { grid-template-columns:1fr; }
+    .role-pill { font-size:.62rem; padding:7px 12px 7px 9px; }
+  }
+
+  /* ===== FIXES ===== */
+  .skills-grid > * { min-width: 0; }
+  @media (min-width: 901px) {
+    .hero-title { font-size: clamp(64px, 8vw, 118px); }
+    .hero-collage { width: min(37vw, 520px); }
+  }
+  @media (max-width: 640px) {
+    .hero-title { font-size: clamp(44px, 14vw, 72px); }
+    .skills-grid { grid-template-columns: 1fr; }
+    .skill-block { padding: 28px; }
+    .hero-roles { gap: 8px; }
+    section { padding: 80px 24px; }
+  }
+  .skills-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px 32px; margin:-24px 0 40px; }
+  .skills-head .skill-filters { margin:0; }
+  .view-switch { margin-left:auto; display:inline-flex; padding:4px; border:1px solid var(--border); border-radius:999px; background:rgba(var(--fg),.03); }
+  .view-switch button { font-family:'Syne',sans-serif; font-size:.68rem; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:11px 22px; border:0; border-radius:999px; background:transparent; color:var(--muted); transition:background .3s, color .3s; cursor:none; }
+  .view-switch button.on { background:var(--accent); color:#fff; }
+  .view-switch button:not(.on):hover { color:var(--white); }
+  .map-embed { display:none; }
+  #skills.map-on .map-embed { display:block; }
+  #skills.map-on .skills-grid, #skills.map-on .skill-filters { display:none; }
+  .map-embed iframe { width:100%; border:0; display:block; min-height:640px; background:transparent; color-scheme:normal; }
+  .map-note { font-size:.9rem; color:var(--muted); margin:0 0 20px; font-weight:300; }
+  .map-cta { margin-top: 56px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; padding: 32px 36px; border: 1px solid var(--border); border-radius: 22px; background: rgba(var(--fg), .02); }
+  .map-cta p { font-size: 1.05rem; color: rgba(var(--fg), .7); max-width: 560px; font-weight: 300; }
+  .map-cta .btn-primary { text-decoration: none; display: inline-block; }
+  #skills { margin-top: 0 !important; border-radius: 0 !important; padding-top: 150px !important; min-height: 100vh; }
+  .nav-links a.nav-current { color: var(--accent); }
 </style>
 <link rel="stylesheet" href="theme.css">
 <link rel="stylesheet" href="flow.css">
 <script src="theme.js"></script>
 <script src="flow.js" defer></script>
 </head>
-<body>
-<style>
-.cursor,.cursor-ring{position:fixed;pointer-events:none;top:0;left:0;border-radius:50%;display:none}
-.cursor{width:12px;height:12px;background:var(--accent);z-index:99999}
-.cursor-ring{width:36px;height:36px;border:1.5px solid var(--accent);z-index:99998;transition:width .2s,height .2s}
-@media (pointer:fine){.cursor,.cursor-ring{display:block}}
-nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:24px 48px;background:rgba(10,10,10,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
-.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:2px;color:var(--white);text-decoration:none}
-.nav-logo span{color:var(--accent)}
-.nav-links{display:flex;gap:36px;list-style:none}
-.nav-links a{color:var(--muted);text-decoration:none;font-family:Syne,sans-serif;font-size:.8rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;transition:color .2s}
-.nav-links a:hover,.nav-links a[aria-current]{color:var(--accent)}
-@media(max-width:900px){nav{padding:20px 24px}.nav-links{display:none}}
-</style>
-<div class="cursor" id="cursor"></div><div class="cursor-ring" id="cursorRing"></div>
+<body onmousemove="var d=document.getElementById('cursor');var r=document.getElementById('cursorRing');if(d){d.style.left=(event.clientX-6)+'px';d.style.top=(event.clientY-6)+'px';}if(r){r.style.left=(event.clientX-18)+'px';r.style.top=(event.clientY-18)+'px';}">
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
 <nav>
-  <a href="index.html#hero" class="nav-logo">MIA<span>.</span></a>
+  <a href="index.html" class="nav-logo">MIA<span>.</span></a>
   <ul class="nav-links">
     <li><a href="index.html#about">About</a></li>
     <li><a href="index.html#case-studies">Work</a></li>
-    <li><a href="index.html#skills">Skills</a></li>
-    <li><a href="skills.html" aria-current="page">Skills Map</a></li>
+    <li><a href="skills.html" class="nav-current">Skills</a></li>
     <li><a href="index.html#contact">Contact</a></li>
   </ul>
 </nav>
 
-<style>
-.head{padding:140px 48px 32px;display:flex;flex-wrap:wrap;gap:32px 64px;align-items:end;justify-content:space-between}
-.head h1{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(48px,7vw,96px);line-height:.95;letter-spacing:-.5px;margin-top:16px}
-.head h1 span{color:var(--accent)}
-.head p{max-width:520px;margin-top:20px;color:rgba(var(--fg),.6);font-weight:300;font-style:italic}
-.stats{display:flex;gap:32px}
-.stat{padding-left:20px;border-left:3px solid var(--accent)}
-.stat b{display:block;font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:3rem;line-height:1}
-.stat span{font-size:.85rem;color:var(--muted);white-space:nowrap}
-@media(max-width:900px){.head{padding:110px 24px 24px}.stats{gap:20px}.stat b{font-size:2.4rem}}
-</style>
-<header class="head">
-  <div>
-    <div class="label">Capabilities</div>
-    <h1>Skills <span>Map</span></h1>
-    <p>UX and CRM design across trust, security, AI and Salesforce. Open an area to see its skills, then pick a skill to see the work behind it.</p>
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label reveal">Capabilities</div>
+  <h2 class="section-title reveal">What I Do</h2>
+  <div class="skills-head reveal">
+    <div class="skill-filters">
+      <button class="sf-btn on" data-f="all">All</button>
+      <button class="sf-btn" data-f="design">Design</button>
+      <button class="sf-btn" data-f="ai">AI</button>
+      <button class="sf-btn" data-f="salesforce">Salesforce</button>
+    </div>
+    <div class="view-switch" role="group" aria-label="Skills view">
+      <button type="button" class="on" id="vCards" aria-pressed="true">Cards</button>
+      <button type="button" id="vMap" aria-pressed="false">Map</button>
+    </div>
   </div>
-  <div class="stats" id="stats"></div>
-</header>
-
-<style>
-.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:0 48px 14px}
-.bar input{flex:1 1 220px;max-width:360px;height:46px;padding:0 16px;background:var(--mid);border:1px solid var(--border);font-size:16px;outline:none}
-.bar input:focus{border-color:var(--accent)}
-.btn{height:46px;padding:0 20px;border:1px solid rgba(var(--fg),.3);background:none;font-family:Syne,sans-serif;font-weight:700;font-size:.72rem;letter-spacing:2px;text-transform:uppercase;transition:border-color .2s,color .2s,background .2s}
-.btn:hover{border-color:var(--white)}
-.btn[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--black)}
-.seg{display:flex}.seg .btn+.btn{border-left:0}
-.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 48px 12px}
-.chip{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:6px 14px;border:1px solid var(--border);background:none;font-family:Syne,sans-serif;font-size:.7rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--muted);transition:all .2s}
-.chip i{width:8px;height:8px;border-radius:50%;background:var(--k)}
-.key{display:inline-flex;align-items:center;gap:8px;margin-left:auto;font-size:.8rem;color:var(--muted)}.key i{width:11px;height:11px;border-radius:50%;border:2.5px solid var(--muted)}
-.chip:hover{color:var(--white);border-color:var(--k)}
-.chip[aria-pressed=true]{background:var(--k);border-color:var(--k);color:var(--black)}.chip[aria-pressed=true] i{background:var(--black)}
-@media(max-width:900px){.bar,.chips{padding-inline:24px}}
-</style>
-<div class="bar">
-  <input id="q" type="search" placeholder="Search skills, e.g. Figma, Prompt Builder" aria-label="Search skills">
-  <button class="btn" id="all">Open all</button>
-  <button class="btn" id="none">Close all</button>
-  <div class="seg" role="group" aria-label="View">
-    <button class="btn" id="vMap" aria-pressed="true">Map</button>
-    <button class="btn" id="vList" aria-pressed="false">List</button>
+  <div class="map-embed" id="mapEmbed">
+    <iframe id="mapFrame" title="Interactive skills map" loading="lazy"></iframe>
   </div>
-</div>
-<div class="chips"><span id="chips" style="display:contents"></span><span class="key"><i></i>Ring = has a case study</span></div>
+  <div class="skills-grid">
+    <div class="skill-block reveal" data-group="design" data-delay="0">
+      <svg class="skill-icon-svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.2-4.2M8.5 11h5M11 8.5v5"/></svg>
+      <div class="skill-group">Design</div>
+      <div class="skill-name">User Research</div>
+      <p class="skill-desc">Interviews, surveys, usability testing, and competitive analysis to uncover what users truly need.</p>
+      <a class="skill-proof" href="roomcraft-case-study.html">See RoomCraft</a>
+    </div>
+    <div class="skill-block reveal" data-group="design" data-delay="100">
+      <svg class="skill-icon-svg" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
+      <div class="skill-group">Design</div>
+      <div class="skill-name">Spatial Thinking</div>
+      <p class="skill-desc">A trained interior designer's instinct for flow, proportion, and how people naturally navigate environments, digital or physical.</p>
+      <a class="skill-proof" href="roomcraft-case-study.html">See RoomCraft</a>
+    </div>
+    <div class="skill-block reveal" data-group="design" data-delay="200">
+      <svg class="skill-icon-svg" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2M10 6h4"/></svg>
+      <div class="skill-group">Design</div>
+      <div class="skill-name">Prototyping</div>
+      <p class="skill-desc">Rapid low fidelity sketches to high fidelity interactive prototypes that communicate vision clearly.</p>
+      <a class="skill-proof" href="jobtracker-case-study.html">See Jobbrief</a>
+    </div>
+    <div class="skill-block reveal" data-group="design" data-delay="0">
+      <svg class="skill-icon-svg" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><path d="M17 13v8M13 17h8"/></svg>
+      <div class="skill-group">Design</div>
+      <div class="skill-name">Design Systems</div>
+      <p class="skill-desc">Building scalable component libraries and token based systems for consistent, maintainable products.</p>
+      <a class="skill-proof" href="ai-copilot-case-study.html#interface">See the Copilot panel</a>
+    </div>
+    <div class="skill-block reveal" data-group="design" data-delay="100">
+      <svg class="skill-icon-svg" viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18c1.5 0 2-1 1.5-2-.6-1.2.2-2.5 1.6-2.5H17a4 4 0 004-4c0-5-4-9.5-9-9.5z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg>
+      <div class="skill-group">Design</div>
+      <div class="skill-name">Visual Design</div>
+      <p class="skill-desc">A strong aesthetic eye shaped by years of interior design, applied to typography, color, and composition.</p>
+      <a class="skill-proof" href="luxury-furnishings-case-study.html">See Luxora</a>
+    </div>
+    <div class="skill-block reveal" data-group="design" data-delay="200">
+      <svg class="skill-icon-svg" viewBox="0 0 24 24"><path d="M9 11V5a1.5 1.5 0 013 0v5l5 1.5a2 2 0 011.4 2.4l-1 5A2 2 0 0115.5 21H11a3 3 0 01-2.4-1.2L4.5 14.5a1.5 1.5 0 012.3-1.9L9 15"/></svg>
+      <div class="skill-group">Design</div>
+      <div class="skill-name">Interaction Design</div>
+      <p class="skill-desc">Crafting intuitive flows and microinteractions, treating every screen like a room the user walks through.</p>
+      <a class="skill-proof" href="jobtracker-case-study.html">See Jobbrief</a>
+    </div>
+    <div class="skill-block reveal" data-group="ai" data-delay="0">
+      <svg class="skill-icon-svg" viewBox="0 0 24 24"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4z"/><path d="M18 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/><path d="M5 16l.6 1.4L7 18l-1.4.6L5 20l-.6-1.4L3 18l1.4-.6z"/></svg>
+      <div class="skill-group">AI</div>
+      <div class="skill-name">AI Product Design</div>
+      <p class="skill-desc">Designing explainable, human reviewed AI: confidence signals, citations, and fallbacks that earn trust.</p>
+      <a class="skill-proof" href="ai-copilot-case-study.html">See the Copilot</a>
+    </div>
+    <div class="skill-block reveal" data-group="ai" data-delay="100">
+      <svg class="skill-icon-svg" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9l2 2-2 2M12.5 13H16"/></svg>
+      <div class="skill-group">AI</div>
+      <div class="skill-name">Prompt Engineering</div>
+      <p class="skill-desc">System prompts with guardrails, structured outputs, and before/after evaluation against edge cases.</p>
+      <a class="skill-proof" href="ai-copilot-case-study.html#behind">See the prompts</a>
+    </div>
+    <div class="skill-block reveal" data-group="ai" data-delay="200">
+      <svg class="skill-icon-svg" viewBox="0 0 24 24"><path d="M4 4h12v8H8l-4 3z"/><path d="M20 9v8h-4l-4 3v-3"/></svg>
+      <div class="skill-group">AI</div>
+      <div class="skill-name">Conversation Design</div>
+      <p class="skill-desc">Sentiment aware replies, tone control, and honest "I cannot answer that" states for conversational UI.</p>
+      <a class="skill-proof" href="ai-copilot-case-study.html#interface">See the panel</a>
+    </div>
+    <div class="skill-block reveal" data-group="salesforce" data-delay="0">
+      <svg class="skill-icon-svg" viewBox="0 0 24 24"><path d="M7 18a4 4 0 010-8 5 5 0 019.6-1A4.5 4.5 0 0117 18z"/><path d="M9 14l2 2 4-4"/></svg>
+      <div class="skill-group">Salesforce</div>
+      <div class="skill-name">Salesforce Administration</div>
+      <p class="skill-desc">Certified admin: users, Lightning pages, Knowledge, and end user support.</p>
+      <a class="skill-proof" href="ai-copilot-case-study.html#behind">See the build</a>
+    </div>
+    <div class="skill-block reveal" data-group="salesforce" data-delay="100">
+      <svg class="skill-icon-svg" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.3 8-8 9-4.7-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+      <div class="skill-group">Salesforce</div>
+      <div class="skill-name">Security &amp; Access</div>
+      <p class="skill-desc">Profiles, permission sets, and field level security, so the right people see the right data and AI reads only what it should.</p>
+      <a class="skill-proof" href="ai-copilot-case-study.html#testing">See the defect log</a>
+    </div>
+    <div class="skill-block reveal" data-group="salesforce" data-delay="200">
+      <svg class="skill-icon-svg" viewBox="0 0 24 24"><rect x="3" y="3" width="6" height="5" rx="1"/><rect x="15" y="9.5" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><path d="M9 5.5h3.5v7H15M9 18.5h3.5v-6"/></svg>
+      <div class="skill-group">Salesforce</div>
+      <div class="skill-name">Flow Automation</div>
+      <p class="skill-desc">Screen Flows and record logic that connect Cases, Accounts, and Knowledge to AI prompts.</p>
+      <a class="skill-proof" href="ai-copilot-case-study.html#build">See the Flow</a>
+    </div>
+    <div class="skill-block reveal" data-group="salesforce" data-delay="0">
+      <svg class="skill-icon-svg" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>
+      <div class="skill-group">Salesforce</div>
+      <div class="skill-name">Data &amp; Integrations</div>
+      <p class="skill-desc">Custom fields, data models, and a Python script that reads and writes Cases through the Salesforce API.</p>
+      <a class="skill-proof" href="ai-copilot-case-study.html#build">See both builds</a>
+    </div>
+    <div class="skill-block reveal" data-group="salesforce" data-delay="100">
+      <svg class="skill-icon-svg" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9z"/><path d="M9 14l2 2 4-4"/></svg>
+      <div class="skill-group">Salesforce</div>
+      <div class="skill-name">UAT Testing</div>
+      <p class="skill-desc">Written test scripts with expected results, edge cases, and a defect log from real test runs.</p>
+      <a class="skill-proof" href="ai-copilot-case-study.html#testing">See the UAT plan</a>
+    </div>
+    <div class="skill-block reveal" data-group="salesforce" data-delay="200">
+      <svg class="skill-icon-svg" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 16v-4M12 16V8M17 16v-6"/></svg>
+      <div class="skill-group">Salesforce</div>
+      <div class="skill-name">Reports &amp; Dashboards</div>
+      <p class="skill-desc">Case reports and dashboards that track confidence mix, escalations, and whether agents accept the AI draft.</p>
+      <a class="skill-proof" href="ai-copilot-case-study.html#reporting">See the dashboard</a>
+    </div>
+  </div>
+  <div class="tools-section reveal">
+    <div class="tools-label">Tools &amp; Software</div>
+    <div class="tools-groups">
+      <div><div class="tools-group-title">Design</div><div class="tools-list"><span class="tool-chip">Figma</span><span class="tool-chip">Sketch</span><span class="tool-chip">Adobe XD</span><span class="tool-chip">Adobe Photoshop</span><span class="tool-chip">InVision</span><span class="tool-chip">Notion</span><span class="tool-chip">Scrum</span></div></div>
+      <div><div class="tools-group-title">AI &amp; Code</div><div class="tools-list"><span class="tool-chip">Claude</span><span class="tool-chip">Prompt Builder</span><span class="tool-chip">Python</span><span class="tool-chip">GitHub</span><span class="tool-chip">HTML &amp; CSS</span></div></div>
+      <div><div class="tools-group-title">Salesforce &amp; Spatial</div><div class="tools-list"><span class="tool-chip">Service Cloud</span><span class="tool-chip">Permission Sets</span><span class="tool-chip">Reports &amp; Dashboards</span><span class="tool-chip">Flow</span><span class="tool-chip">Lightning Knowledge</span><span class="tool-chip">SketchUp</span><span class="tool-chip">Revit</span><span class="tool-chip">AutoCAD</span></div></div>
+    </div>
+  </div>
+</section>
 
-<style>
-.main{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;padding:8px 48px 120px}
-.fig{position:relative;height:clamp(560px,74vh,780px);background:radial-gradient(circle at 50% 50%,var(--mid),var(--black) 72%);border:1px solid var(--border);overflow:hidden}
-.fig>svg{position:absolute;inset:0;width:100%;height:100%}
-svg text{font-family:'DM Sans',sans-serif}
-.lf text{font-size:13px;font-weight:400;fill:rgba(var(--fg),.85);paint-order:stroke;stroke:var(--black);stroke-width:4px;stroke-linejoin:round}
-.lf:hover text,.lf.sel text,.lf.hit text{fill:var(--white);font-weight:500}
-.lf.dim{opacity:.18}
-.br text{font-family:Syne,sans-serif;font-size:11.5px;font-weight:700;letter-spacing:1.6px;fill:#0a0a0a}
-.pop{animation:pop .35s ease-out both}
-@keyframes pop{from{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.6)}to{opacity:1;transform:none}}
-.list{display:none}
-.main.listv .fig{display:none}.main.listv .list{display:block}
-.list details{border:1px solid var(--border);margin-bottom:2px;background:var(--mid)}
-.list summary{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 18px;font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:1px;list-style:none}
-.list summary::-webkit-details-marker{display:none}
-.list summary i{width:10px;height:10px;border-radius:50%;background:var(--k);flex:none}
-.list summary small{margin-left:auto;font-family:Syne,sans-serif;font-size:.65rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
-.list ul{list-style:none;padding:0 8px 10px}
-.list li button{width:100%;text-align:left;min-height:44px;padding:8px 12px 8px 30px;border:0;background:none;font-size:16px;color:rgba(var(--fg),.75)}
-.list li button:hover,.list li button.sel{color:var(--white);background:rgba(var(--fg),.05)}
-.list li.dim{display:none}
-aside{background:var(--mid);border:1px solid var(--border);padding:32px 28px;align-self:start;position:sticky;top:96px}
-aside .tag{display:flex;align-items:center;gap:10px;font-family:Syne,sans-serif;font-size:.65rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--k)}
-aside .tag i{width:8px;height:8px;border-radius:50%;background:var(--k)}
-aside h2{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:2.4rem;line-height:1;letter-spacing:.5px;margin:14px 0 16px}
-aside p{margin-bottom:16px;color:rgba(var(--fg),.75);font-weight:300}
-aside .proof{border-left:3px solid var(--k);padding:2px 0 2px 14px;color:var(--white);font-size:.95rem;font-weight:400}
-aside h3{font-family:Syne,sans-serif;font-size:.62rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin:24px 0 10px}
-aside .rel{display:flex;flex-wrap:wrap;gap:6px}
-aside .rel button{min-height:36px;padding:4px 12px;border:1px solid var(--border);background:var(--black);font-size:.85rem;color:rgba(var(--fg),.7);transition:all .2s}
-aside .rel button:hover{border-color:var(--accent);color:var(--white)}
-.case-link{display:inline-flex;align-items:center;gap:10px;margin:4px 0 8px;font-family:Syne,sans-serif;font-size:.72rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--white);text-decoration:none;border-bottom:1px solid var(--accent);padding-bottom:2px;transition:color .2s}
-.case-link::after{content:'→';transition:transform .2s}
-.case-link:hover{color:var(--accent)}.case-link:hover::after{transform:translateX(4px)}
-aside{position:static}
-@media(min-width:1360px){.main{grid-template-columns:minmax(0,1fr) 340px}aside{position:sticky}}
-@media(max-width:900px){.main{padding:8px 24px 80px}}
-</style>
-<main class="main" id="main">
-  <div class="fig" id="fig"><svg id="s" role="img" aria-label="Mind map of Mia Young's skills"></svg></div>
-  <div class="list" id="list"></div>
-  <aside id="panel" aria-live="polite"></aside>
-</main>
-
-<style>
-footer{padding:32px 48px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
-.footer-copy{font-family:Syne,sans-serif;font-size:.7rem;letter-spacing:2px;text-transform:uppercase;color:#555}
-.footer-logo{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;letter-spacing:3px;color:#555;text-decoration:none}
-.footer-logo span{color:var(--accent)}
-@media(max-width:900px){footer{padding:24px;justify-content:center}}
-</style>
+<!-- FOOTER -->
 <footer>
-  <a href="index.html#skills" class="footer-copy" style="text-decoration:none">← Back to portfolio</a>
-  <a href="index.html#hero" class="footer-logo">MIA<span>.</span></a>
-  <span class="footer-copy">UX Portfolio · <a href="https://www.linkedin.com/in/miayoungdesigns/" target="_blank" rel="noopener" style="color:inherit">LinkedIn</a></span>
+  <span class="footer-copy">© 2026 Mia Designer</span>
+  <a href="index.html" class="footer-logo">MIA<span>.</span></a>
+  <span class="footer-copy">UX Portfolio · <a class="footer-link" href="https://www.linkedin.com/in/miayoungdesigns/" target="_blank" rel="noopener">LinkedIn</a></span>
 </footer>
 
 <script>
-{
-/* Each skill: [name, what it is, proof, optional case study link].
-   When the AI Support Triage Copilot page is live, put its file name in the empty "" below. */
-const D=[
- {n:"UX and Product Design",s:"UX",sum:"7+ years across UX/UI, focused on trust, security, AI and CRM experiences.",k:[
-  ["User research","Understanding users' goals and pain points before designing anything.","Research shaped the RoomCraft redesign from the first interview.","roomcraft-case-study.html"],
-  ["Journey mapping and analytics","Mapping end to end customer journeys and reading journey analytics to find friction.","Hands on journey analytics work alongside conversational AI and virtual agents."],
-  ["Wireframes and prototypes","Moving from sketches to clickable flows to test ideas early.","RoomCraft went from sketch to high fidelity prototype.","roomcraft-case-study.html"],
-  ["UI and visual design","Clean, consistent interfaces with an editorial eye shaped by interior design.","Blended editorial aesthetics with intuitive UX for a luxury furnishings brand.","luxury-furnishings-case-study.html"],
-  ["Data dense dashboards","Designing dashboards where many numbers stay readable and actionable.","Jobbrief turns a scattered job search into one pipeline that shows where to focus.","jobtracker-case-study.html"],
-  ["Design critique","Giving and taking structured feedback on designs and AI workflows.","Practiced critique of data-dense dashboards and AI workflows, anchored in real project experience."],
-  ["Trust and security UX","Designing experiences where users feel safe with their data and access.","The core theme of my UX and CRM design work."]]},
- {n:"Salesforce and CRM",s:"Salesforce",sum:"Certified Salesforce admin who designs CRM experiences, not just configures them.",k:[
-  ["Salesforce Admin certification","Certified Salesforce Administrator, also trained as a Salesforce Admin Specialist through Per Scholas (15 week program, 2026).","Working toward Trailblazer Ranger rank on Trailhead."],
-  ["User management and security","Creating and managing users, profiles and roles so the right people see the right data.","Hands on user management and security access work."],
-  ["Permission sets","Granting extra access by job need, layered on top of profiles, without creating new profiles.","Part of my security access work, covered in my Admin certification and Per Scholas training."],
-  ["Org-Wide Defaults","Setting the baseline record visibility for every object, starting locked down and opening up only where needed.","The foundation of every sharing model I build."],
-  ["Sharing rules","Opening record access to groups and roles beyond the Org-Wide Defaults, based on ownership or criteria.","Part of my security access skill set, covered in my Admin certification and Per Scholas training."],
-  ["Data modeling","Designing custom objects and relationships for a real business scenario.","Built and verified a full data model in Schema Builder for a home-maintenance membership demo org."],
-  ["Data import, export and quality","Loading, cleaning and keeping CRM data trustworthy.","Hands on data imports, exports and data quality work."],
-  ["Flows and Prompt Builder","Screen Flows plus Prompt Builder templates that put AI inside everyday workflows.","The core of my AI Support Triage Copilot build.","ai-copilot-case-study.html#build"],
-  ["Dynamic Forms and In-App Guidance","Lightning pages that adapt to context and guide users in the moment.","Completed Trailhead challenges on Dynamic Forms and In-App Guidance."],
-  ["Reports and filter logic","Building reports with custom filter logic that answer real questions.","Debugged report filter logic across Trailhead challenges."],
-  ["Testing and release support","Validating changes and supporting smooth releases.","Hands on testing and release support."],
-  ["User acceptance testing (UAT)","Planning test scripts and guiding real users through new features so they sign off before go-live.","Wrote a six scenario UAT script and logged defects for the AI Support Triage Copilot.","ai-copilot-case-study.html#testing"],
-  ["Knowledge articles","Writing Knowledge content that agents and AI can draw on.","Knowledge articles feed the triage Copilot's suggested answers.","ai-copilot-case-study.html#behind"]]},
- {n:"AI and Machine Learning",s:"AI",sum:"I design for and with AI, from conversational agents to AI-assisted coding.",k:[
-  ["Conversational AI and agents","Designing conversations and agent flows that feel helpful, not robotic.","Hands on experience with conversational AI and virtual agents."],
-  ["Claude, ChatGPT and Gemini","Fluent across the major assistants and when each one fits.","Daily hands on use for design, research and build work."],
-  ["AI Support Triage Copilot","AI that triages support cases inside Salesforce.","Built with Case AI fields, Knowledge, Prompt Builder and a Screen Flow, plus a separate Python version.","ai-copilot-case-study.html"],
-  ["AI product design","Designing products where AI does the heavy lifting and the user stays in control.","Jobbrief is an AI powered job search hub that connects multiple job boards into one smart pipeline.","jobtracker-case-study.html"],
-  ["Prompt design","Writing and iterating prompts and templates that produce reliable output.","Prompt Builder templates power the triage Copilot, tested against a deliberate hallucination trap.","ai-copilot-case-study.html#behind"],
-  ["ML for UX and product analytics","Applying machine learning to understand product behavior and user patterns.","The focus of my self directed AI engineering studies."],
-  ["AI coding agents","Building real software by directing AI coding agents.","Built Create & Calm, an HTML5 creative app, with an AI coding agent."]]},
- {n:"Technical and Data",s:"Technical",sum:"Comfortable going past the mockup into code, data and infrastructure.",k:[
-  ["HTML5, Canvas and Web Audio","Front-end build skills for interactive experiences.","Create & Calm: four mini-activities, a Web Audio sound engine and a three-layer canvas for paint clipping."],
-  ["Python","Scripting and building working prototypes.","Built a Python version of the triage Copilot.","ai-copilot-case-study.html#build"],
-  ["Git and GitHub","Version control and hosting portfolio work.","This portfolio is built and hosted on GitHub Pages."],
-  ["Networking, IoT and cloud","Foundations in how systems connect and scale.","Completed the Cisco Networking Academy curriculum: networking, IoT, Python, big data and cloud."]]},
- {n:"Brand and Business",s:"Brand",sum:"Brand strategist and founder who thinks about the business behind the design.",k:[
-  ["Brand strategy","Positioning, voice and identity that make a brand easy to choose.","A core service of RaiCreates Creative Wellness, my own creative practice."],
-  ["Art","Hands on art making, the creative core behind RaiCreates Creative Wellness.","I share my art process on my YouTube channel."],
-  ["Business model design","Shaping service and membership models around customer value.","Designed Young House Co, a home maintenance membership built on a Home Health Record."],
-  ["Government contracting research","Exploring federal opportunities for design services.","Researched SAM.gov opportunities with women owned small business set aside relevance."],
-  ["Content and video","Planning content and growing an audience.","I run an art-process YouTube channel."],
-  ["Video editing","Cutting raw footage into clear, engaging videos.","Used for my YouTube channel and my Salesforce portfolio video walkthrough."]]},
- {n:"Interior and Spatial Design",s:"Interior",sum:"Where my design career began: spaces, clients and immersive presentation.",k:[
-  ["Interior Design B.F.A.","Formal training in space, materials, human factors and presentation.","SUNY Buffalo State College, 2015 to 2019. That spatial thinking shows up in RoomCraft.","roomcraft-case-study.html"],
-  ["Designer at La-Z-Boy","Client facing design work from concept to close.","Helped lead the team's move to remote work during COVID."],
-  ["VR and AR presentations","Using immersive tech so clients experience a design before buying in.","Introduced VR/AR to clients and raised my close rate from 65% to 99%."],
-  ["Client consultation","Turning a client's needs and taste into a confident decision.","The skill behind that 99% close rate."]]},
- {n:"Collaboration and Process",s:"Process",sum:"I make teams work better: agile delivery, training and support.",k:[
-  ["Scrum certified","Agile ceremonies, backlogs and iterative delivery.","Holds a Scrum certification."],
-  ["Remote team design ops","Keeping design work flowing when the team goes distributed.","Proposed a weekly deep collaboration design meeting at La-Z-Boy: about 20% growth in timely design execution."],
-  ["End-user support","Troubleshooting problems from the user's side of the screen.","Hands on end-user support and troubleshooting."],
-  ["Training and documentation","Clear docs, guides and training that help people adopt tools.","Documentation, user training and knowledge articles."],
-  ["Debugging and problem solving","Tracking down root causes methodically.","Resolved API naming errors, org mismatches and field type issues across Trailhead challenges."]]}
-];
-const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const total=D.reduce((a,b)=>a+b.k.length,0);
-document.getElementById('stats').innerHTML=`<div class="stat"><b>${D.length}</b><span>Skill areas</span></div><div class="stat"><b>${total}</b><span>Skills</span></div><div class="stat"><b>7+</b><span>Years designing</span></div>`;
-const open=new Set([0]);let sel=null,q='',firstDraw=true;
-const s=document.getElementById('s'),main=document.getElementById('main'),panel=document.getElementById('panel');
-const match=(b,i)=>!q||D[b].k[i].slice(0,3).join(' ').toLowerCase().includes(q);
-const bMatch=b=>!q||D[b].k.some((_,i)=>match(b,i))||D[b].n.toLowerCase().includes(q);
-function chips(){document.getElementById('chips').innerHTML=D.map((b,i)=>`<button class="chip" data-b="${i}" style="--k:var(--c${i})" aria-pressed="${open.has(i)}"><i></i>${esc(b.s)}</button>`).join('')}
-function draw(){
-  const W=s.clientWidth,H=s.clientHeight;if(!W)return;
-  const cx=W/2,cy=H/2,R1x=Math.max(122,Math.min(W*.15,180));
-  const colR=Math.max(cx+R1x+86,Math.min(W-255,cx+R1x+150)),colL=W-colR;
-  const SIDE=[0,1,1,1,0,0,0],ORD=[0,0,1,2,3,2,1];
-  const B=D.map((b,bi)=>{const right=!!SIDE[bi],cnt=SIDE.filter(x=>x===SIDE[bi]).length,sp=Math.min(H*.2,150);return{bi,right,bx:cx+(right?R1x:-R1x),by:cy+(ORD[bi]-(cnt-1)/2)*sp}});
-  const pos={};
-  [true,false].forEach(side=>{
-    const gs=B.filter(g=>g.right===side&&open.has(g.bi)).sort((x,y)=>x.by-y.by);if(!gs.length)return;
-    const N=gs.reduce((t,g)=>t+D[g.bi].k.length,0),gap=16,sp=Math.min(32,(H-48-gap*(gs.length-1))/Math.max(1,N-1));
-    let cur=24;gs.forEach(g=>{g.h=(D[g.bi].k.length-1)*sp;g.st=Math.max(g.by-g.h/2,cur);cur=g.st+g.h+sp+gap});
-    let lim=H-24;[...gs].reverse().forEach(g=>{if(g.st+g.h>lim)g.st=lim-g.h;lim=g.st-sp-gap});
-    gs.forEach(g=>D[g.bi].k.forEach((_,i)=>pos[g.bi+'-'+i]=[side?colR:colL,Math.max(16,g.st)+i*sp]));
+  // Custom cursor
+  window.addEventListener('mousemove', function(e) {
+    var curDot = document.getElementById('cursor');
+    var curRing = document.getElementById('cursorRing');
+    if (curDot) { curDot.style.left = (e.clientX - 6) + 'px'; curDot.style.top = (e.clientY - 6) + 'px'; }
+    if (curRing) { curRing.style.left = (e.clientX - 18) + 'px'; curRing.style.top = (e.clientY - 18) + 'px'; }
   });
-  let e='',nodes='';
-  B.forEach(({bi,bx,by,right})=>{
-    const b=D[bi],col=`var(--c${bi})`,dim=!bMatch(bi);
-    e+=`<path d="M${cx} ${cy} C${(cx+bx)/2} ${cy} ${(cx+bx)/2} ${by} ${bx} ${by}" stroke="${col}" stroke-width="2" fill="none" opacity="${dim?.12:.5}"/>`;
-    if(open.has(bi))b.k.forEach((k,i)=>{
-      const [lx,ly]=pos[bi+'-'+i],mx=(bx+lx)/2,anc=right?'start':'end',tx=right?12:-12;
-      const hit=q&&match(bi,i),d=q&&!hit,isSel=sel&&sel[0]===bi&&sel[1]===i,link=k[3];
-      e+=`<path d="M${bx} ${by} C${mx} ${by} ${mx} ${ly} ${lx} ${ly}" stroke="${col}" stroke-width="1.2" fill="none" opacity="${d?.1:.4}"/>`;
-      nodes+=`<g class="lf${d?' dim':''}${hit?' hit':''}${isSel?' sel':''}${firstDraw?'':' pop'}" style="--dx:${(bx-lx).toFixed(0)}px;--dy:${(by-ly).toFixed(0)}px" data-b="${bi}" data-i="${i}" tabindex="0" role="button" aria-label="${esc(k[0])}">${isSel?`<circle cx="${lx}" cy="${ly}" r="11" fill="none" stroke="${col}" stroke-width="1.5"/>`:''}<circle cx="${lx}" cy="${ly}" r="${link?6:5}" fill="${link?'var(--black)':col}" stroke="${col}" stroke-width="${link?2.5:0}"/><text x="${lx+tx}" y="${ly+5}" text-anchor="${anc}">${esc(k[0])}</text></g>`;
+
+  document.querySelectorAll('a, button, .case-card, .skill-block').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      document.getElementById('cursor').style.width = '20px';
+      document.getElementById('cursor').style.height = '20px';
+      document.getElementById('cursorRing').style.width = '56px';
+      document.getElementById('cursorRing').style.height = '56px';
+      document.getElementById('cursorRing').style.borderColor = 'rgba(255,77,28,0.5)';
     });
-    const w=b.s.length*10+52;
-    nodes+=`<g class="br" data-br="${bi}" tabindex="0" role="button" aria-expanded="${open.has(bi)}" aria-label="${esc(b.n)}" opacity="${dim?.3:1}"><rect x="${bx-w/2}" y="${by-17}" width="${w}" height="34" fill="${col}"/><text x="${bx-9}" y="${by+4}" text-anchor="middle">${esc(b.s.toUpperCase())}</text><text x="${bx+w/2-15}" y="${by+4}" text-anchor="middle" style="font-weight:400;letter-spacing:0">${open.has(bi)?'−':b.k.length}</text></g>`;
+    el.addEventListener('mouseleave', () => {
+      document.getElementById('cursor').style.width = '12px';
+      document.getElementById('cursor').style.height = '12px';
+      document.getElementById('cursorRing').style.width = '36px';
+      document.getElementById('cursorRing').style.height = '36px';
+      document.getElementById('cursorRing').style.borderColor = 'var(--accent)';
+    });
   });
-  nodes+=`<g class="br" data-center tabindex="0" role="button" aria-label="Overview"><circle cx="${cx}" cy="${cy}" r="46" fill="var(--black)" stroke="var(--accent)" stroke-width="1.5"/><circle cx="${cx}" cy="${cy}" r="54" fill="none" stroke="var(--border)" stroke-dasharray="3 5"/><text x="${cx}" y="${cy+10}" text-anchor="middle" style="font-family:'Bebas Neue',sans-serif;font-size:28px;font-weight:400;letter-spacing:2px;fill:var(--white)">MIA<tspan style="fill:var(--accent)">.</tspan></text></g>`;
-  s.innerHTML=e+nodes;
-}
-const ro=new ResizeObserver(()=>{firstDraw=true;draw();firstDraw=false});ro.observe(s);
-function list(){
-  document.getElementById('list').innerHTML=D.map((b,bi)=>`<details ${open.has(bi)||q&&bMatch(bi)?'open':''} style="--k:var(--c${bi})"><summary><i></i>${esc(b.n)}<small>${b.k.length} skills</small></summary><ul>${b.k.map((k,i)=>`<li class="${q&&!match(bi,i)?'dim':''}"><button data-b="${bi}" data-i="${i}" class="${sel&&sel[0]===bi&&sel[1]===i?'sel':''}">${esc(k[0])}</button></li>`).join('')}</ul></details>`).join('');
-}
-function showPanel(){
-  if(!sel){panel.style.setProperty('--k','var(--accent)');panel.innerHTML=`<span class="tag"><i></i>Overview</span><h2>UX and CRM designer</h2><p>Seven years of design that started in physical spaces and moved into digital products, CRM and AI.</p><p class="proof" style="--k:var(--c5)">Raised my client close rate from 65% to 99% by introducing VR/AR presentations.</p><p class="proof" style="--k:var(--c3)">About 20% growth in timely design execution after I proposed a weekly deep collaboration meeting.</p><h3>Explore an area</h3><div class="rel">${D.map((b,i)=>`<button data-go="${i}">${esc(b.s)}</button>`).join('')}</div>`;return}
-  const [bi,i]=sel,b=D[bi],k=b.k[i];
-  panel.style.setProperty('--k',`var(--c${bi})`);
-  panel.innerHTML=`<span class="tag"><i></i>${esc(b.n)}</span><h2>${esc(k[0])}</h2><p>${esc(k[1])}</p><p class="proof">${esc(k[2])}</p>${k[3]?`<a class="case-link" href="${esc(k[3])}">View case study</a>`:''}<h3>More in ${esc(b.s)}</h3><div class="rel">${b.k.map((x,j)=>j===i?'':`<button data-b="${bi}" data-i="${j}">${esc(x[0])}</button>`).join('')}</div><h3>About this area</h3><p style="font-size:.9rem">${esc(b.sum)}</p>`;
-}
-function render(){chips();draw();list();showPanel();hover()}
-function pick(bi,i){sel=[bi,i];open.add(bi);render()}
-function toggle(bi){open.has(bi)?open.delete(bi):open.add(bi);render()}
-document.addEventListener('click',ev=>{
-  const t=ev.target.closest('[data-i],[data-br],[data-center],[data-b],[data-go]');if(!t)return;
-  if(t.dataset.i!==undefined)pick(+t.dataset.b,+t.dataset.i);
-  else if(t.dataset.br!==undefined)toggle(+t.dataset.br);
-  else if(t.hasAttribute('data-center')){sel=null;render()}
-  else if(t.dataset.go!==undefined){open.clear();open.add(+t.dataset.go);sel=[+t.dataset.go,0];render()}
-  else if(t.dataset.b!==undefined)toggle(+t.dataset.b);
-});
-s.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){const g=ev.target.closest('g');if(g){ev.preventDefault();g.dispatchEvent(new MouseEvent('click',{bubbles:true}))}}});
-document.getElementById('q').addEventListener('input',ev=>{q=ev.target.value.trim().toLowerCase();if(q)D.forEach((_,b)=>{if(D[b].k.some((__,i)=>match(b,i)))open.add(b)});render()});
-document.getElementById('all').onclick=()=>{D.forEach((_,i)=>open.add(i));render()};
-document.getElementById('none').onclick=()=>{open.clear();render()};
-const setView=v=>{main.classList.toggle('listv',v==='list');document.getElementById('vMap').setAttribute('aria-pressed',v==='map');document.getElementById('vList').setAttribute('aria-pressed',v==='list');if(v==='map')draw()};
-document.getElementById('vMap').onclick=()=>setView('map');
-document.getElementById('vList').onclick=()=>setView('list');
-/* custom cursor, same as the main site */
-const cd=document.getElementById('cursor'),cr=document.getElementById('cursorRing');
-addEventListener('mousemove',e=>{cd.style.transform=`translate(${e.clientX-6}px,${e.clientY-6}px)`;cr.style.transform=`translate(${e.clientX-18}px,${e.clientY-18}px)`});
-function hover(){document.querySelectorAll('a,button,input,.lf,.br').forEach(el=>{if(el.dataset.h)return;el.dataset.h=1;el.addEventListener('mouseenter',()=>{cr.style.width=cr.style.height='56px';cr.style.marginLeft=cr.style.marginTop='-10px'});el.addEventListener('mouseleave',()=>{cr.style.width=cr.style.height='36px';cr.style.marginLeft=cr.style.marginTop='0'})})}
-setView(innerWidth<950?'list':'map');render();firstDraw=false;
-}
+
+  // Mark body as JS-ready so reveal animations activate
+  document.body.classList.add("js-ready");
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        const delay = entry.target.dataset.delay || 0;
+        setTimeout(() => entry.target.classList.add('visible'), parseInt(delay));
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0, rootMargin: "0px 0px -40px 0px" });
+  reveals.forEach(el => observer.observe(el));
+
+
+  // Safety fallback: show any reveals still hidden after 2s
+  setTimeout(() => { reveals.forEach(el => el.classList.add("visible")); }, 2000);
+
+  // Skill filters
+  document.querySelectorAll('.sf-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('.sf-btn').forEach(function(b){ b.classList.toggle('on', b===btn); });
+      var f = btn.dataset.f;
+      document.querySelectorAll('.skill-block').forEach(function(el){
+        el.classList.toggle('hide', f !== 'all' && el.dataset.group !== f);
+        if (!el.classList.contains('hide')) el.classList.add('visible');
+      });
+    });
+  });
 </script>
-<style>
-html[data-theme="light"]{--c0:#d93a0b;--c1:#1565c0;--c2:#6b3fd0;--c3:#1b7f50;--c4:#c2185b;--c5:#a06f08;--c6:#141414}
-html[data-theme="light"] .br text{fill:#fff}
-html[data-theme="light"] .btn[aria-pressed=true],html[data-theme="light"] .chip[aria-pressed=true]{color:#fff}
-html[data-theme="light"] .chip[aria-pressed=true] i{background:#fff}
-html[data-theme="light"] .btn{border-color:rgba(20,20,20,.3)}
-html[data-theme="light"] .fig{background:radial-gradient(circle at 50% 50%,#fff,var(--black) 75%)}
-.seg{border-radius:0;overflow:visible;flex:none}.seg .btn{flex:none}
-</style>
+
+<script>
+(function(){
+  var sec=document.getElementById('skills'),frame=document.getElementById('mapFrame'),
+      bc=document.getElementById('vCards'),bm=document.getElementById('vMap');
+  if(!sec||!frame) return;
+  function setView(v,scroll){
+    var map=v==='map';
+    sec.classList.toggle('map-on',map);
+    bc.classList.toggle('on',!map); bm.classList.toggle('on',map);
+    bc.setAttribute('aria-pressed',!map); bm.setAttribute('aria-pressed',map);
+    if(map&&!frame.getAttribute('src')) frame.setAttribute('src','skills-map.html?embed=1');
+    if(scroll) sec.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  bc.addEventListener('click',function(){setView('cards')});
+  bm.addEventListener('click',function(){setView('map')});
+  window.addEventListener('message',function(e){
+    if(e.data&&e.data.type==='skills-map-height') frame.style.height=Math.max(640,e.data.h)+'px';
+  });
+  document.addEventListener('click',function(e){
+    if(e.target.closest('.theme-toggle')) setTimeout(function(){
+      try{frame.contentWindow.postMessage({type:'mia-theme',v:document.documentElement.getAttribute('data-theme')},'*')}catch(x){}
+    },30);
+  });
+  function hash(){ if(location.hash==='#map'){ setView('map'); sec.scrollIntoView(); } }
+  window.addEventListener('hashchange',hash); hash();
+})();
+</script>
 </body>
 </html>
