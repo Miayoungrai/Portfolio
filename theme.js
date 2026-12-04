@@ -34,6 +34,13 @@
       save(next);
       label(btn);
     });
+    var li = document.createElement('a');
+    li.className = 'nav-social';
+    li.href = 'https://www.linkedin.com/in/miayoungdesigns/';
+    li.target = '_blank'; li.rel = 'noopener';
+    li.setAttribute('aria-label', 'Mia on LinkedIn'); li.title = 'LinkedIn';
+    li.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 110-4.2 2.1 2.1 0 010 4.2zM7.1 20.5H3.6V9h3.5v11.5z"/></svg>';
+    nav.appendChild(li);
     nav.appendChild(btn);
   });
 })();
