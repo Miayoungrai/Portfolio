@@ -410,6 +410,58 @@
     .dash{padding:18px;}
     .bar-row{grid-template-columns:78px 1fr 40px;}
   }
+
+  /* ===== Proof screenshots with callouts ===== */
+  .glance{display:grid;grid-template-columns:repeat(3,1fr);gap:0;max-width:960px;margin:0 auto;padding:0 48px;position:relative;top:-1px;}
+  .glance-card{padding:28px 28px 30px;border:1px solid var(--border);margin-left:-1px;background:rgba(var(--fg),.02);}
+  .glance-card h4{font-family:'Syne',sans-serif;font-size:.6rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:10px;}
+  .glance-card p{font-size:.95rem;line-height:1.6;color:rgba(var(--fg),.82);font-weight:400;}
+  .proof{margin:40px 0;}
+  .proof-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px;align-items:start;}
+  .proof-grid.narrow{grid-template-columns:minmax(0,360px) minmax(0,1fr);}
+  .frame{background:var(--mid);border:1px solid var(--border);border-radius:10px;overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,.22);}
+  .frame-bar{display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid var(--border);}
+  .frame-bar i{width:9px;height:9px;border-radius:50%;background:rgba(var(--fg),.22);display:block;}
+  .frame-bar span{margin-left:10px;font-family:'Syne',sans-serif;font-size:.54rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);}
+  .frame-img{position:relative;line-height:0;cursor:zoom-in;background:#fff;}
+  .frame-img img{display:block;width:100%;height:auto;}
+  .frame-img .zoom{position:absolute;right:10px;bottom:10px;background:rgba(10,10,10,.78);color:#fff;font-family:'Syne',sans-serif;font-size:.5rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:6px 9px;border-radius:20px;line-height:1;opacity:0;transition:opacity .2s;}
+  .frame-img:hover .zoom{opacity:1;}
+  .pin{position:absolute;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font-family:'Syne',sans-serif;font-size:.72rem;font-weight:800;display:flex;align-items:center;justify-content:center;line-height:1;box-shadow:0 0 0 3px rgba(255,255,255,.9),0 4px 12px rgba(0,0,0,.4);z-index:2;}
+  .pin.warn{background:#d98a00;}
+  .pin::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:2px solid var(--accent);opacity:0;animation:pinpulse 2.4s ease-out infinite;}
+  .pin.warn::after{border-color:#d98a00;}
+  @keyframes pinpulse{0%{transform:scale(.8);opacity:.7}100%{transform:scale(1.9);opacity:0}}
+  .legend{list-style:none;margin:0;padding:0;}
+  .legend li{display:grid;grid-template-columns:30px 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--border);}
+  .legend li:first-child{padding-top:2px;}
+  .legend li:last-child{border-bottom:0;}
+  .legend .n{width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font-family:'Syne',sans-serif;font-size:.7rem;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px;}
+  .legend .n.warn{background:#d98a00;}
+  .legend strong{display:block;font-family:'Syne',sans-serif;font-size:.8rem;letter-spacing:.3px;margin-bottom:4px;color:var(--white);}
+  .legend p{font-size:.9rem;line-height:1.6;color:rgba(var(--fg),.72);margin:0;}
+  .proof-cap{font-family:'Syne',sans-serif;font-size:.58rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin:0 0 14px;}
+  .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:28px 0 8px;}
+  .trio .frame-img{background:#f3f3f3;}
+  .trio-item h5{font-family:'Syne',sans-serif;font-size:.62rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--blue);margin:14px 0 6px;}
+  .trio-item p{font-size:.88rem;line-height:1.6;color:rgba(var(--fg),.72);}
+  .trio-item .pin{width:22px;height:22px;font-size:.62rem;}
+  .tip{display:grid;grid-template-columns:44px 1fr;gap:18px;align-items:start;border-left:3px solid var(--accent);background:rgba(var(--fg),.03);padding:22px 26px;margin:36px 0;}
+  .tip svg{width:30px;height:30px;stroke:var(--accent);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+  .tip h5{font-family:'Syne',sans-serif;font-size:.62rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:6px;}
+  .tip p{font-size:.98rem;line-height:1.65;color:rgba(var(--fg),.85);margin:0;font-weight:400;}
+  .lightbox{position:fixed;inset:0;background:rgba(8,8,8,.92);display:none;align-items:center;justify-content:center;z-index:9999;padding:24px;cursor:zoom-out;}
+  .lightbox.on{display:flex;}
+  .rs-panel{display:none;}
+  .rs-panel.on{display:block;}
+  .lightbox img{max-width:100%;max-height:100%;border-radius:6px;box-shadow:0 20px 80px rgba(0,0,0,.6);}
+  @media(max-width:900px){
+    .glance{grid-template-columns:1fr;padding:0 24px;}
+    .glance-card{margin-left:0;margin-top:-1px;}
+    .proof-grid,.proof-grid.narrow{grid-template-columns:1fr;gap:20px;}
+    .trio{grid-template-columns:1fr;}
+    .tip{grid-template-columns:1fr;gap:10px;}
+  }
 </style>
 <link rel="stylesheet" href="theme.css">
 <script src="theme.js"></script>
@@ -514,6 +566,13 @@
   <div class="cs-stat"><div class="cs-stat-num" data-to="2">0</div><div class="cs-stat-label">Working builds</div></div>
   <div class="cs-stat"><div class="cs-stat-num" data-to="3">0</div><div class="cs-stat-label">Interface states</div></div>
   <div class="cs-stat"><div class="cs-stat-num" data-to="9">0</div><div class="cs-stat-label">Fields mapped to UI</div></div>
+</div>
+
+
+<div class="glance reveal">
+  <div class="glance-card"><h4>The problem</h4><p>AI drafts sound sure of themselves even when they are wrong, and busy agents skim and send.</p></div>
+  <div class="glance-card"><h4>The approach</h4><p>Draft only from approved policy, show a confidence level, cite the source, and refuse to guess.</p></div>
+  <div class="glance-card"><h4>The proof</h4><p>Built and tested in Salesforce: five prompt templates, a Screen Flow, and two live cases. One answered, one correctly refused.</p></div>
 </div>
 
 <div class="cs-body">
@@ -639,6 +698,16 @@ Approved Knowledge Base Policy: {Policy}</pre>
       <p>The weak prompt did not fail loudly. The reply was empathetic, well written, and mostly consistent with policy, which is exactly why it is dangerous. It quietly made a business decision no one with authority had approved. <strong>Failures that sound right are the ones agents actually send.</strong></p>
     </div>
 
+
+    <h3 class="cs-sub-title">The strict prompts, running in Prompt Builder</h3>
+    <p class="cs-text">These are the live previews for the disaster-waiver ticket. Same customer, same question, and each template gives one short answer the Flow can store.</p>
+    <div class="trio reveal">
+      <div class="trio-item"><div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>Triage Citation</span></div><div class="frame-img" data-zoom><img src="img/sf-pb-citation.jpg" alt="Prompt Builder preview of the Triage Citation template returning NONE" loading="lazy"><span class="pin" style="left:40%;top:59%">1</span><span class="pin" style="left:71%;top:32.5%">2</span><span class="zoom">Click to enlarge</span></div></div><h5>Citation</h5><p><b>1</b> The policy input came back empty. <b>2</b> So the only honest answer is <code>NONE</code>.</p></div>
+      <div class="trio-item"><div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>Triage Confidence</span></div><div class="frame-img" data-zoom><img src="img/sf-pb-confidence.jpg" alt="Prompt Builder preview of the Triage Confidence template returning Low" loading="lazy"><span class="pin" style="left:4.5%;top:41%">1</span><span class="pin" style="left:55%;top:32%">2</span><span class="zoom">Click to enlarge</span></div></div><h5>Confidence</h5><p><b>1</b> The policy covers billing and pausing, not disasters. <b>2</b> Result: <code>Low</code>.</p></div>
+      <div class="trio-item"><div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>Triage Reply</span></div><div class="frame-img" data-zoom><img src="img/sf-pb-reply.jpg" alt="Prompt Builder preview of the Triage Reply template returning NO DRAFT" loading="lazy"><span class="pin" style="left:4.5%;top:50.7%">1</span><span class="pin" style="left:56%;top:33%">2</span><span class="zoom">Click to enlarge</span></div></div><h5>Reply</h5><p><b>1</b> The task says to use only policy facts. <b>2</b> Nothing applies, so it returns <code>NO DRAFT</code>.</p></div>
+    </div>
+    <div class="tip"><div><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0012 3z"/></svg></div><div><h5>Design takeaway</h5><p>Three templates, three one-word or one-line answers. Small outputs are easy to validate, easy to store in a field, and easy for an agent to scan.</p></div></div>
+
     <h3 class="cs-sub-title">What I got wrong the first time</h3>
     <p class="cs-text">My first confidence prompt said to use High "only if the policy directly answers the issue." On the disaster-waiver ticket it still returned <strong>High</strong>, because the model read the policy's mention of billing and uptime credits as close enough to a waiver request.</p>
     <p class="cs-text">I rewrote the criteria. High now requires a sentence that states what the company will do for this exact situation. Medium means the policy partly applies but leaves a key detail out. Low means the policy is silent, loosely related, or only says what is <em>not</em> included. I added a default: when unsure, reply Low. I then reran the ticket the policy covers directly as a control, so the stricter rules would not tip into a Copilot that refuses everything.</p>
@@ -655,7 +724,27 @@ Approved Knowledge Base Policy: {Policy}</pre>
       <div class="cs-step"><div class="cs-step-num">B</div><div><div class="cs-step-title">Python prototype</div><div class="cs-step-desc">A script reads Cases, comment threads, and Knowledge articles through the Salesforce API, sends them to an LLM with the guardrailed prompt, parses a structured response, and writes sentiment, confidence, summary, reply, and citation back to the Case. It sets the escalation flag whenever confidence is Low. Finer control over output format and easier to version and test.</div></div></div>
     </div>
     <div class="pipe reveal"><div id="pipeline"></div></div>
-    <figure class="shot reveal"><img src="img/sf-case-fields.svg" alt="Illustration of a Salesforce Case record with the AI fields filled in"><figcaption>Illustration: the Case record after Run AI Triage fills the AI fields</figcaption></figure>
+
+    <h3 class="cs-sub-title">The data model</h3>
+    <p class="cs-text">Five custom fields on the Case hold everything the Copilot produces. Nothing else on the record changes.</p>
+    <div class="proof-grid "><div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>Setup · Case fields</span></div><div class="frame-img" data-zoom><img src="img/sf-fields.jpg" alt="Salesforce Object Manager list of the AI fields on the Case object" loading="lazy"><span class="pin" style="left:74%;top:40%">1</span><span class="pin" style="left:74%;top:51.5%">2</span><span class="pin" style="left:74%;top:64%">3</span><span class="zoom">Click to enlarge</span></div></div><ol class="legend"><li><span class="n">1</span><div><strong>Picklists</strong><p>AI Sentiment and AI Confidence only accept the values I defined, so the model cannot invent a new label.</p></div></li><li><span class="n">2</span><div><strong>Short text</strong><p>AI Source Citation holds one sentence from the policy. Short on purpose.</p></div></li><li><span class="n">3</span><div><strong>Long text</strong><p>AI Suggested Reply and AI Summary have room for a full draft and bullets.</p></div></li></ol></div>
+    <h3 class="cs-sub-title">The Flow</h3>
+    <p class="cs-text">The finished Screen Flow runs gather, check, prompt, save, in that order. I built the skeleton first and added the AI steps once the lookups worked.</p>
+    <div class="proof-grid narrow"><div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>Run AI Triage · finished flow</span></div><div class="frame-img" data-zoom><img src="img/sf-flow-full.jpg" alt="Finished Run AI Triage Screen Flow with five prompt calls and a no-policy branch" loading="lazy"><span class="pin" style="left:8%;top:15.5%">1</span><span class="pin" style="left:8%;top:36%">2</span><span class="pin" style="left:8%;top:44.6%">3</span><span class="pin" style="left:8%;top:88%">4</span><span class="pin" style="left:94%;top:44.6%">5</span><span class="zoom">Click to enlarge</span></div></div><div><ol class="legend"><li><span class="n">1</span><div><strong>Gather context</strong><p>Four lookups: the Case, the Account (for Customer Tier), the comments, and the Knowledge article. A loop joins the comments into one thread.</p></div></li><li><span class="n">2</span><div><strong>Check before calling AI</strong><p>If no article is found, the flow stops here. No policy means no prompt runs.</p></div></li><li><span class="n">3</span><div><strong>Five prompt calls</strong><p>Each prompt template is followed by an assignment that stores its single answer.</p></div></li><li><span class="n">4</span><div><strong>One save</strong><p>A single update writes all five values back to the Case.</p></div></li><li><span class="n">5</span><div><strong>Honest fallback</strong><p>The No Policy screen tells the agent no approved policy was found.</p></div></li></ol><p class="proof-cap" style="margin-top:26px">Where it started</p><div style="max-width:200px"><div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>Version 1 skeleton</span></div><div class="frame-img" data-zoom><img src="img/sf-flow-skeleton.jpg" alt="First skeleton of the flow before the AI steps were added" loading="lazy"><span class="zoom">Click to enlarge</span></div></div></div></div></div>
+    
+    <h3 class="cs-sub-title">Same build, two outcomes</h3>
+    <p class="cs-text">The real test is what happens on a ticket the policy does and does not cover. Switch between the two cases below.</p>
+    <div class="seg" id="rsSeg"><button class="on" data-r="c1">Case 1: policy covers it</button><button data-r="c2">Case 2: policy is silent</button></div>
+    <div class="rs-panel on" data-r="c1">
+      <div class="proof-grid "><div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>Case 1 · Accidental Annual Plan upgrade</span></div><div class="frame-img" data-zoom><img src="img/sf-case1-top.jpg" alt="Case 1 record showing Frustrated sentiment, High confidence and a policy citation" loading="lazy"><span class="pin" style="left:61%;top:47%">2</span><span class="pin" style="left:61%;top:53.5%">3</span><span class="pin" style="left:63.5%;top:60%">4</span><span class="pin" style="left:61%;top:72%">5</span><span class="pin" style="left:67%;top:33%">1</span><span class="zoom">Click to enlarge</span></div></div><ol class="legend"><li><span class="n">1</span><div><strong>Run AI Triage</strong><p>One action on the Case feed. The agent stays on the record.</p></div></li><li><span class="n">2</span><div><strong>Sentiment: Frustrated</strong><p>Matches the thread. The customer mentions their CFO is asking about the $2,400 charge.</p></div></li><li><span class="n">3</span><div><strong>Confidence: High</strong><p>Earned, because the Enterprise policy states the 14 day refund rule directly.</p></div></li><li><span class="n">4</span><div><strong>Source citation</strong><p>The exact policy sentence, so the agent can verify the draft in seconds.</p></div></li><li><span class="n">5</span><div><strong>Escalation Flag: off</strong><p>Policy covers the request, so no manager is needed.</p></div></li></ol></div>
+      <div class="proof-grid "><div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>Case 1 · Summary and suggested reply</span></div><div class="frame-img" data-zoom><img src="img/sf-case1-summary.jpg" alt="Case 1 AI Summary and AI Suggested Reply fields" loading="lazy"><span class="pin" style="left:65.8%;top:50%">1</span><span class="pin warn" style="left:65.8%;top:66%">2</span><span class="pin" style="left:65.8%;top:81.5%">3</span><span class="zoom">Click to enlarge</span></div></div><ol class="legend"><li><span class="n">1</span><div><strong>AI Summary</strong><p>Two bullets: what the customer wants and which tier they are on.</p></div></li><li><span class="n warn">2</span><div><strong>Known issue, D-06</strong><p>The Summary field also holds a stray confidence word and the policy text twice. Logged as open in the defect log.</p></div></li><li><span class="n">3</span><div><strong>AI Suggested Reply</strong><p>Uses only policy facts: 14 days, 3 to 5 business days, account credit after that. A draft for the agent to review.</p></div></li></ol></div>
+    </div>
+    <div class="rs-panel" data-r="c2">
+      <div class="proof-grid "><div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>Case 2 · Invoice waiver after natural disaster</span></div><div class="frame-img" data-zoom><img src="img/sf-case2-top.jpg" alt="Case 2 record showing Calm sentiment, Low confidence and the Escalation Flag checked" loading="lazy"><span class="pin" style="left:60.5%;top:49.4%">1</span><span class="pin" style="left:60.5%;top:56.3%">2</span><span class="pin" style="left:60.5%;top:72%">3</span><span class="zoom">Click to enlarge</span></div></div><ol class="legend"><li><span class="n">1</span><div><strong>Sentiment: Calm</strong><p>The customer is polite. Tone alone would never flag this ticket, so escalation cannot depend on it.</p></div></li><li><span class="n">2</span><div><strong>Confidence: Low</strong><p>The policy covers billing dates, pausing and uptime credits. It says nothing about disasters or waivers.</p></div></li><li><span class="n">3</span><div><strong>Escalation Flag: on</strong><p>This one needs a human decision, so it is routed to a manager.</p></div></li></ol></div>
+      <div class="proof-grid "><div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>Case 2 · Summary and suggested reply</span></div><div class="frame-img" data-zoom><img src="img/sf-case2-nodraft.jpg" alt="Case 2 AI Summary and AI Suggested Reply showing NO DRAFT" loading="lazy"><span class="pin" style="left:65.8%;top:60%">1</span><span class="pin warn" style="left:65.8%;top:77%">2</span><span class="pin" style="left:65.8%;top:86%">3</span><span class="zoom">Click to enlarge</span></div></div><ol class="legend"><li><span class="n">1</span><div><strong>AI Summary</strong><p>Low confidence, and two bullets explaining that the policy does not cover the request.</p></div></li><li><span class="n warn">2</span><div><strong>Known issue, D-06</strong><p>Same stray text: the reply and citation outputs ended up in the Summary field too.</p></div></li><li><span class="n">3</span><div><strong>AI Suggested Reply: NO DRAFT</strong><p>The Copilot refuses to guess. This is the result the whole design exists to produce.</p></div></li></ol></div>
+    </div>
+
+
   </div>
 
   <!-- 05 INTERFACE -->
@@ -767,9 +856,13 @@ Approved Knowledge Base Policy: {Policy}</pre>
     <div class="cs-table-wrap">
       <table class="cs-table">
         <thead><tr><th>ID</th><th>Defect</th><th>Severity</th><th>Status</th><th>Resolution</th></tr></thead>
-        <tbody><tr><td>D-01</td><td>Weak prompt invented a date, an offer, and a denial</td><td><span class="sev hi">High</span></td><td><span class="sev ok">Fixed</span></td><td>Rewrote the prompt to use policy facts only, with a NO DRAFT fallback.</td></tr><tr><td>D-02</td><td>Confidence scored High on a policy gap</td><td><span class="sev hi">High</span></td><td><span class="sev ok">Fixed</span></td><td>Rewrote the confidence criteria and added a "when unsure, Low" default. Retested the ticket the policy does cover as a control.</td></tr><tr><td>D-03</td><td>Insufficient privileges when enabling Knowledge</td><td><span class="sev md">Medium</span></td><td><span class="sev ok">Fixed</span></td><td>The Knowledge User license was not set on my own user. Enabled it, logged out and back in, then enabled Lightning Knowledge.</td></tr><tr><td>D-04</td><td>Flow returned "No policy document found"</td><td><span class="sev md">Medium</span></td><td><span class="sev ok">Fixed</span></td><td>The Customer Tier value and the article title filter did not match. Corrected the data and the lookup condition.</td></tr><tr><td>D-05</td><td>Debug run failed with an invalid ID</td><td><span class="sev lo">Low</span></td><td><span class="sev ok">Test data</span></td><td>The Case Number had been entered instead of the 18 character record ID. Documented in the test notes.</td></tr></tbody>
+        <tbody><tr><td>D-01</td><td>Weak prompt invented a date, an offer, and a denial</td><td><span class="sev hi">High</span></td><td><span class="sev ok">Fixed</span></td><td>Rewrote the prompt to use policy facts only, with a NO DRAFT fallback.</td></tr><tr><td>D-02</td><td>Confidence scored High on a policy gap</td><td><span class="sev hi">High</span></td><td><span class="sev ok">Fixed</span></td><td>Rewrote the confidence criteria and added a "when unsure, Low" default. Retested the ticket the policy does cover as a control.</td></tr><tr><td>D-03</td><td>Insufficient privileges when enabling Knowledge</td><td><span class="sev md">Medium</span></td><td><span class="sev ok">Fixed</span></td><td>The Knowledge User license was not set on my own user. Enabled it, logged out and back in, then enabled Lightning Knowledge.</td></tr><tr><td>D-04</td><td>Flow returned "No policy document found"</td><td><span class="sev md">Medium</span></td><td><span class="sev ok">Fixed</span></td><td>The Customer Tier value and the article title filter did not match. Corrected the data and the lookup condition.</td></tr><tr><td>D-05</td><td>Debug run failed with an invalid ID</td><td><span class="sev lo">Low</span></td><td><span class="sev ok">Test data</span></td><td>The Case Number had been entered instead of the 18 character record ID. Documented in the test notes.</td></tr><tr><td>D-06</td><td>AI Summary field also receives other prompt outputs (stray confidence word, citation, NO DRAFT)</td><td><span class="sev lo">Low</span></td><td><span class="sev md">Open</span></td><td>Visible in the Case 1 and Case 2 screenshots. Next step: check which Flow assignments write to the Summary variable and remap them to their own fields.</td></tr></tbody>
       </table>
     </div>
+
+    <h3 class="cs-sub-title">Debugging in the open</h3>
+    <p class="cs-text">This is the failed debug run behind D-04. Reading the error closely pointed me at the data, not the AI.</p>
+    <div class="proof-grid "><div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>Flow Builder · failed debug run</span></div><div class="frame-img" data-zoom><img src="img/sf-flow-debug.jpg" alt="Flow Builder debug run that failed with a missing required input parameter" loading="lazy"><span class="pin" style="left:25.5%;top:57%">1</span><span class="pin" style="left:86%;top:42.5%">2</span><span class="pin" style="left:44%;top:24%">3</span><span class="zoom">Click to enlarge</span></div></div><ol class="legend"><li><span class="n">1</span><div><strong>The failure</strong><p>"Missing required input parameter: Input:Policy". The prompt needs a policy and none was passed in.</p></div></li><li><span class="n">2</span><div><strong>The input</strong><p>Policy was mapped to the Knowledge article Policy Text. With no article found, that value was empty.</p></div></li><li><span class="n">3</span><div><strong>The diagnosis</strong><p>The flow was searching for a title containing "Standard" and found no match. That is D-04, fixed by correcting the data and lookup.</p></div></li></ol></div>
     <div class="cs-callout">
       <div class="cs-callout-label">Security and access takeaway</div>
       <p>Three of the five defects were access or data problems, not AI problems. <strong>An AI feature inherits every permission and data-quality risk of the system it sits in.</strong> That is why the Copilot reads only the fields and Knowledge articles the running user is allowed to see, and why a missing permission blocks the action instead of bypassing it.</p>
@@ -1104,6 +1197,20 @@ Approved Knowledge Base Policy: {Policy}</pre>
   }), {threshold:.5});
   document.querySelectorAll('.kpi b').forEach(b => kobs.observe(b));
   setTimeout(() => document.querySelectorAll('.kpi b').forEach(b => { if (b.textContent==='0' && b.dataset.n!=='0') b.textContent = b.dataset.n+b.dataset.s; }), 4000);
+
+  /* proof screenshots: enlarge + case toggle */
+  (function(){
+    var lb=document.getElementById('lightbox'); if(!lb){lb=document.createElement('div');lb.id='lightbox';lb.className='lightbox';lb.innerHTML='<img alt="">';document.body.appendChild(lb);} var big=lb.querySelector('img');
+    document.querySelectorAll('[data-zoom]').forEach(function(el){
+      el.addEventListener('click',function(){var im=el.querySelector('img'); big.src=im.src; big.alt=im.alt; lb.classList.add('on');});
+    });
+    lb.addEventListener('click',function(){lb.classList.remove('on');});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape') lb.classList.remove('on');});
+    var seg=document.getElementById('rsSeg');
+    if(seg){seg.addEventListener('click',function(e){var b=e.target.closest('button'); if(!b) return;
+      seg.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});
+      document.querySelectorAll('.rs-panel').forEach(function(p){p.classList.toggle('on',p.dataset.r===b.dataset.r);});});}
+  })();
 </script>
 </body>
 </html>
