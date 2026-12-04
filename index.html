@@ -96,7 +96,7 @@
     font-family: 'Bebas Neue', sans-serif;
     font-size: clamp(120px, 22vw, 320px);
     color: transparent;
-    -webkit-text-stroke: 1px rgba(255,255,255,0.04);
+    -webkit-text-stroke: 1px rgba(var(--fg),0.04);
     white-space: nowrap;
     pointer-events: none;
     user-select: none;
@@ -126,7 +126,7 @@
   .hero-subtitle {
     max-width: 480px;
     font-size: 1.05rem;
-    color: rgba(245,242,238,0.6);
+    color: rgba(var(--fg),0.6);
     font-weight: 300;
     margin-bottom: 48px;
     opacity: 0;
@@ -155,7 +155,7 @@
   }
   .btn-primary:hover { background: var(--accent2); transform: translateY(-2px); }
   .btn-outline {
-    border: 1px solid rgba(245,242,238,0.3);
+    border: 1px solid rgba(var(--fg),0.3);
     color: var(--white);
     padding: 14px 36px;
     font-family: 'Syne', sans-serif;
@@ -255,7 +255,7 @@
   .about-intro {
     font-size: clamp(1.1rem, 2vw, 1.4rem);
     line-height: 1.7;
-    color: rgba(245,242,238,0.8);
+    color: rgba(var(--fg),0.8);
     margin-bottom: 32px;
   }
   .about-intro strong { color: var(--accent); font-style: normal; font-weight: 400; }
@@ -329,7 +329,7 @@
     position: absolute; inset: 0;
     display: flex; flex-direction: column; justify-content: flex-end;
     padding: 40px;
-    background: linear-gradient(to top, rgba(10,10,10,0.9) 0%, transparent 60%);
+    background: linear-gradient(to top, rgba(10,10,10,0.94) 0%, rgba(10,10,10,0.78) 42%, rgba(10,10,10,0.3) 100%);
   }
   .case-tag {
     font-family: 'Syne', sans-serif;
@@ -348,7 +348,7 @@
   }
   .case-desc {
     font-size: 0.9rem;
-    color: rgba(245,242,238,0.6);
+    color: rgba(var(--fg),0.6);
     max-width: 500px;
     margin-bottom: 24px;
     font-weight: 300;
@@ -440,7 +440,7 @@
     font-size: 0.72rem;
     font-weight: 600;
     letter-spacing: 1px;
-    color: rgba(245,242,238,0.5);
+    color: rgba(var(--fg),0.5);
     transition: all 0.2s;
   }
   .tool-chip:hover { border-color: var(--accent); color: var(--white); }
@@ -491,7 +491,7 @@
   .contact-right {}
   .contact-form { display: flex; flex-direction: column; gap: 20px; }
   .contact-cta { display: flex; flex-direction: column; gap: 28px; justify-content: center; height: 100%; }
-  .contact-cta-text { font-size: 1.05rem; color: rgba(245,242,238,.6); line-height: 1.8; font-weight: 300; }
+  .contact-cta-text { font-size: 1.05rem; color: rgba(var(--fg),.6); line-height: 1.8; font-weight: 300; }
   .contact-cta-btn { display: inline-block; text-align: center; text-decoration: none; padding: 18px 40px; font-size: 0.9rem; }
   .form-group { display: flex; flex-direction: column; gap: 8px; }
   .form-label {
@@ -581,11 +581,11 @@
 
   /* ===== HOME REDESIGN ADDITIONS ===== */
   .hero-roles { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:40px; opacity:0; animation:fadeUp .8s .7s forwards; }
-  .role-pill { display:inline-flex; align-items:center; gap:10px; padding:9px 18px 9px 12px; border:1px solid rgba(245,242,238,0.16); border-radius:40px; font-family:'Syne',sans-serif; font-size:.72rem; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:rgba(245,242,238,.8); background:rgba(255,255,255,.02); transition:border-color .2s,color .2s,transform .2s; }
+  .role-pill { display:inline-flex; align-items:center; gap:10px; padding:9px 18px 9px 12px; border:1px solid rgba(var(--fg),0.16); border-radius:40px; font-family:'Syne',sans-serif; font-size:.72rem; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:rgba(var(--fg),.8); background:rgba(var(--fg),.02); transition:border-color .2s,color .2s,transform .2s; }
   .role-pill svg { width:20px; height:20px; stroke:var(--accent); fill:none; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
   .role-pill:hover { border-color:var(--accent); color:var(--white); transform:translateY(-2px); }
   .hero-collage { position:absolute; right:48px; top:130px; width:min(40vw,560px); height:62vh; pointer-events:none; opacity:0; animation:fadeUp 1s .9s forwards; }
-  .hc-card { position:absolute; border-radius:10px; overflow:hidden; border:1px solid rgba(255,255,255,.1); box-shadow:0 30px 70px rgba(0,0,0,.6); background:#111; animation:floaty 7s ease-in-out infinite; }
+  .hc-card { position:absolute; border-radius:10px; overflow:hidden; border:1px solid rgba(var(--fg),.1); box-shadow:0 30px 70px rgba(0,0,0,.6); background:#111; animation:floaty 7s ease-in-out infinite; }
   .hc-card img { display:block; width:100%; height:100%; object-fit:cover; }
   .hc-card .hc-tag { position:absolute; left:10px; bottom:10px; font-family:'Syne',sans-serif; font-size:.55rem; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:4px 9px; background:rgba(10,10,10,.82); border-radius:10px; color:var(--white); }
   .hc-1 { width:72%; aspect-ratio:3/2; top:0; right:0; transform:rotate(3deg); }
@@ -597,7 +597,9 @@
   .hb-1 { top:-14px; left:12%; animation-delay:-1s; }
   .hb-2 { bottom:30%; right:-8px; animation-delay:-3s; }
 
-  .about-cert { display:flex; align-items:center; gap:14px; margin-top:36px; padding:16px 20px; border:1px solid var(--border); background:rgba(255,255,255,.015); max-width:430px; }
+  .cert-stack { display:flex; flex-direction:column; gap:12px; margin-top:36px; }
+  .cert-stack .about-cert { margin-top:0; }
+  .about-cert { display:flex; align-items:center; gap:14px; margin-top:36px; padding:16px 20px; border:1px solid var(--border); background:rgba(var(--fg),.015); max-width:430px; }
   .about-cert svg { width:34px; height:34px; flex:none; stroke:var(--accent2); fill:none; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
   .about-cert b { display:block; font-family:'Syne',sans-serif; font-size:.78rem; letter-spacing:1px; text-transform:uppercase; }
   .about-cert span { font-size:.82rem; color:var(--muted); }
@@ -607,12 +609,13 @@
   .focus-item b { display:block; font-family:'Syne',sans-serif; font-size:.68rem; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:4px; }
   .focus-item span { font-size:.8rem; color:var(--muted); line-height:1.5; display:block; }
 
-  .case-img { position:absolute; inset:0; background-size:cover; background-position:center; opacity:.42; mix-blend-mode:luminosity; transition:opacity .5s, transform .6s cubic-bezier(0.25,0.46,0.45,0.94); }
+  .case-img { position:absolute; inset:0; background-size:cover; background-position:center; opacity:.34; mix-blend-mode:luminosity; transition:opacity .5s, transform .6s cubic-bezier(0.25,0.46,0.45,0.94); }
   .case-card:hover .case-img { opacity:.7; transform:scale(1.05); }
-  .case-card:first-child .case-img { background-size:contain; background-repeat:no-repeat; background-position:right 4% center; mix-blend-mode:normal; opacity:.9; }
+  .case-card:first-child .case-img { background-size:auto 76%; background-repeat:no-repeat; background-position:right 5% center; mix-blend-mode:normal; opacity:.95; }
+  .case-card:first-child .case-content { background: linear-gradient(to right, rgba(10,10,10,0.9) 0%, rgba(10,10,10,0.55) 45%, transparent 70%); }
   .case-card:first-child:hover .case-img { opacity:1; }
   .case-chips { display:flex; flex-wrap:wrap; gap:6px; margin:-8px 0 20px; }
-  .case-chips span { font-family:'Syne',sans-serif; font-size:.58rem; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; padding:4px 10px; border:1px solid rgba(245,242,238,.22); border-radius:20px; color:rgba(245,242,238,.75); background:rgba(10,10,10,.4); }
+  .case-chips span { font-family:'Syne',sans-serif; font-size:.58rem; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; padding:4px 10px; border:1px solid rgba(var(--fg),.22); border-radius:20px; color:rgba(var(--fg),.75); background:rgba(10,10,10,.4); }
 
   .skill-filters { display:flex; flex-wrap:wrap; gap:10px; margin:-24px 0 40px; }
   .sf-btn { font-family:'Syne',sans-serif; font-size:.7rem; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:10px 20px; border:1px solid var(--border); background:transparent; color:var(--muted); transition:all .2s; }
@@ -642,12 +645,15 @@
     .hero-collage { width: min(37vw, 520px); }
   }
   @media (max-width: 640px) {
+    .hero-title { font-size: clamp(44px, 14vw, 72px); }
     .skills-grid { grid-template-columns: 1fr; }
     .skill-block { padding: 28px; }
     .hero-roles { gap: 8px; }
     section { padding: 80px 24px; }
   }
 </style>
+<link rel="stylesheet" href="theme.css">
+<script src="theme.js"></script>
 </head>
 <body onmousemove="var d=document.getElementById('cursor');var r=document.getElementById('cursorRing');if(d){d.style.left=(event.clientX-6)+'px';d.style.top=(event.clientY-6)+'px';}if(r){r.style.left=(event.clientX-18)+'px';r.style.top=(event.clientY-18)+'px';}">
 
@@ -668,18 +674,19 @@
 <!-- HERO -->
 <section id="hero">
   <div class="hero-bg-text">UX</div>
-  <div class="hero-eyebrow">UX &amp; Product Designer · AI Product Design · Salesforce Admin</div>
+  <div class="hero-eyebrow">UX Design · Security · AI Product Design · Salesforce</div>
   <h1 class="hero-title">
     Designing<br>
     <span class="line2">Experiences</span><br>
     That Matter
   </h1>
-  <p class="hero-subtitle">From floor plans to user flows to AI prompts, I design intelligent, human-centered products and build the Salesforce systems behind them.</p>
+  <p class="hero-subtitle">I design user experiences people can trust: secure by design, clear about what the AI is doing, and built to work inside real enterprise systems.</p>
   <div class="hero-roles">
     <span class="role-pill"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8M12 18v3"/></svg>UX &amp; Product Design</span>
+    <span class="role-pill"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.3 8-8 9-4.7-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Security &amp; Access</span>
     <span class="role-pill"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4z"/><path d="M18 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>AI Product Design</span>
     <span class="role-pill"><svg viewBox="0 0 24 24"><path d="M7 18a4 4 0 010-8 5 5 0 019.6-1A4.5 4.5 0 0117 18z"/></svg>Salesforce Admin</span>
-    <span class="role-pill"><svg viewBox="0 0 24 24"><path d="M3 21V8l9-5 9 5v13M9 21v-7h6v7"/></svg>Interior Design Roots</span>
+    <span class="role-pill"><svg viewBox="0 0 24 24"><path d="M20 8a8 8 0 00-14-2M4 4v4h4"/><path d="M4 16a8 8 0 0014 2M20 20v-4h-4"/></svg>Scrum Certified</span>
   </div>
   <div class="hero-actions">
     <a href="#case-studies" class="btn-primary">View My Work</a>
@@ -690,7 +697,7 @@
     <div class="hc-card hc-1"><img src="img/copilot-panel.svg" alt=""><span class="hc-tag">AI Copilot</span></div>
     <div class="hc-card hc-2"><img src="img/thumb-roomcraft.jpg" alt=""><span class="hc-tag">RoomCraft</span></div>
     <div class="hc-card hc-3"><img src="img/thumb-luxury.jpg" alt=""><span class="hc-tag">Luxora</span></div>
-    <div class="hero-badge hb-2"><svg viewBox="0 0 24 24"><path d="M7 18a4 4 0 010-8 5 5 0 019.6-1A4.5 4.5 0 0117 18z"/></svg>Salesforce Certified</div>
+    <div class="hero-badge hb-2"><svg viewBox="0 0 24 24"><path d="M7 18a4 4 0 010-8 5 5 0 019.6-1A4.5 4.5 0 0117 18z"/></svg>Salesforce &amp; Scrum Certified</div>
   </div>
   <div class="hero-scroll">
     <div class="scroll-line"></div>
@@ -702,35 +709,43 @@
 <section id="about">
   <div class="about-left reveal">
     <div class="section-label">About Me</div>
-    <h2 class="section-title">Human-First<br>Design</h2>
+    <h2 class="section-title">Trust-First<br>Design</h2>
     <div class="divider"></div>
     <p class="about-intro">
-      I'm a UX and product designer with roots in <strong>interior design</strong>, which means I've always thought about how people move through, feel within, and interact with spaces. Now I apply that spatial thinking to digital products, <strong>AI-powered tools</strong>, and the enterprise systems behind them.
+      I'm a UX and product designer who treats trust as a design requirement. I began in <strong>interior design</strong>, where I learned to watch how people move through a space and where they hesitate. Now I use that same instinct to design <strong>secure, AI-powered products</strong> that people can understand, verify, and rely on.
     </p>
     <p class="about-intro" style="margin-top: 16px;">
-      I work across the full process: from research and wireframes to prototypes, prompt design, and Salesforce configuration, so what I design is something a team can actually build and trust.
+      My work covers the full cycle: user research, prototypes, prompt design with guardrails, Salesforce configuration, and UAT. With Salesforce Administrator and Scrum certifications, I design what a team can actually build, test, and ship.
     </p>
     <div class="about-tags">
       <span class="tag">User Research</span>
-      <span class="tag">Spatial Thinking</span>
       <span class="tag">Interaction Design</span>
       <span class="tag">Prototyping</span>
       <span class="tag">Design Systems</span>
-      <span class="tag">Interior Design</span>
-      <span class="tag">Usability Testing</span>
       <span class="tag">AI Product Design</span>
       <span class="tag">Prompt Engineering</span>
-      <span class="tag">Conversation Design</span>
+      <span class="tag">Security &amp; Access</span>
+      <span class="tag">UAT Testing</span>
+      <span class="tag">Reports &amp; Dashboards</span>
       <span class="tag">Salesforce Admin</span>
+      <span class="tag">Scrum</span>
+      <span class="tag">Usability Testing</span>
+      <span class="tag">Interior Design</span>
     </div>
-    <div class="about-cert">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg>
-      <div><b>Salesforce Administrator</b><span>Certified. Flow, Knowledge, security, and data.</span></div>
+    <div class="cert-stack">
+      <div class="about-cert">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg>
+        <div><b>Salesforce Administrator</b><span>Certified. Security, Flow, Knowledge, and data.</span></div>
+      </div>
+      <div class="about-cert">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg>
+        <div><b>Scrum Certification</b><span>Certified. Sprints, backlog, and team delivery.</span></div>
+      </div>
     </div>
     <div class="focus-strip">
-      <div class="focus-item"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8M12 18v3"/></svg><b>Design</b><span>Research to hi-fi prototypes</span></div>
-      <div class="focus-item"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4z"/><path d="M18 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg><b>AI</b><span>Prompts, guardrails, trust</span></div>
-      <div class="focus-item"><svg viewBox="0 0 24 24"><path d="M7 18a4 4 0 010-8 5 5 0 019.6-1A4.5 4.5 0 0117 18z"/></svg><b>Salesforce</b><span>Data model, Flow, admin</span></div>
+      <div class="focus-item"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8M12 18v3"/></svg><b>User Experience</b><span>Research to hi-fi prototypes</span></div>
+      <div class="focus-item"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.3 8-8 9-4.7-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><b>Security</b><span>Roles, access, and data protection</span></div>
+      <div class="focus-item"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4z"/><path d="M18 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg><b>AI</b><span>Prompts, guardrails, and trust</span></div>
     </div>
   </div>
   <div class="about-right reveal">
@@ -901,30 +916,51 @@
       <svg class="skill-icon-svg" viewBox="0 0 24 24"><path d="M7 18a4 4 0 010-8 5 5 0 019.6-1A4.5 4.5 0 0117 18z"/><path d="M9 14l2 2 4-4"/></svg>
       <div class="skill-group">Salesforce</div>
       <div class="skill-name">Salesforce Administration</div>
-      <p class="skill-desc">Certified admin: users and security, Lightning pages, Knowledge, and end-user support.</p>
+      <p class="skill-desc">Certified admin: users, Lightning pages, Knowledge, and end-user support.</p>
       <a class="skill-proof" href="ai-copilot-case-study.html#behind">See the build</a>
     </div>
     <div class="skill-block reveal" data-group="salesforce" data-delay="100">
+      <svg class="skill-icon-svg" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.3 8-8 9-4.7-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+      <div class="skill-group">Salesforce</div>
+      <div class="skill-name">Security &amp; Access</div>
+      <p class="skill-desc">Profiles, permission sets, and field-level security, so the right people see the right data and AI reads only what it should.</p>
+      <a class="skill-proof" href="ai-copilot-case-study.html#testing">See the defect log</a>
+    </div>
+    <div class="skill-block reveal" data-group="salesforce" data-delay="200">
       <svg class="skill-icon-svg" viewBox="0 0 24 24"><rect x="3" y="3" width="6" height="5" rx="1"/><rect x="15" y="9.5" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><path d="M9 5.5h3.5v7H15M9 18.5h3.5v-6"/></svg>
       <div class="skill-group">Salesforce</div>
       <div class="skill-name">Flow Automation</div>
       <p class="skill-desc">Screen Flows and record logic that connect Cases, Accounts, and Knowledge to AI prompts.</p>
       <a class="skill-proof" href="ai-copilot-case-study.html#build">See the Flow</a>
     </div>
-    <div class="skill-block reveal" data-group="salesforce" data-delay="200">
+    <div class="skill-block reveal" data-group="salesforce" data-delay="0">
       <svg class="skill-icon-svg" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>
       <div class="skill-group">Salesforce</div>
-      <div class="skill-name">Data & Integrations</div>
+      <div class="skill-name">Data &amp; Integrations</div>
       <p class="skill-desc">Custom fields, data models, and a Python script that reads and writes Cases through the Salesforce API.</p>
       <a class="skill-proof" href="ai-copilot-case-study.html#build">See both builds</a>
+    </div>
+    <div class="skill-block reveal" data-group="salesforce" data-delay="100">
+      <svg class="skill-icon-svg" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9z"/><path d="M9 14l2 2 4-4"/></svg>
+      <div class="skill-group">Salesforce</div>
+      <div class="skill-name">UAT Testing</div>
+      <p class="skill-desc">Written test scripts with expected results, edge cases, and a defect log from real test runs.</p>
+      <a class="skill-proof" href="ai-copilot-case-study.html#testing">See the UAT plan</a>
+    </div>
+    <div class="skill-block reveal" data-group="salesforce" data-delay="200">
+      <svg class="skill-icon-svg" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 16v-4M12 16V8M17 16v-6"/></svg>
+      <div class="skill-group">Salesforce</div>
+      <div class="skill-name">Reports &amp; Dashboards</div>
+      <p class="skill-desc">Case reports and dashboards that track confidence mix, escalations, and whether agents accept the AI draft.</p>
+      <a class="skill-proof" href="ai-copilot-case-study.html#reporting">See the dashboard</a>
     </div>
   </div>
   <div class="tools-section reveal">
     <div class="tools-label">Tools &amp; Software</div>
     <div class="tools-groups">
-      <div><div class="tools-group-title">Design</div><div class="tools-list"><span class="tool-chip">Figma</span><span class="tool-chip">Sketch</span><span class="tool-chip">Adobe XD</span><span class="tool-chip">Adobe Photoshop</span><span class="tool-chip">InVision</span><span class="tool-chip">Notion</span></div></div>
+      <div><div class="tools-group-title">Design</div><div class="tools-list"><span class="tool-chip">Figma</span><span class="tool-chip">Sketch</span><span class="tool-chip">Adobe XD</span><span class="tool-chip">Adobe Photoshop</span><span class="tool-chip">InVision</span><span class="tool-chip">Notion</span><span class="tool-chip">Scrum</span></div></div>
       <div><div class="tools-group-title">AI &amp; Code</div><div class="tools-list"><span class="tool-chip">Claude</span><span class="tool-chip">Prompt Builder</span><span class="tool-chip">Python</span><span class="tool-chip">GitHub</span><span class="tool-chip">HTML &amp; CSS</span></div></div>
-      <div><div class="tools-group-title">Salesforce &amp; Spatial</div><div class="tools-list"><span class="tool-chip">Service Cloud</span><span class="tool-chip">Flow</span><span class="tool-chip">Lightning Knowledge</span><span class="tool-chip">SketchUp</span><span class="tool-chip">Revit</span><span class="tool-chip">AutoCAD</span></div></div>
+      <div><div class="tools-group-title">Salesforce &amp; Spatial</div><div class="tools-list"><span class="tool-chip">Service Cloud</span><span class="tool-chip">Permission Sets</span><span class="tool-chip">Reports &amp; Dashboards</span><span class="tool-chip">Flow</span><span class="tool-chip">Lightning Knowledge</span><span class="tool-chip">SketchUp</span><span class="tool-chip">Revit</span><span class="tool-chip">AutoCAD</span></div></div>
     </div>
   </div>
 </section>

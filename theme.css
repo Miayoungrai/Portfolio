@@ -1,0 +1,104 @@
+/* Shared light / dark theme for the whole portfolio.
+   Dark is the default. Light is applied with <html data-theme="light">. */
+
+:root { --fg: 245,242,238; }
+
+html[data-theme="light"] {
+  --black: #f6f4f0;
+  --white: #141414;
+  --mid: #ebe7df;
+  --muted: #62605c;
+  --border: #d9d4ca;
+  --accent: #d93a0b;
+  --accent2: #a06f08;
+  --fg: 20,20,20;
+  --teal: #007a6a; --teal-soft: rgba(0,122,106,.10); --teal-dim: rgba(0,122,106,.25);
+  --blue: #1565c0; --blue-soft: rgba(21,101,192,.10); --blue-dim: rgba(21,101,192,.25);
+  --green: #1b7f50; --amber: #a86400; --red: #c62828;
+  --gold: #8a6d2f; --gold-soft: rgba(138,109,47,.12);
+  color-scheme: light;
+}
+
+body { transition: background-color .35s ease, color .35s ease; }
+
+/* ---------- Toggle button ---------- */
+nav { justify-content: flex-start !important; }
+nav > :nth-child(2) { margin-left: auto; }
+.theme-toggle {
+  flex: none;
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--white);
+  display: inline-flex; align-items: center; justify-content: center;
+  margin-left: 24px;
+  padding: 0;
+  transition: border-color .2s, color .2s, transform .3s;
+}
+.theme-toggle:hover { border-color: var(--accent); color: var(--accent); transform: rotate(18deg); }
+.theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.theme-toggle svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.theme-toggle .i-sun { display: none; }
+html[data-theme="light"] .theme-toggle .i-sun { display: block; }
+html[data-theme="light"] .theme-toggle .i-moon { display: none; }
+.nav-links ~ .theme-toggle { margin-left: 28px; }
+@media (max-width: 900px) {
+  .nav-links ~ .theme-toggle { margin-left: auto; }
+  .theme-toggle { width: 36px; height: 36px; }
+}
+
+/* ---------- Light mode: surfaces that were hardcoded dark ---------- */
+html[data-theme="light"] nav { background: rgba(246,244,240,.88); }
+html[data-theme="light"] .hero-bg-text { -webkit-text-stroke-color: rgba(20,20,20,.07); }
+html[data-theme="light"] .skill-block:hover { background: #fff; }
+html[data-theme="light"] .cs-step:hover { background: #e3dfd6; }
+html[data-theme="light"] .cs-hero-bg { background: linear-gradient(150deg,#f6f4f0 0%,#ebe5da 50%,#f6f4f0 100%); }
+html[data-theme="light"] .cs-table td.bad { color: var(--red); }
+html[data-theme="light"] .cs-table td.good { color: var(--green); }
+html[data-theme="light"] .cs-table code { background: #fff; color: var(--blue); }
+html[data-theme="light"] .seg button.on { color: #fff; }
+html[data-theme="light"] .case-link,
+html[data-theme="light"] .btn-outline { border-color: var(--accent); }
+html[data-theme="light"] .btn-outline { color: var(--white); border-color: rgba(20,20,20,.35); }
+html[data-theme="light"] .btn-outline:hover { border-color: var(--white); }
+html[data-theme="light"] .cs-result:hover { border-color: var(--accent2); }
+html[data-theme="light"] footer .footer-copy,
+html[data-theme="light"] footer .footer-logo { color: #8d8a84; }
+html[data-theme="light"] .cs-card,
+html[data-theme="light"] .cs-result,
+html[data-theme="light"] .cs-step,
+html[data-theme="light"] .cs-stat { box-shadow: 0 1px 0 rgba(0,0,0,.04); }
+
+/* ---------- Dark "stage" zones ----------
+   Device mockups, prototypes, charts and image cards were drawn dark.
+   In light mode they stay dark and re-declare the dark palette, so their
+   internal colors keep working. */
+html[data-theme="light"] :is(
+  .case-card, .hero-collage,
+  .phone-showcase, .jb-proto-wrap, .flow-wrap, .jm-wrap, .emotion-wrap,
+  .ai-callout, .platforms-callout,
+  .compare-wrap, .checkout-compare, .analytics-wrap,
+  .proto-demo, .hm-wrap,
+  .cp-wrap, .mapper, .cmp, .pipe, .gauge, .wf, .cs-code, .dash, .uat-detail
+) {
+  --black: #0a0a0a;
+  --white: #f5f2ee;
+  --mid: #1c1c1c;
+  --muted: #555;
+  --border: #2a2a2a;
+  --accent: #ff4d1c;
+  --accent2: #ffe14d;
+  --fg: 245,242,238;
+  --teal: #00c2a8; --teal-soft: rgba(0,194,168,.12); --teal-dim: rgba(0,194,168,.25);
+  --blue: #3d9bff; --blue-soft: rgba(61,155,255,.12); --blue-dim: rgba(61,155,255,.25);
+  --green: #3ddc97; --amber: #ffb84d; --red: #ff5c5c;
+  --gold: #c9a96e; --gold-soft: rgba(201,169,110,.15);
+  color: var(--white);
+}
+html[data-theme="light"] .cp-wrap,
+html[data-theme="light"] .mapper,
+html[data-theme="light"] .cmp,
+html[data-theme="light"] .pipe,
+html[data-theme="light"] .gauge,
+html[data-theme="light"] .wf { background: #1c1c1c; }
