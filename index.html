@@ -578,6 +578,75 @@
     footer { flex-direction: column; gap: 16px; padding: 24px; }
     .nav-links { display: none; }
   }
+
+  /* ===== HOME REDESIGN ADDITIONS ===== */
+  .hero-roles { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:40px; opacity:0; animation:fadeUp .8s .7s forwards; }
+  .role-pill { display:inline-flex; align-items:center; gap:10px; padding:9px 18px 9px 12px; border:1px solid rgba(245,242,238,0.16); border-radius:40px; font-family:'Syne',sans-serif; font-size:.72rem; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:rgba(245,242,238,.8); background:rgba(255,255,255,.02); transition:border-color .2s,color .2s,transform .2s; }
+  .role-pill svg { width:20px; height:20px; stroke:var(--accent); fill:none; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+  .role-pill:hover { border-color:var(--accent); color:var(--white); transform:translateY(-2px); }
+  .hero-collage { position:absolute; right:48px; top:130px; width:min(40vw,560px); height:62vh; pointer-events:none; opacity:0; animation:fadeUp 1s .9s forwards; }
+  .hc-card { position:absolute; border-radius:10px; overflow:hidden; border:1px solid rgba(255,255,255,.1); box-shadow:0 30px 70px rgba(0,0,0,.6); background:#111; animation:floaty 7s ease-in-out infinite; }
+  .hc-card img { display:block; width:100%; height:100%; object-fit:cover; }
+  .hc-card .hc-tag { position:absolute; left:10px; bottom:10px; font-family:'Syne',sans-serif; font-size:.55rem; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:4px 9px; background:rgba(10,10,10,.82); border-radius:10px; color:var(--white); }
+  .hc-1 { width:72%; aspect-ratio:3/2; top:0; right:0; transform:rotate(3deg); }
+  .hc-2 { width:56%; aspect-ratio:3/2; top:34%; left:0; transform:rotate(-4deg); animation-delay:-2s; z-index:2; }
+  .hc-3 { width:52%; aspect-ratio:3/2; bottom:0; right:6%; transform:rotate(2deg); animation-delay:-4s; z-index:3; }
+  @keyframes floaty { 0%,100%{ translate:0 0; } 50%{ translate:0 -12px; } }
+  .hero-badge { position:absolute; z-index:4; display:flex; align-items:center; gap:8px; padding:8px 14px; background:rgba(10,10,10,.9); border:1px solid rgba(255,77,28,.45); border-radius:30px; font-family:'Syne',sans-serif; font-size:.6rem; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--white); animation:floaty 6s ease-in-out infinite; }
+  .hero-badge svg { width:16px; height:16px; stroke:var(--accent); fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  .hb-1 { top:-14px; left:12%; animation-delay:-1s; }
+  .hb-2 { bottom:30%; right:-8px; animation-delay:-3s; }
+
+  .about-cert { display:flex; align-items:center; gap:14px; margin-top:36px; padding:16px 20px; border:1px solid var(--border); background:rgba(255,255,255,.015); max-width:430px; }
+  .about-cert svg { width:34px; height:34px; flex:none; stroke:var(--accent2); fill:none; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
+  .about-cert b { display:block; font-family:'Syne',sans-serif; font-size:.78rem; letter-spacing:1px; text-transform:uppercase; }
+  .about-cert span { font-size:.82rem; color:var(--muted); }
+  .focus-strip { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; margin-top:44px; }
+  .focus-item { background:var(--black); padding:20px 18px; text-align:left; }
+  .focus-item svg { width:26px; height:26px; stroke:var(--accent); fill:none; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; margin-bottom:10px; }
+  .focus-item b { display:block; font-family:'Syne',sans-serif; font-size:.68rem; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:4px; }
+  .focus-item span { font-size:.8rem; color:var(--muted); line-height:1.5; display:block; }
+
+  .case-img { position:absolute; inset:0; background-size:cover; background-position:center; opacity:.42; mix-blend-mode:luminosity; transition:opacity .5s, transform .6s cubic-bezier(0.25,0.46,0.45,0.94); }
+  .case-card:hover .case-img { opacity:.7; transform:scale(1.05); }
+  .case-card:first-child .case-img { background-size:contain; background-repeat:no-repeat; background-position:right 4% center; mix-blend-mode:normal; opacity:.9; }
+  .case-card:first-child:hover .case-img { opacity:1; }
+  .case-chips { display:flex; flex-wrap:wrap; gap:6px; margin:-8px 0 20px; }
+  .case-chips span { font-family:'Syne',sans-serif; font-size:.58rem; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; padding:4px 10px; border:1px solid rgba(245,242,238,.22); border-radius:20px; color:rgba(245,242,238,.75); background:rgba(10,10,10,.4); }
+
+  .skill-filters { display:flex; flex-wrap:wrap; gap:10px; margin:-24px 0 40px; }
+  .sf-btn { font-family:'Syne',sans-serif; font-size:.7rem; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:10px 20px; border:1px solid var(--border); background:transparent; color:var(--muted); transition:all .2s; }
+  .sf-btn:hover { color:var(--white); border-color:var(--muted); }
+  .sf-btn.on { background:var(--accent); color:var(--black); border-color:var(--accent); }
+  .skill-block.hide { display:none; }
+  .skill-icon-svg { width:44px; height:44px; margin-bottom:22px; display:block; stroke:var(--accent); fill:none; stroke-width:1.4; stroke-linecap:round; stroke-linejoin:round; transition:transform .3s; }
+  .skill-block:hover .skill-icon-svg { transform:translateY(-4px) rotate(-4deg); }
+  .skill-group { font-family:'Syne',sans-serif; font-size:.58rem; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:var(--accent2); margin-bottom:10px; }
+  .skill-proof { display:inline-flex; align-items:center; gap:8px; font-family:'Syne',sans-serif; font-size:.62rem; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--white); text-decoration:none; border-bottom:1px solid var(--accent); padding-bottom:2px; }
+  .skill-proof::after { content:'→'; transition:transform .2s; }
+  .skill-proof:hover::after { transform:translateX(4px); }
+  .tools-groups { display:grid; grid-template-columns:repeat(3,1fr); gap:32px; }
+  .tools-group-title { font-family:'Syne',sans-serif; font-size:.62rem; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:var(--accent); margin-bottom:14px; }
+  .tool-chip { cursor:none; }
+  @media (max-width: 900px) {
+    .hero-collage { display:none; }
+    .focus-strip { grid-template-columns:1fr; }
+    .tools-groups { grid-template-columns:1fr; }
+    .role-pill { font-size:.62rem; padding:7px 12px 7px 9px; }
+  }
+
+  /* ===== FIXES ===== */
+  .skills-grid > * { min-width: 0; }
+  @media (min-width: 901px) {
+    .hero-title { font-size: clamp(64px, 8vw, 118px); }
+    .hero-collage { width: min(37vw, 520px); }
+  }
+  @media (max-width: 640px) {
+    .skills-grid { grid-template-columns: 1fr; }
+    .skill-block { padding: 28px; }
+    .hero-roles { gap: 8px; }
+    section { padding: 80px 24px; }
+  }
 </style>
 </head>
 <body onmousemove="var d=document.getElementById('cursor');var r=document.getElementById('cursorRing');if(d){d.style.left=(event.clientX-6)+'px';d.style.top=(event.clientY-6)+'px';}if(r){r.style.left=(event.clientX-18)+'px';r.style.top=(event.clientY-18)+'px';}">
@@ -599,16 +668,29 @@
 <!-- HERO -->
 <section id="hero">
   <div class="hero-bg-text">UX</div>
-  <div class="hero-eyebrow">UX Designer · Interior Design Background</div>
+  <div class="hero-eyebrow">UX &amp; Product Designer · AI Product Design · Salesforce Admin</div>
   <h1 class="hero-title">
     Designing<br>
     <span class="line2">Experiences</span><br>
     That Matter
   </h1>
-  <p class="hero-subtitle">From floor plans to user flows, I bring a spatial eye and human instinct to every digital experience.</p>
+  <p class="hero-subtitle">From floor plans to user flows to AI prompts, I design intelligent, human-centered products and build the Salesforce systems behind them.</p>
+  <div class="hero-roles">
+    <span class="role-pill"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8M12 18v3"/></svg>UX &amp; Product Design</span>
+    <span class="role-pill"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4z"/><path d="M18 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>AI Product Design</span>
+    <span class="role-pill"><svg viewBox="0 0 24 24"><path d="M7 18a4 4 0 010-8 5 5 0 019.6-1A4.5 4.5 0 0117 18z"/></svg>Salesforce Admin</span>
+    <span class="role-pill"><svg viewBox="0 0 24 24"><path d="M3 21V8l9-5 9 5v13M9 21v-7h6v7"/></svg>Interior Design Roots</span>
+  </div>
   <div class="hero-actions">
     <a href="#case-studies" class="btn-primary">View My Work</a>
     <a href="#contact" class="btn-outline">Get In Touch</a>
+  </div>
+  <div class="hero-collage" aria-hidden="true">
+    <div class="hero-badge hb-1"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4z"/></svg>Human-in-the-loop AI</div>
+    <div class="hc-card hc-1"><img src="img/copilot-panel.svg" alt=""><span class="hc-tag">AI Copilot</span></div>
+    <div class="hc-card hc-2"><img src="img/thumb-roomcraft.jpg" alt=""><span class="hc-tag">RoomCraft</span></div>
+    <div class="hc-card hc-3"><img src="img/thumb-luxury.jpg" alt=""><span class="hc-tag">Luxora</span></div>
+    <div class="hero-badge hb-2"><svg viewBox="0 0 24 24"><path d="M7 18a4 4 0 010-8 5 5 0 019.6-1A4.5 4.5 0 0117 18z"/></svg>Salesforce Certified</div>
   </div>
   <div class="hero-scroll">
     <div class="scroll-line"></div>
@@ -623,10 +705,10 @@
     <h2 class="section-title">Human-First<br>Design</h2>
     <div class="divider"></div>
     <p class="about-intro">
-      I'm a UX designer with roots in <strong>interior design</strong>, which means I've always thought about how people move through, feel within, and interact with spaces. Now I bring that same spatial thinking to digital products.
+      I'm a UX and product designer with roots in <strong>interior design</strong>, which means I've always thought about how people move through, feel within, and interact with spaces. Now I apply that spatial thinking to digital products, <strong>AI-powered tools</strong>, and the enterprise systems behind them.
     </p>
     <p class="about-intro" style="margin-top: 16px;">
-      I work across the full design process: from discovery and research to wireframes, prototypes, and high-fidelity interfaces that feel as intentional as a well-designed room.
+      I work across the full process: from research and wireframes to prototypes, prompt design, and Salesforce configuration, so what I design is something a team can actually build and trust.
     </p>
     <div class="about-tags">
       <span class="tag">User Research</span>
@@ -636,6 +718,19 @@
       <span class="tag">Design Systems</span>
       <span class="tag">Interior Design</span>
       <span class="tag">Usability Testing</span>
+      <span class="tag">AI Product Design</span>
+      <span class="tag">Prompt Engineering</span>
+      <span class="tag">Conversation Design</span>
+      <span class="tag">Salesforce Admin</span>
+    </div>
+    <div class="about-cert">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg>
+      <div><b>Salesforce Administrator</b><span>Certified. Flow, Knowledge, security, and data.</span></div>
+    </div>
+    <div class="focus-strip">
+      <div class="focus-item"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8M12 18v3"/></svg><b>Design</b><span>Research to hi-fi prototypes</span></div>
+      <div class="focus-item"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4z"/><path d="M18 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg><b>AI</b><span>Prompts, guardrails, trust</span></div>
+      <div class="focus-item"><svg viewBox="0 0 24 24"><path d="M7 18a4 4 0 010-8 5 5 0 019.6-1A4.5 4.5 0 0117 18z"/></svg><b>Salesforce</b><span>Data model, Flow, admin</span></div>
     </div>
   </div>
   <div class="about-right reveal">
@@ -666,49 +761,61 @@
   <div class="case-grid">
 
     <div class="case-card reveal">
-      <div class="case-bg case-bg-4">
+      <div class="case-bg case-bg-4"></div>
+      <div class="case-img" style="background-image:url('img/copilot-panel.svg')"></div>
+      <div class="case-bg case-bg-4" style="background:none">
         <div class="case-shapes"><div class="shape s1"></div><div class="shape s2"></div></div>
       </div>
       <div class="case-content">
         <div class="case-tag">AI Product Design · 2026</div>
         <h3 class="case-title">AI Support Triage Copilot</h3>
         <p class="case-desc">Designed a human-in-the-loop AI assistant inside Salesforce that drafts policy-grounded replies, scores its own confidence, and escalates anything it cannot verify.</p>
+        <div class="case-chips"><span>Salesforce</span><span>Prompt Design</span><span>Python</span><span>Figma</span></div>
         <a href="ai-copilot-case-study.html" class="case-link">View Case Study</a>
       </div>
     </div>
 
     <div class="case-card reveal">
-      <div class="case-bg case-bg-1">
+      <div class="case-bg case-bg-1"></div>
+      <div class="case-img" style="background-image:url('img/thumb-roomcraft.jpg')"></div>
+      <div class="case-bg case-bg-1" style="background:none">
         <div class="case-shapes"><div class="shape s1"></div><div class="shape s2"></div></div>
       </div>
       <div class="case-content">
         <div class="case-tag">Home & Living App · 2024</div>
         <h3 class="case-title">RoomCraft Redesign</h3>
         <p class="case-desc">Redesigned an interior planning app's onboarding and room visualization flow, applying firsthand knowledge of how people envision spaces to reduce drop-off by 38%.</p>
+        <div class="case-chips"><span>UX Research</span><span>Onboarding</span><span>Prototyping</span></div>
         <a href="roomcraft-case-study.html" class="case-link">View Case Study</a>
       </div>
     </div>
 
     <div class="case-card reveal">
-      <div class="case-bg case-bg-2">
+      <div class="case-bg case-bg-2"></div>
+      <div class="case-img" style="background-image:url('img/thumb-jobbrief.jpg')"></div>
+      <div class="case-bg case-bg-2" style="background:none">
         <div class="case-shapes"><div class="shape s1"></div><div class="shape s2"></div></div>
       </div>
       <div class="case-content">
         <div class="case-tag">Productivity · 2025</div>
         <h3 class="case-title">Jobbrief Job Tracker</h3>
         <p class="case-desc">Designed Jobbrief, an AI-powered job search hub that connects LinkedIn, Indeed, and more into one smart pipeline that tells you exactly where to focus your energy.</p>
+        <div class="case-chips"><span>AI UX</span><span>Mobile App</span><span>Usability Testing</span></div>
         <a href="jobtracker-case-study.html" class="case-link">View Case Study</a>
       </div>
     </div>
 
     <div class="case-card reveal">
-      <div class="case-bg case-bg-3">
+      <div class="case-bg case-bg-3"></div>
+      <div class="case-img" style="background-image:url('img/thumb-luxury.jpg')"></div>
+      <div class="case-bg case-bg-3" style="background:none">
         <div class="case-shapes"><div class="shape s1"></div><div class="shape s2"></div></div>
       </div>
       <div class="case-content">
         <div class="case-tag">E-commerce · 2023</div>
         <h3 class="case-title">Luxury Furnishings Store</h3>
         <p class="case-desc">Overhauled a high-end furniture brand's checkout and product discovery experience, blending editorial aesthetics with intuitive UX, boosting conversion by 23%.</p>
+        <div class="case-chips"><span>E-commerce</span><span>Checkout</span><span>Visual Design</span></div>
         <a href="luxury-furnishings-case-study.html" class="case-link">View Case Study</a>
       </div>
     </div>
@@ -720,64 +827,104 @@
 <section id="skills">
   <div class="section-label reveal">Capabilities</div>
   <h2 class="section-title reveal">What I Do</h2>
+  <div class="skill-filters">
+    <button class="sf-btn on" data-f="all">All</button>
+    <button class="sf-btn" data-f="design">Design</button>
+    <button class="sf-btn" data-f="ai">AI</button>
+    <button class="sf-btn" data-f="salesforce">Salesforce</button>
+  </div>
   <div class="skills-grid">
-    <div class="skill-block reveal" data-delay="0">
-      <span class="skill-icon">◎</span>
+    <div class="skill-block reveal" data-group="design" data-delay="0">
+      <svg class="skill-icon-svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.2-4.2M8.5 11h5M11 8.5v5"/></svg>
+      <div class="skill-group">Design</div>
       <div class="skill-name">User Research</div>
       <p class="skill-desc">Interviews, surveys, usability testing, and competitive analysis to uncover what users truly need.</p>
-      <div class="skill-bar-wrap"><div class="skill-bar" data-width="92"></div></div>
-      <div class="skill-pct">92%</div>
+      <a class="skill-proof" href="roomcraft-case-study.html">See RoomCraft</a>
     </div>
-    <div class="skill-block reveal" data-delay="100">
-      <span class="skill-icon">⬡</span>
+    <div class="skill-block reveal" data-group="design" data-delay="100">
+      <svg class="skill-icon-svg" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
+      <div class="skill-group">Design</div>
       <div class="skill-name">Spatial Thinking</div>
       <p class="skill-desc">A trained interior designer's instinct for flow, proportion, and how people naturally navigate environments, digital or physical.</p>
-
-      <div class="skill-bar-wrap"><div class="skill-bar" data-width="95"></div></div>
-      <div class="skill-pct">95%</div>
+      <a class="skill-proof" href="roomcraft-case-study.html">See RoomCraft</a>
     </div>
-    <div class="skill-block reveal" data-delay="200">
-      <span class="skill-icon">▣</span>
+    <div class="skill-block reveal" data-group="design" data-delay="200">
+      <svg class="skill-icon-svg" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2M10 6h4"/></svg>
+      <div class="skill-group">Design</div>
       <div class="skill-name">Prototyping</div>
       <p class="skill-desc">Rapid low-fi sketches to high-fidelity interactive prototypes that communicate vision clearly.</p>
-      <div class="skill-bar-wrap"><div class="skill-bar" data-width="95"></div></div>
-      <div class="skill-pct">95%</div>
+      <a class="skill-proof" href="jobtracker-case-study.html">See Jobbrief</a>
     </div>
-    <div class="skill-block reveal" data-delay="0">
-      <span class="skill-icon">◈</span>
+    <div class="skill-block reveal" data-group="design" data-delay="0">
+      <svg class="skill-icon-svg" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><path d="M17 13v8M13 17h8"/></svg>
+      <div class="skill-group">Design</div>
       <div class="skill-name">Design Systems</div>
       <p class="skill-desc">Building scalable component libraries and token-based systems for consistent, maintainable products.</p>
-      <div class="skill-bar-wrap"><div class="skill-bar" data-width="85"></div></div>
-      <div class="skill-pct">85%</div>
+      <a class="skill-proof" href="ai-copilot-case-study.html#interface">See the Copilot panel</a>
     </div>
-    <div class="skill-block reveal" data-delay="100">
-      <span class="skill-icon">◆</span>
+    <div class="skill-block reveal" data-group="design" data-delay="100">
+      <svg class="skill-icon-svg" viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18c1.5 0 2-1 1.5-2-.6-1.2.2-2.5 1.6-2.5H17a4 4 0 004-4c0-5-4-9.5-9-9.5z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg>
+      <div class="skill-group">Design</div>
       <div class="skill-name">Visual Design</div>
       <p class="skill-desc">A strong aesthetic eye shaped by years of interior design, applied to typography, color, and composition.</p>
-      <div class="skill-bar-wrap"><div class="skill-bar" data-width="90"></div></div>
-      <div class="skill-pct">90%</div>
+      <a class="skill-proof" href="luxury-furnishings-case-study.html">See Luxora</a>
     </div>
-    <div class="skill-block reveal" data-delay="200">
-      <span class="skill-icon">○</span>
+    <div class="skill-block reveal" data-group="design" data-delay="200">
+      <svg class="skill-icon-svg" viewBox="0 0 24 24"><path d="M9 11V5a1.5 1.5 0 013 0v5l5 1.5a2 2 0 011.4 2.4l-1 5A2 2 0 0115.5 21H11a3 3 0 01-2.4-1.2L4.5 14.5a1.5 1.5 0 012.3-1.9L9 15"/></svg>
+      <div class="skill-group">Design</div>
       <div class="skill-name">Interaction Design</div>
       <p class="skill-desc">Crafting intuitive flows and micro-interactions, treating every screen like a room the user walks through.</p>
-      <div class="skill-bar-wrap"><div class="skill-bar" data-width="88"></div></div>
-      <div class="skill-pct">88%</div>
+      <a class="skill-proof" href="jobtracker-case-study.html">See Jobbrief</a>
+    </div>
+    <div class="skill-block reveal" data-group="ai" data-delay="0">
+      <svg class="skill-icon-svg" viewBox="0 0 24 24"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4z"/><path d="M18 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/><path d="M5 16l.6 1.4L7 18l-1.4.6L5 20l-.6-1.4L3 18l1.4-.6z"/></svg>
+      <div class="skill-group">AI</div>
+      <div class="skill-name">AI Product Design</div>
+      <p class="skill-desc">Designing explainable, human-in-the-loop AI: confidence signals, citations, and fallbacks that earn trust.</p>
+      <a class="skill-proof" href="ai-copilot-case-study.html">See the Copilot</a>
+    </div>
+    <div class="skill-block reveal" data-group="ai" data-delay="100">
+      <svg class="skill-icon-svg" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9l2 2-2 2M12.5 13H16"/></svg>
+      <div class="skill-group">AI</div>
+      <div class="skill-name">Prompt Engineering</div>
+      <p class="skill-desc">System prompts with guardrails, structured outputs, and before/after evaluation against edge cases.</p>
+      <a class="skill-proof" href="ai-copilot-case-study.html#behind">See the prompts</a>
+    </div>
+    <div class="skill-block reveal" data-group="ai" data-delay="200">
+      <svg class="skill-icon-svg" viewBox="0 0 24 24"><path d="M4 4h12v8H8l-4 3z"/><path d="M20 9v8h-4l-4 3v-3"/></svg>
+      <div class="skill-group">AI</div>
+      <div class="skill-name">Conversation Design</div>
+      <p class="skill-desc">Sentiment-aware replies, tone control, and honest "I cannot answer that" states for conversational UI.</p>
+      <a class="skill-proof" href="ai-copilot-case-study.html#interface">See the panel</a>
+    </div>
+    <div class="skill-block reveal" data-group="salesforce" data-delay="0">
+      <svg class="skill-icon-svg" viewBox="0 0 24 24"><path d="M7 18a4 4 0 010-8 5 5 0 019.6-1A4.5 4.5 0 0117 18z"/><path d="M9 14l2 2 4-4"/></svg>
+      <div class="skill-group">Salesforce</div>
+      <div class="skill-name">Salesforce Administration</div>
+      <p class="skill-desc">Certified admin: users and security, Lightning pages, Knowledge, and end-user support.</p>
+      <a class="skill-proof" href="ai-copilot-case-study.html#behind">See the build</a>
+    </div>
+    <div class="skill-block reveal" data-group="salesforce" data-delay="100">
+      <svg class="skill-icon-svg" viewBox="0 0 24 24"><rect x="3" y="3" width="6" height="5" rx="1"/><rect x="15" y="9.5" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><path d="M9 5.5h3.5v7H15M9 18.5h3.5v-6"/></svg>
+      <div class="skill-group">Salesforce</div>
+      <div class="skill-name">Flow Automation</div>
+      <p class="skill-desc">Screen Flows and record logic that connect Cases, Accounts, and Knowledge to AI prompts.</p>
+      <a class="skill-proof" href="ai-copilot-case-study.html#build">See the Flow</a>
+    </div>
+    <div class="skill-block reveal" data-group="salesforce" data-delay="200">
+      <svg class="skill-icon-svg" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>
+      <div class="skill-group">Salesforce</div>
+      <div class="skill-name">Data & Integrations</div>
+      <p class="skill-desc">Custom fields, data models, and a Python script that reads and writes Cases through the Salesforce API.</p>
+      <a class="skill-proof" href="ai-copilot-case-study.html#build">See both builds</a>
     </div>
   </div>
   <div class="tools-section reveal">
-    <div class="tools-label">Tools & Software</div>
-    <div class="tools-list">
-      <span class="tool-chip">Figma</span>
-      <span class="tool-chip">Sketch</span>
-      <span class="tool-chip">Adobe XD</span>
-      <span class="tool-chip">Adobe Photoshop</span>
-      <span class="tool-chip">Notion</span>
-      <span class="tool-chip">InVision</span>
-      <span class="tool-chip">Google Workspace</span>
-      <span class="tool-chip">SketchUp</span>
-      <span class="tool-chip">Revit</span>
-      <span class="tool-chip">AutoCAD</span>
+    <div class="tools-label">Tools &amp; Software</div>
+    <div class="tools-groups">
+      <div><div class="tools-group-title">Design</div><div class="tools-list"><span class="tool-chip">Figma</span><span class="tool-chip">Sketch</span><span class="tool-chip">Adobe XD</span><span class="tool-chip">Adobe Photoshop</span><span class="tool-chip">InVision</span><span class="tool-chip">Notion</span></div></div>
+      <div><div class="tools-group-title">AI &amp; Code</div><div class="tools-list"><span class="tool-chip">Claude</span><span class="tool-chip">Prompt Builder</span><span class="tool-chip">Python</span><span class="tool-chip">GitHub</span><span class="tool-chip">HTML &amp; CSS</span></div></div>
+      <div><div class="tools-group-title">Salesforce &amp; Spatial</div><div class="tools-list"><span class="tool-chip">Service Cloud</span><span class="tool-chip">Flow</span><span class="tool-chip">Lightning Knowledge</span><span class="tool-chip">SketchUp</span><span class="tool-chip">Revit</span><span class="tool-chip">AutoCAD</span></div></div>
     </div>
   </div>
 </section>
@@ -803,7 +950,7 @@
 
 <!-- FOOTER -->
 <footer>
-  <span class="footer-copy">© 2025 Mia Designer</span>
+  <span class="footer-copy">© 2026 Mia Designer</span>
   <a href="#hero" class="footer-logo">MIA<span>.</span></a>
   <span class="footer-copy">UX Portfolio</span>
 </footer>
@@ -853,3 +1000,18 @@
 
   // Safety fallback: show any reveals still hidden after 2s
   setTimeout(() => { reveals.forEach(el => el.classList.add("visible")); }, 2000);
+
+  // Skill filters
+  document.querySelectorAll('.sf-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('.sf-btn').forEach(function(b){ b.classList.toggle('on', b===btn); });
+      var f = btn.dataset.f;
+      document.querySelectorAll('.skill-block').forEach(function(el){
+        el.classList.toggle('hide', f !== 'all' && el.dataset.group !== f);
+        if (!el.classList.contains('hide')) el.classList.add('visible');
+      });
+    });
+  });
+</script>
+</body>
+</html>
