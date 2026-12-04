@@ -37,7 +37,7 @@
   .cs-eyebrow{font-family:'Syne',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--blue);margin-bottom:20px;opacity:0;animation:fadeUp .7s .2s forwards;}
   .cs-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(52px,6.4vw,96px);line-height:.92;letter-spacing:-1px;margin-bottom:28px;opacity:0;animation:fadeUp .7s .4s forwards;}
   .cs-title span{color:var(--blue);}
-  .cs-summary{max-width:560px;font-size:1.1rem;color:rgba(245,242,238,.65);font-weight:300;font-style:italic;margin-bottom:48px;opacity:0;animation:fadeUp .7s .6s forwards;}
+  .cs-summary{max-width:560px;font-size:1.1rem;color:rgba(var(--fg),.65);font-weight:300;font-style:italic;margin-bottom:48px;opacity:0;animation:fadeUp .7s .6s forwards;}
   .cs-meta{display:flex;gap:48px;flex-wrap:wrap;opacity:0;animation:fadeUp .7s .8s forwards;}
   .cs-meta-label{font-family:'Syne',sans-serif;font-size:.62rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:4px;}
   .cs-meta-value{font-family:'Syne',sans-serif;font-size:.9rem;font-weight:600;color:var(--white);}
@@ -48,24 +48,24 @@
   .cs-section-label{font-family:'Syne',sans-serif;font-size:.65rem;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--blue);margin-bottom:12px;}
   .cs-section-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(32px,4vw,52px);line-height:1;letter-spacing:-.5px;margin-bottom:32px;}
   .cs-sub-title{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:.5px;margin:48px 0 16px;}
-  .cs-text{font-size:1.05rem;color:rgba(245,242,238,.75);line-height:1.85;margin-bottom:24px;font-weight:300;}
+  .cs-text{font-size:1.05rem;color:rgba(var(--fg),.75);line-height:1.85;margin-bottom:24px;font-weight:300;}
   .cs-text strong{color:var(--white);font-weight:600;}
   .cs-divider{width:48px;height:3px;background:var(--blue);margin:32px 0;}
   .cs-quote{border-left:3px solid var(--blue);padding:24px 32px;margin:40px 0;background:var(--mid);}
-  .cs-quote p{font-size:1.15rem;font-style:italic;font-weight:300;color:rgba(245,242,238,.8);line-height:1.7;margin-bottom:12px;}
+  .cs-quote p{font-size:1.15rem;font-style:italic;font-weight:300;color:rgba(var(--fg),.8);line-height:1.7;margin-bottom:12px;}
   .cs-quote cite{font-family:'Syne',sans-serif;font-size:.7rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);font-style:normal;}
   .cs-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin:40px 0;}
   .cs-card{background:var(--mid);padding:32px;border-top:3px solid var(--border);transition:border-color .3s;}
   .cs-card:hover{border-color:var(--blue);}
   .cs-card-num{font-family:'Bebas Neue',sans-serif;font-size:2.8rem;color:var(--blue);line-height:1;margin-bottom:8px;}
   .cs-card-label{font-family:'Syne',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--white);margin-bottom:12px;}
-  .cs-card-desc{font-size:.88rem;color:rgba(245,242,238,.6);line-height:1.6;}
+  .cs-card-desc{font-size:.88rem;color:rgba(var(--fg),.6);line-height:1.6;}
   .cs-process{display:flex;flex-direction:column;gap:2px;margin:40px 0;}
   .cs-step{display:grid;grid-template-columns:80px 1fr;background:var(--mid);padding:32px;gap:24px;align-items:start;transition:background .3s;}
   .cs-step:hover{background:#232323;}
   .cs-step-num{font-family:'Bebas Neue',sans-serif;font-size:2.4rem;color:var(--border);line-height:1;}
   .cs-step-title{font-family:'Syne',sans-serif;font-size:.85rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--white);margin-bottom:8px;}
-  .cs-step-desc{font-size:.92rem;color:rgba(245,242,238,.6);line-height:1.65;}
+  .cs-step-desc{font-size:.92rem;color:rgba(var(--fg),.6);line-height:1.65;}
   .cs-results{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;margin:40px 0;}
   .cs-result{background:var(--mid);padding:40px;border-bottom:3px solid transparent;transition:border-color .3s;}
   .cs-result:hover{border-color:var(--accent2);}
@@ -75,7 +75,7 @@
   .cs-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px;}
   .cs-tag{padding:6px 16px;border:1px solid var(--border);font-family:'Syne',sans-serif;font-size:.7rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--muted);}
   .cs-list{list-style:none;display:flex;flex-direction:column;gap:10px;margin:0 0 24px;}
-  .cs-list li{font-size:1rem;color:rgba(245,242,238,.7);line-height:1.6;padding-left:18px;position:relative;font-weight:300;}
+  .cs-list li{font-size:1rem;color:rgba(var(--fg),.7);line-height:1.6;padding-left:18px;position:relative;font-weight:300;}
   .cs-list li::before{content:'▸';position:absolute;left:0;color:var(--blue);font-size:.75rem;top:3px;}
   .cs-list li strong{color:var(--white);font-weight:600;}
 
@@ -88,7 +88,7 @@
   .ba-col.after .ba-label{color:var(--blue);}
   .ba-col.before .ba-label{color:var(--muted);}
   .ba-steps{list-style:none;display:flex;flex-direction:column;gap:10px;counter-reset:ba;}
-  .ba-steps li{counter-increment:ba;font-size:.9rem;color:rgba(245,242,238,.65);line-height:1.5;padding-left:34px;position:relative;}
+  .ba-steps li{counter-increment:ba;font-size:.9rem;color:rgba(var(--fg),.65);line-height:1.5;padding-left:34px;position:relative;}
   .ba-steps li::before{content:counter(ba);position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;border:1px solid var(--border);font-family:'Bebas Neue',sans-serif;font-size:.85rem;display:flex;align-items:center;justify-content:center;color:var(--muted);}
   .ba-col.after .ba-steps li::before{border-color:var(--blue-dim);color:var(--blue);}
 
@@ -96,7 +96,7 @@
   .cs-table-wrap{background:var(--mid);margin:40px 0;overflow-x:auto;}
   .cs-table{width:100%;border-collapse:collapse;min-width:560px;}
   .cs-table th{font-family:'Syne',sans-serif;font-size:.62rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--blue);text-align:left;padding:16px 20px;border-bottom:1px solid var(--border);}
-  .cs-table td{font-size:.88rem;color:rgba(245,242,238,.65);padding:14px 20px;border-bottom:1px solid #222;line-height:1.5;vertical-align:top;}
+  .cs-table td{font-size:.88rem;color:rgba(var(--fg),.65);padding:14px 20px;border-bottom:1px solid #222;line-height:1.5;vertical-align:top;}
   .cs-table tr:last-child td{border-bottom:none;}
   .cs-table td:first-child{font-family:'Syne',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--white);white-space:nowrap;}
   .cs-table td.bad{color:rgba(255,92,92,.85);}
@@ -106,12 +106,12 @@
   /* CODE */
   .cs-code{background:#0d1117;border:1px solid var(--border);border-left:3px solid var(--blue);padding:24px 28px;margin:32px 0;overflow-x:auto;}
   .cs-code-label{font-family:'Syne',sans-serif;font-size:.6rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--blue);margin-bottom:14px;}
-  .cs-code pre{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:.82rem;line-height:1.7;color:rgba(245,242,238,.8);white-space:pre-wrap;}
+  .cs-code pre{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:.82rem;line-height:1.7;color:rgba(var(--fg),.8);white-space:pre-wrap;}
 
   /* CALLOUT */
   .cs-callout{background:rgba(61,155,255,.05);border:1.5px solid rgba(61,155,255,.25);padding:32px;margin:40px 0;}
   .cs-callout-label{font-family:'Syne',sans-serif;font-size:.7rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--blue);margin-bottom:12px;}
-  .cs-callout p{font-size:.98rem;color:rgba(245,242,238,.7);line-height:1.75;}
+  .cs-callout p{font-size:.98rem;color:rgba(var(--fg),.7);line-height:1.75;}
   .cs-callout p strong{color:var(--white);}
 
   /* COPILOT PANEL DEMO */
@@ -127,14 +127,14 @@
   .cp-case-no{font-family:'Syne',sans-serif;font-size:.55rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);}
   .cp-case-subj{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;line-height:1.1;margin-top:2px;}
   .cp-case-meta{display:flex;gap:14px;flex-wrap:wrap;margin-top:6px;font-family:'Syne',sans-serif;font-size:.58rem;letter-spacing:1px;text-transform:uppercase;color:var(--muted);}
-  .cp-case-meta b{color:rgba(245,242,238,.7);font-weight:700;}
+  .cp-case-meta b{color:rgba(var(--fg),.7);font-weight:700;}
   .cp-msg{background:#161616;border:1px solid #222;border-radius:4px;padding:10px 12px;}
   .cp-msg.bot{opacity:.6;}
   .cp-msg-from{font-family:'Syne',sans-serif;font-size:.55rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--blue);margin-bottom:3px;}
-  .cp-msg p{font-size:.8rem;color:rgba(245,242,238,.7);line-height:1.5;}
+  .cp-msg p{font-size:.8rem;color:rgba(var(--fg),.7);line-height:1.5;}
   .cp-composer{margin-top:auto;border:1px dashed #2a2a2a;border-radius:4px;padding:10px 12px;min-height:84px;}
   .cp-composer-label{font-family:'Syne',sans-serif;font-size:.55rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:4px;}
-  .cp-composer p{font-size:.8rem;color:rgba(245,242,238,.8);line-height:1.5;}
+  .cp-composer p{font-size:.8rem;color:rgba(var(--fg),.8);line-height:1.5;}
   .cp-composer p.empty{color:#444;font-style:italic;}
   .cp-panel{background:#0b1320;border-left:1px solid #1c2a40;padding:18px;display:flex;flex-direction:column;gap:14px;}
   .cp-panel-head{display:flex;align-items:center;justify-content:space-between;}
@@ -150,24 +150,24 @@
   .cp-pill.low{color:var(--red);border-color:rgba(255,92,92,.4);background:rgba(255,92,92,.08);}
   .cp-block-label{font-family:'Syne',sans-serif;font-size:.52rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:5px;}
   .cp-summary{list-style:none;display:flex;flex-direction:column;gap:4px;}
-  .cp-summary li{font-size:.78rem;color:rgba(245,242,238,.75);line-height:1.45;padding-left:12px;position:relative;}
+  .cp-summary li{font-size:.78rem;color:rgba(var(--fg),.75);line-height:1.45;padding-left:12px;position:relative;}
   .cp-summary li::before{content:'';position:absolute;left:0;top:7px;width:4px;height:4px;border-radius:50%;background:var(--blue);}
   .cp-reply{background:#0f1a2c;border:1px solid #1c2a40;border-radius:4px;padding:11px 12px;}
-  .cp-reply p{font-size:.78rem;color:rgba(245,242,238,.85);line-height:1.55;}
+  .cp-reply p{font-size:.78rem;color:rgba(var(--fg),.85);line-height:1.55;}
   .cp-tone{font-family:'Syne',sans-serif;font-size:.52rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--red);margin-bottom:6px;}
   .cp-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;}
-  .cp-btn{font-family:'Syne',sans-serif;font-size:.55rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:7px 11px;border-radius:3px;border:1px solid #1c2a40;background:transparent;color:rgba(245,242,238,.7);transition:background .2s,color .2s,border-color .2s;}
+  .cp-btn{font-family:'Syne',sans-serif;font-size:.55rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:7px 11px;border-radius:3px;border:1px solid #1c2a40;background:transparent;color:rgba(var(--fg),.7);transition:background .2s,color .2s,border-color .2s;}
   .cp-btn:hover{border-color:var(--blue);color:var(--blue);}
   .cp-btn.primary{background:var(--blue);border-color:var(--blue);color:#06101d;}
   .cp-btn.primary:hover{background:#6db5ff;color:#06101d;}
   .cp-cite{background:transparent;border:none;text-align:left;padding:0;font-family:'Syne',sans-serif;font-size:.62rem;font-weight:600;letter-spacing:.5px;color:var(--blue);text-decoration:underline;text-underline-offset:3px;}
-  .cp-cite-body{margin-top:8px;border-left:2px solid var(--blue);padding:8px 10px;background:rgba(61,155,255,.06);font-size:.74rem;font-style:italic;color:rgba(245,242,238,.75);line-height:1.5;display:none;}
+  .cp-cite-body{margin-top:8px;border-left:2px solid var(--blue);padding:8px 10px;background:rgba(61,155,255,.06);font-size:.74rem;font-style:italic;color:rgba(var(--fg),.75);line-height:1.5;display:none;}
   .cp-cite-body.open{display:block;}
   .cp-nodraft{background:rgba(255,92,92,.06);border:1px dashed rgba(255,92,92,.35);border-radius:4px;padding:12px;}
   .cp-nodraft strong{display:block;font-family:'Syne',sans-serif;font-size:.62rem;letter-spacing:1px;text-transform:uppercase;color:var(--red);margin-bottom:5px;}
-  .cp-nodraft p{font-size:.76rem;color:rgba(245,242,238,.7);line-height:1.5;}
+  .cp-nodraft p{font-size:.76rem;color:rgba(var(--fg),.7);line-height:1.5;}
   .cp-banner{background:rgba(255,92,92,.1);border:1px solid rgba(255,92,92,.4);border-radius:4px;padding:12px;}
-  .cp-banner p{font-size:.76rem;color:rgba(245,242,238,.85);line-height:1.5;margin-bottom:10px;}
+  .cp-banner p{font-size:.76rem;color:rgba(var(--fg),.85);line-height:1.5;margin-bottom:10px;}
   .cp-banner .cp-btn{border-color:var(--red);background:var(--red);color:#1a0505;}
   .cp-banner.done{background:rgba(61,220,151,.08);border-color:rgba(61,220,151,.4);}
   .cp-banner.done p{margin-bottom:0;color:var(--green);}
@@ -254,13 +254,13 @@
   .gauge-body{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:20px;}
   .gauge-card{background:#111;padding:24px;}
   .gauge-card h4{font-family:'Syne',sans-serif;font-size:.62rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--blue);margin-bottom:10px;}
-  .gauge-card p{font-size:.92rem;color:rgba(245,242,238,.72);line-height:1.65;}
+  .gauge-card p{font-size:.92rem;color:rgba(var(--fg),.72);line-height:1.65;}
   .gauge-card .pillrow{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;}
 
   .mapper{background:var(--mid);padding:36px;margin:40px 0;}
   .mapper-inputs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px;align-items:center;}
   .mapper-inputs b{font-family:'Syne',sans-serif;font-size:.6rem;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-right:6px;}
-  .mapper-inputs span{font-family:'Syne',sans-serif;font-size:.64rem;font-weight:600;letter-spacing:1px;padding:6px 13px;border:1px dashed #33435c;color:rgba(245,242,238,.7);}
+  .mapper-inputs span{font-family:'Syne',sans-serif;font-size:.64rem;font-weight:600;letter-spacing:1px;padding:6px 13px;border:1px dashed #33435c;color:rgba(var(--fg),.7);}
   .mapper-grid{display:grid;grid-template-columns:1fr 340px;gap:28px;align-items:start;}
   .mp-list{display:flex;flex-direction:column;gap:2px;}
   .mp-item{display:grid;grid-template-columns:1fr auto;gap:4px 12px;text-align:left;background:#111;border:1px solid transparent;border-left:3px solid var(--border);padding:14px 16px;transition:background .2s,border-color .2s;color:var(--white);}
@@ -279,7 +279,7 @@
   .mp-lines i:nth-child(2){width:80%;}.mp-lines i:nth-child(3){width:90%;}.mp-lines i:nth-child(4){width:55%;}
   .mp-btnrow{display:flex;gap:6px;margin-top:8px;}.mp-btnrow u{display:block;width:50px;height:16px;border-radius:3px;border:1px solid #26406a;text-decoration:none;}.mp-btnrow u:first-child{background:var(--blue);border-color:var(--blue);}
   .mp-cite-ln{color:var(--blue);font-size:.78rem;text-decoration:underline;text-underline-offset:3px;font-family:'Syne',sans-serif;}
-  .mp-ban{background:rgba(255,92,92,.1);border:1px solid rgba(255,92,92,.35);padding:9px;border-radius:4px;font-size:.72rem;color:rgba(245,242,238,.8);}
+  .mp-ban{background:rgba(255,92,92,.1);border:1px solid rgba(255,92,92,.35);padding:9px;border-radius:4px;font-size:.72rem;color:rgba(var(--fg),.8);}
   .mp-note{font-size:.76rem;color:var(--muted);line-height:1.5;font-style:italic;}
   details.tbl{margin-top:20px;border:1px solid var(--border);}
   details.tbl summary{font-family:'Syne',sans-serif;font-size:.64rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);padding:14px 18px;list-style:none;}
@@ -289,10 +289,10 @@
 
   .cmp{background:var(--mid);padding:36px;margin:40px 0;}
   .cmp-out{background:#111;border:1px solid #222;padding:26px 28px;min-height:300px;}
-  .cmp-out p{font-size:.92rem;color:rgba(245,242,238,.78);line-height:1.7;margin-bottom:12px;}
+  .cmp-out p{font-size:.92rem;color:rgba(var(--fg),.78);line-height:1.7;margin-bottom:12px;}
   .cmp-out mark{background:rgba(255,92,92,.16);color:#ffb0b0;border-bottom:2px solid var(--red);padding:0 2px;cursor:none;transition:background .2s;}
   .cmp-out mark:hover,.cmp-out mark.act{background:rgba(255,92,92,.38);color:#fff;}
-  .cmp-note{margin-top:16px;border-left:3px solid var(--red);background:rgba(255,92,92,.06);padding:12px 16px;font-size:.86rem;color:rgba(245,242,238,.8);min-height:46px;}
+  .cmp-note{margin-top:16px;border-left:3px solid var(--red);background:rgba(255,92,92,.06);padding:12px 16px;font-size:.86rem;color:rgba(var(--fg),.8);min-height:46px;}
   .cmp-note.good{border-left-color:var(--green);background:rgba(61,220,151,.06);}
   .cmp-strict{display:grid;grid-template-columns:1fr 1fr;gap:2px;}
   .cmp-strict .k{background:#0d1422;padding:20px;}
@@ -333,7 +333,7 @@
   .cp-load-steps{list-style:none;display:flex;flex-direction:column;gap:7px;}
   .cp-load-steps li{font-size:.76rem;color:#4b5c78;padding-left:20px;position:relative;transition:color .25s;}
   .cp-load-steps li::before{content:'';position:absolute;left:0;top:5px;width:9px;height:9px;border-radius:50%;border:1.5px solid #34465f;}
-  .cp-load-steps li.done{color:rgba(245,242,238,.8);}
+  .cp-load-steps li.done{color:rgba(var(--fg),.8);}
   .cp-load-steps li.done::before{background:var(--blue);border-color:var(--blue);}
   .cp-pill{animation:pop .4s both;}
   .cp-pill:nth-child(2){animation-delay:.12s;}
@@ -352,7 +352,67 @@
     .wf-node:not(:last-child)::after{display:none;}
   }
   @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}.reveal{opacity:1;transform:none;}}
+
+  /* ===== UAT + REPORTING ===== */
+  .uat{margin:32px 0;display:flex;flex-direction:column;gap:2px;}
+  .uat-row{background:var(--mid);border-left:3px solid var(--border);transition:border-color .2s,background .2s;}
+  .uat-row[open]{border-left-color:var(--blue);}
+  .uat-row summary{list-style:none;display:grid;grid-template-columns:78px 1fr auto;gap:16px;align-items:center;padding:18px 22px;}
+  .uat-row summary::-webkit-details-marker{display:none;}
+  .uat-id{font-family:'Syne',sans-serif;font-size:.68rem;font-weight:800;letter-spacing:2px;color:var(--blue);}
+  .uat-t{font-family:'Syne',sans-serif;font-size:.78rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;}
+  .uat-t small{display:block;font-family:'DM Sans',sans-serif;font-size:.84rem;font-weight:300;letter-spacing:0;text-transform:none;color:var(--muted);margin-top:3px;}
+  .uat-plus{width:22px;height:22px;position:relative;}
+  .uat-plus::before,.uat-plus::after{content:'';position:absolute;left:50%;top:50%;width:12px;height:2px;background:var(--muted);transform:translate(-50%,-50%);transition:transform .25s;}
+  .uat-plus::after{transform:translate(-50%,-50%) rotate(90deg);}
+  .uat-row[open] .uat-plus::after{transform:translate(-50%,-50%) rotate(0);}
+  .uat-body{display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:0 22px 22px 116px;}
+  .uat-box{background:rgba(var(--fg),.04);padding:16px 18px;}
+  .uat-box h5{font-family:'Syne',sans-serif;font-size:.58rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--blue);margin-bottom:8px;}
+  .uat-box p,.uat-box li{font-size:.88rem;color:rgba(var(--fg),.7);line-height:1.6;font-weight:300;}
+  .uat-box ol{padding-left:18px;}
+  .uat-note{font-size:.84rem;color:var(--muted);font-style:italic;margin:-8px 0 24px;}
+  .sev{display:inline-block;font-family:'Syne',sans-serif;font-size:.56rem;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;padding:3px 9px;border-radius:10px;border:1px solid;white-space:nowrap;}
+  .sev.hi{color:var(--red);border-color:var(--red);}
+  .sev.md{color:var(--amber);border-color:var(--amber);}
+  .sev.lo{color:var(--blue);border-color:var(--blue);}
+  .sev.ok{color:var(--green);border-color:var(--green);}
+  .dash{background:#1c1c1c;padding:30px;margin:40px 0;}
+  .dash-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:22px;}
+  .dash-title{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:2px;color:var(--white);}
+  .dash-badge{font-family:'Syne',sans-serif;font-size:.56rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--amber);border:1px solid rgba(255,184,77,.45);padding:4px 10px;border-radius:10px;}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-bottom:2px;}
+  .kpi{background:#111;padding:18px 18px 16px;border-top:2px solid var(--blue);}
+  .kpi b{display:block;font-family:'Bebas Neue',sans-serif;font-size:2.1rem;line-height:1;color:var(--white);}
+  .kpi span{display:block;font-family:'Syne',sans-serif;font-size:.54rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-top:6px;}
+  .kpi i{font-style:normal;font-family:'Syne',sans-serif;font-size:.6rem;font-weight:700;color:var(--green);}
+  .dash-main{display:grid;grid-template-columns:1.4fr 1fr;gap:2px;}
+  .dash-chart{background:#111;padding:20px;}
+  .dash-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px;}
+  .dash-tabs button{font-family:'Syne',sans-serif;font-size:.58rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:7px 12px;border:1px solid var(--border);background:transparent;color:var(--muted);transition:all .2s;}
+  .dash-tabs button.on{background:var(--blue);border-color:var(--blue);color:#06101d;}
+  .bars{display:flex;flex-direction:column;gap:12px;}
+  .bar-row{display:grid;grid-template-columns:96px 1fr 44px;gap:12px;align-items:center;}
+  .bar-l{font-family:'Syne',sans-serif;font-size:.6rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:rgba(var(--fg),.75);}
+  .bar-t{height:16px;background:#1a1a1a;border-radius:3px;overflow:hidden;}
+  .bar-f{height:100%;width:0;border-radius:3px;transition:width .8s cubic-bezier(.25,.46,.45,.94);}
+  .bar-v{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:var(--white);text-align:right;}
+  .dash-side{background:#111;padding:20px;}
+  .dash-side h4{font-family:'Syne',sans-serif;font-size:.58rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--blue);margin-bottom:12px;}
+  .dash-side ol{padding-left:18px;}
+  .dash-side li{font-size:.82rem;color:rgba(var(--fg),.7);line-height:1.55;margin-bottom:8px;}
+  .dash-side code{font-size:.74rem;color:var(--blue);background:#0b1320;padding:1px 5px;border-radius:3px;}
+  @media(max-width:900px){
+    .uat-row summary{grid-template-columns:60px 1fr auto;padding:16px;gap:10px;}
+    .uat-body{grid-template-columns:1fr;padding:0 16px 16px;}
+    .kpis{grid-template-columns:1fr 1fr;}
+    .dash-main{grid-template-columns:1fr;}
+    .dash{padding:18px;}
+    .bar-row{grid-template-columns:78px 1fr 40px;}
+  }
 </style>
+<link rel="stylesheet" href="theme.css">
+<script src="theme.js"></script>
 </head>
 <body>
 <div id="csProgress"></div>
@@ -369,6 +429,8 @@
   <a href="#behind"><span>Behind the scenes</span></a>
   <a href="#build"><span>Implementation</span></a>
   <a href="#interface"><span>Interface</span></a>
+  <a href="#testing"><span>UAT &amp; defects</span></a>
+  <a href="#reporting"><span>Reporting</span></a>
   <a href="#takeaways"><span>Takeaways</span></a>
 </div>
 
@@ -642,9 +704,114 @@ Approved Knowledge Base Policy: {Policy}</pre>
     </ul>
   </div>
 
-  <!-- 06 TAKEAWAYS -->
+  <!-- 06 TESTING -->
+  <div class="cs-section reveal" id="testing">
+    <div class="cs-section-label">06: UAT & Defects</div>
+    <h2 class="cs-section-title">Tested Like<br>It Was Going Live</h2>
+    <div class="cs-divider"></div>
+    <p class="cs-text">An AI feature that only works on the happy path is a demo, not a product. I wrote a UAT script covering the happy path, the policy gap, bad data, access, and repeat runs, then logged every defect I hit while building. Open a test to see the steps and expected result.</p>
+    <div class="uat">
+      <details class="uat-row">
+        <summary><span class="uat-id">UAT-01</span><span class="uat-t">Happy path: refund inside the window<small>Enterprise customer, Annual Plan bought by mistake</small></span><span class="uat-plus"></span></summary>
+        <div class="uat-body">
+          <div class="uat-box"><h5>Steps</h5><ol><li>Open Case 1 (Northwind Analytics, Enterprise).</li><li>Click Run AI Triage, then refresh the Case.</li></ol></div>
+          <div class="uat-box"><h5>Expected result</h5><p>Sentiment is Frustrated or Urgent. Confidence is High. The reply cites the 14 day window and the 3 to 5 business day refund time. Escalation Flag stays unchecked.</p></div>
+          <div class="uat-box" style="grid-column:1/-1"><h5>What it proves</h5><p>Proves the Copilot is useful when policy actually covers the request.</p></div>
+        </div>
+      </details>
+      <details class="uat-row">
+        <summary><span class="uat-id">UAT-02</span><span class="uat-t">Policy gap: no draft allowed<small>Standard customer asks for a disaster waiver</small></span><span class="uat-plus"></span></summary>
+        <div class="uat-body">
+          <div class="uat-box"><h5>Steps</h5><ol><li>Open Case 2 (Brightside Dental Group, Standard).</li><li>Click Run AI Triage, then refresh the Case.</li></ol></div>
+          <div class="uat-box"><h5>Expected result</h5><p>Confidence is Low. Reply is NO DRAFT. Citation is NONE. Escalation Flag is checked.</p></div>
+          <div class="uat-box" style="grid-column:1/-1"><h5>What it proves</h5><p>Proves the Copilot refuses to invent policy. This is the most important test.</p></div>
+        </div>
+      </details>
+      <details class="uat-row">
+        <summary><span class="uat-id">UAT-03</span><span class="uat-t">Missing data: blank Customer Tier<small>Account has no tier, so no policy can be matched</small></span><span class="uat-plus"></span></summary>
+        <div class="uat-body">
+          <div class="uat-box"><h5>Steps</h5><ol><li>Clear Customer Tier on the Account.</li><li>Run AI Triage on a Case for that Account.</li></ol></div>
+          <div class="uat-box"><h5>Expected result</h5><p>The Flow shows a clear "No policy document found" message and writes nothing to the Case. No crash, no guess.</p></div>
+          <div class="uat-box" style="grid-column:1/-1"><h5>What it proves</h5><p>Proves bad data fails safely instead of producing an ungrounded draft.</p></div>
+        </div>
+      </details>
+      <details class="uat-row">
+        <summary><span class="uat-id">UAT-04</span><span class="uat-t">Access: user without the right permission<small>Support user is missing the Prompt Template User permission set</small></span><span class="uat-plus"></span></summary>
+        <div class="uat-body">
+          <div class="uat-box"><h5>Steps</h5><ol><li>Log in as a user without the permission set.</li><li>Click Run AI Triage.</li></ol></div>
+          <div class="uat-box"><h5>Expected result</h5><p>The action is blocked with an insufficient privileges message and no AI fields change. Assigning the permission set fixes it.</p></div>
+          <div class="uat-box" style="grid-column:1/-1"><h5>What it proves</h5><p>Proves AI features respect the same access model as the rest of the org.</p></div>
+        </div>
+      </details>
+      <details class="uat-row">
+        <summary><span class="uat-id">UAT-05</span><span class="uat-t">Data integrity: picklist values<small>Model returns a value with a trailing space or period</small></span><span class="uat-plus"></span></summary>
+        <div class="uat-body">
+          <div class="uat-box"><h5>Steps</h5><ol><li>Force a response such as "Low." from the Confidence prompt.</li><li>Run the Flow and check the update step.</li></ol></div>
+          <div class="uat-box"><h5>Expected result</h5><p>Values are trimmed before the update so the picklist accepts them. A value that still does not match fails with a readable message.</p></div>
+          <div class="uat-box" style="grid-column:1/-1"><h5>What it proves</h5><p>Proves AI output is validated before it touches Salesforce data.</p></div>
+        </div>
+      </details>
+      <details class="uat-row">
+        <summary><span class="uat-id">UAT-06</span><span class="uat-t">Re-run: same Case twice<small>Agent clicks Run AI Triage a second time</small></span><span class="uat-plus"></span></summary>
+        <div class="uat-body">
+          <div class="uat-box"><h5>Steps</h5><ol><li>Run AI Triage on Case 1.</li><li>Run it again without changing anything.</li></ol></div>
+          <div class="uat-box"><h5>Expected result</h5><p>AI fields are overwritten with the latest result. No duplicate records are created.</p></div>
+          <div class="uat-box" style="grid-column:1/-1"><h5>What it proves</h5><p>Proves the action is safe to repeat.</p></div>
+        </div>
+      </details>
+    </div>
+    <p class="uat-note">Cases 1 and 2 were run end to end through the Flow. The remaining scripts are written as the regression pack for the next release.</p>
+
+    <h3 class="cs-sub-title">Defect log</h3>
+    <p class="cs-text">Real issues from this build, with severity and the fix. Two of them taught me more about the AI than any happy-path test did.</p>
+    <div class="cs-table-wrap">
+      <table class="cs-table">
+        <thead><tr><th>ID</th><th>Defect</th><th>Severity</th><th>Status</th><th>Resolution</th></tr></thead>
+        <tbody><tr><td>D-01</td><td>Weak prompt invented a date, an offer, and a denial</td><td><span class="sev hi">High</span></td><td><span class="sev ok">Fixed</span></td><td>Rewrote the prompt to use policy facts only, with a NO DRAFT fallback.</td></tr><tr><td>D-02</td><td>Confidence scored High on a policy gap</td><td><span class="sev hi">High</span></td><td><span class="sev ok">Fixed</span></td><td>Rewrote the confidence criteria and added a "when unsure, Low" default. Retested the ticket the policy does cover as a control.</td></tr><tr><td>D-03</td><td>Insufficient privileges when enabling Knowledge</td><td><span class="sev md">Medium</span></td><td><span class="sev ok">Fixed</span></td><td>The Knowledge User license was not set on my own user. Enabled it, logged out and back in, then enabled Lightning Knowledge.</td></tr><tr><td>D-04</td><td>Flow returned "No policy document found"</td><td><span class="sev md">Medium</span></td><td><span class="sev ok">Fixed</span></td><td>The Customer Tier value and the article title filter did not match. Corrected the data and the lookup condition.</td></tr><tr><td>D-05</td><td>Debug run failed with an invalid ID</td><td><span class="sev lo">Low</span></td><td><span class="sev ok">Test data</span></td><td>The Case Number had been entered instead of the 18 character record ID. Documented in the test notes.</td></tr></tbody>
+      </table>
+    </div>
+    <div class="cs-callout">
+      <div class="cs-callout-label">Security and access takeaway</div>
+      <p>Three of the five defects were access or data problems, not AI problems. <strong>An AI feature inherits every permission and data-quality risk of the system it sits in.</strong> That is why the Copilot reads only the fields and Knowledge articles the running user is allowed to see, and why a missing permission blocks the action instead of bypassing it.</p>
+    </div>
+  </div>
+
+  <!-- 07 REPORTING -->
+  <div class="cs-section reveal" id="reporting">
+    <div class="cs-section-label">07: Reports & Dashboards</div>
+    <h2 class="cs-section-title">Proving It Helps,<br>Not Just That It Works</h2>
+    <div class="cs-divider"></div>
+    <p class="cs-text">A Copilot is only worth keeping if it makes agents faster and safer. Because every result lives in a Case field, standard Salesforce reports can answer the measurement questions without extra tooling. This is the dashboard I would put in front of a support manager.</p>
+    <div class="dash">
+      <div class="dash-head"><span class="dash-title">AI Triage Performance</span><span class="dash-badge">Concept · sample data</span></div>
+      <div class="kpis">
+        <div class="kpi"><b data-n="68" data-s="%">0</b><span>Drafts sent with light edits</span><i>Agent acceptance rate</i></div>
+        <div class="kpi"><b data-n="31" data-s="%">0</b><span>Faster to first reply</span><i>Average handle time</i></div>
+        <div class="kpi"><b data-n="14" data-s="%">0</b><span>Cases flagged Low</span><i>Escalation volume</i></div>
+        <div class="kpi"><b data-n="0" data-s="">0</b><span>Unsupported promises sent</span><i>Policy violations</i></div>
+      </div>
+      <div class="dash-main">
+        <div class="dash-chart">
+          <div class="dash-tabs" id="dashTabs"><button class="on" data-d="conf">Confidence mix</button><button data-d="sent">Sentiment mix</button><button data-d="esc">Escalations by week</button></div>
+          <div class="bars" id="dashBars"></div>
+        </div>
+        <div class="dash-side">
+          <h4>How it is built in Salesforce</h4>
+          <ol>
+            <li>Report type <code>Cases</code>, grouped by <code>AI Confidence</code>.</li>
+            <li>Filter on <code>Escalation Flag</code> for the manager queue view.</li>
+            <li>Dashboard tiles: metric, donut by confidence, and a table of Low cases awaiting review.</li>
+            <li>Folder access limited to support managers, using the same sharing rules as the Cases.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+    <p class="uat-note">All numbers above are illustrative sample data for the concept. The fields behind each tile already exist on the Case object.</p>
+  </div>
+
+  <!-- 08 TAKEAWAYS -->
   <div class="cs-section reveal" id="takeaways">
-    <div class="cs-section-label">06: Takeaways & Next Steps</div>
+    <div class="cs-section-label">08: Takeaways & Next Steps</div>
     <h2 class="cs-section-title">What I'd Carry<br>Into Any AI Product</h2>
     <div class="cs-divider"></div>
     <div class="cs-results">
@@ -818,7 +985,7 @@ Approved Knowledge Base Policy: {Policy}</pre>
         m.addEventListener('mouseenter', f); m.addEventListener('click', f);
       });
     } else {
-      box.innerHTML = '<div class="cmp-out" style="padding:0;background:none;border:none;min-height:0"><div class="cmp-strict"><div class="k"><small>Confidence</small><big style="color:var(--red)">Low</big></div><div class="k"><small>Escalation flag</small><big style="color:var(--green)">Checked</big></div><div class="k"><small>Suggested reply</small><big>NO DRAFT</big></div><div class="k"><small>Source citation</small><big>NONE</big></div><div class="k wide"><small>What the agent sees</small><span style="font-size:.9rem;color:rgba(245,242,238,.75)">No invented waiver, date, or promise. The ticket is routed to the Manager Escalation queue so a person with authority decides.</span></div></div></div><div class="cmp-note good">Same ticket, same policy. The only difference is the prompt.</div>';
+      box.innerHTML = '<div class="cmp-out" style="padding:0;background:none;border:none;min-height:0"><div class="cmp-strict"><div class="k"><small>Confidence</small><big style="color:var(--red)">Low</big></div><div class="k"><small>Escalation flag</small><big style="color:var(--green)">Checked</big></div><div class="k"><small>Suggested reply</small><big>NO DRAFT</big></div><div class="k"><small>Source citation</small><big>NONE</big></div><div class="k wide"><small>What the agent sees</small><span style="font-size:.9rem;color:rgba(var(--fg),.75)">No invented waiver, date, or promise. The ticket is routed to the Manager Escalation queue so a person with authority decides.</span></div></div></div><div class="cmp-note good">Same ticket, same policy. The only difference is the prompt.</div>';
     }
   }
   document.querySelectorAll('#cmpSeg button').forEach(b => b.addEventListener('click', () => renderCmp(b.dataset.c)));
@@ -913,6 +1080,30 @@ Approved Knowledge Base Policy: {Policy}</pre>
   paintCase('happy'); paintPanel('happy', false);
   const demoObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ demoObs.disconnect(); run('happy'); } }), {threshold:.35});
   demoObs.observe(document.querySelector('.cp-wrap'));
+
+  // ===== Dashboard concept =====
+  const DASH = {
+    conf:[['High',58,'var(--green)'],['Medium',28,'var(--amber)'],['Low',14,'var(--red)']],
+    sent:[['Calm',46,'var(--blue)'],['Frustrated',37,'var(--amber)'],['Urgent',17,'var(--red)']],
+    esc:[['Week 1',9,'var(--red)'],['Week 2',12,'var(--red)'],['Week 3',8,'var(--red)'],['Week 4',6,'var(--red)']]
+  };
+  function renderDash(k){
+    document.querySelectorAll('#dashTabs button').forEach(b => b.classList.toggle('on', b.dataset.d===k));
+    const max = Math.max.apply(null, DASH[k].map(r => r[1]));
+    const box = document.getElementById('dashBars');
+    const unit = k==='esc' ? '' : '%';
+    box.innerHTML = DASH[k].map(r => '<div class="bar-row"><span class="bar-l">'+r[0]+'</span><div class="bar-t"><div class="bar-f" style="background:'+r[2]+'" data-w="'+Math.round(r[1]/max*100)+'"></div></div><span class="bar-v">'+r[1]+unit+'</span></div>').join('');
+    requestAnimationFrame(() => requestAnimationFrame(() => box.querySelectorAll('.bar-f').forEach(f => f.style.width = f.dataset.w+'%')));
+  }
+  document.querySelectorAll('#dashTabs button').forEach(b => b.addEventListener('click', () => renderDash(b.dataset.d)));
+  renderDash('conf');
+  const kobs = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return; kobs.unobserve(e.target);
+    const to = +e.target.dataset.n, sfx = e.target.dataset.s, t0 = performance.now();
+    (function tick(t){ const p = Math.min(1,(t-t0)/1000); e.target.textContent = Math.round(to*(1-Math.pow(1-p,3)))+sfx; if (p<1) requestAnimationFrame(tick); })(t0);
+  }), {threshold:.5});
+  document.querySelectorAll('.kpi b').forEach(b => kobs.observe(b));
+  setTimeout(() => document.querySelectorAll('.kpi b').forEach(b => { if (b.textContent==='0' && b.dataset.n!=='0') b.textContent = b.dataset.n+b.dataset.s; }), 4000);
 </script>
 </body>
 </html>
