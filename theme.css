@@ -50,7 +50,6 @@ html[data-theme="light"] .theme-toggle .i-moon { display: none; }
 
 /* ---------- Light mode: surfaces that were hardcoded dark ---------- */
 html[data-theme="light"] nav { background: rgba(246,244,240,.88); }
-html[data-theme="light"] .hero-bg-text { -webkit-text-stroke-color: rgba(20,20,20,.07); }
 html[data-theme="light"] .skill-block:hover { background: #fff; }
 html[data-theme="light"] .cs-step:hover { background: #e3dfd6; }
 html[data-theme="light"] .cs-hero-bg { background: linear-gradient(150deg,#f6f4f0 0%,#ebe5da 50%,#f6f4f0 100%); }

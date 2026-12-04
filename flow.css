@@ -122,7 +122,6 @@ footer .footer-link:hover { color: var(--accent); }
 .about-stat .num, .cs-stat-num, .cs-result-num { letter-spacing: 0 !important; }
 .head h1 { font-size: clamp(40px, 6vw, 80px) !important; letter-spacing: -.02em !important; line-height: 1 !important; }
 aside h2 { font-size: 2rem !important; letter-spacing: 0 !important; }
-.hero-bg-text { letter-spacing: -.02em !important; }
 
 /* ---------- Mobile menu ---------- */
 .nav-menu { display: none; flex: none; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--border); background: transparent; color: var(--white); cursor: pointer; padding: 0; margin-left: 10px; align-items: center; justify-content: center; flex-direction: column; gap: 4px; }
@@ -143,15 +142,6 @@ aside h2 { font-size: 2rem !important; letter-spacing: 0 !important; }
 }
 @media (min-width: 901px) { .nav-panel { display: none; } }
 
-/* ---------- Hero role pills: one slim row ---------- */
-.hero-roles { gap: 8px !important; margin-bottom: 28px !important; }
-.role-pill { font-size: .6rem !important; letter-spacing: 1.2px !important; padding: 6px 12px 6px 8px !important; gap: 7px !important; }
-.role-pill svg { width: 14px !important; height: 14px !important; }
-@media (max-width: 900px) {
-  .hero-roles { flex-wrap: nowrap !important; overflow-x: auto; margin-inline: -24px; padding-inline: 24px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
-  .hero-roles::-webkit-scrollbar { display: none; }
-  .role-pill { flex: none; white-space: nowrap; }
-}
 
 /* ---------- Home on phones and tablets: stacked case cards, shorter page ---------- */
 @media (max-width: 900px) {
