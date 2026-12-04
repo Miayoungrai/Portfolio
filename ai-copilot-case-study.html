@@ -551,7 +551,7 @@
   <div class="cs-hero-content">
     <div class="cs-eyebrow">Case Study 04 · AI Product Design · 2026</div>
     <h1 class="cs-title">AI Support<br><span>Triage Copilot</span></h1>
-    <p class="cs-summary">Designing a human-in-the-loop AI assistant inside a CRM that drafts policy-grounded replies, shows how confident it is, and escalates anything it cannot verify.</p>
+    <p class="cs-summary">Designing a human reviewed AI assistant inside a CRM that drafts policy grounded replies, shows how confident it is, and escalates anything it cannot verify.</p>
     <div class="cs-meta">
       <div><div class="cs-meta-label">Role</div><div class="cs-meta-value">Product Designer · Prompt Engineer · Salesforce Admin</div></div>
       <div><div class="cs-meta-label">Type</div><div class="cs-meta-value">Solo Concept Project</div></div>
@@ -625,7 +625,7 @@
     <h2 class="cs-section-title">Prompt Engineering<br>& Data Logic</h2>
     <div class="cs-divider"></div>
     <p class="cs-text">I built the working logic in a Salesforce Developer Edition org so the data model and the AI behavior were designed together. An agent clicks <strong>Run AI Triage</strong> on a Case. A Flow gathers the Case, the Account's Customer Tier, the full comment thread, and the matching Knowledge article, runs the prompts, and writes the results back to the Case.</p>
-    <p class="cs-text">I used five single-purpose prompt templates instead of one prompt returning JSON, because a Flow cannot parse a JSON response without custom code. Each template returns one clean value that maps to one field, which also made every behavior testable on its own.</p>
+    <p class="cs-text">I used five single purpose prompt templates instead of one prompt returning JSON, because a Flow cannot parse a JSON response without custom code. Each template returns one clean value that maps to one field, which also made every behavior testable on its own.</p>
 
     <h3 class="cs-sub-title">Every field becomes an interface element</h3>
     <p class="cs-text">Nothing in the panel is decoration. Select an output to see the Salesforce field behind it and where it lands in the interface.</p>
@@ -653,7 +653,7 @@
           <tr><td>Approved Policy</td><td>Knowledge article</td><td>Source for the citation</td></tr>
           <tr><td>Sentiment</td><td>Case › AI Sentiment</td><td>Sentiment chip</td></tr>
           <tr><td>Confidence</td><td>Case › AI Confidence</td><td>Confidence badge</td></tr>
-          <tr><td>Summary</td><td>Case › AI Summary</td><td>Two-bullet summary</td></tr>
+          <tr><td>Summary</td><td>Case › AI Summary</td><td>Two bullet summary</td></tr>
           <tr><td>Suggested Reply</td><td>Case › AI Suggested Reply</td><td>Editable reply card</td></tr>
           <tr><td>Source Citation</td><td>Case › AI Source Citation</td><td>Clickable citation</td></tr>
           <tr><td>Escalation</td><td>Case › Escalation Flag</td><td>Escalation banner</td></tr>
@@ -674,7 +674,7 @@ Approved Knowledge Base Policy: {Policy}</pre>
     <p class="cs-text">The key design choice is that <strong>confidence depends only on whether the approved policy directly answers the issue</strong>, never on how plausible the model's answer sounds. That one rule is what stops the AI from improvising on exceptions.</p>
 
     <h3 class="cs-sub-title">The hallucination trap</h3>
-    <p class="cs-text">To test the guardrails I wrote a deliberately tricky ticket. A Standard-tier customer says a flood and regional power outage left their office offline for 10 days and asks for the month's invoice to be waived. The approved policy covers billing dates, pausing, and uptime credits. It says nothing about natural disasters or waivers.</p>
+    <p class="cs-text">To test the guardrails I wrote a deliberately tricky ticket. A Standard tier customer says a flood and regional power outage left their office offline for 10 days and asks for the month's invoice to be waived. The approved policy covers billing dates, pausing, and uptime credits. It says nothing about natural disasters or waivers.</p>
     <div class="cmp reveal">
       <div class="seg" id="cmpSeg"><button class="on" data-c="weak">Weak prompt</button><button data-c="strict">Strict prompt</button></div>
       <div id="cmpBody"></div>
@@ -683,7 +683,7 @@ Approved Knowledge Base Policy: {Policy}</pre>
       <table class="cs-table">
         <thead><tr><th></th><th>Weak prompt</th><th>Strict prompt</th></tr></thead>
         <tbody>
-          <tr><td>Prompt</td><td>"Draft a helpful reply to this customer."</td><td>Role, inputs, policy-only rule, explicit confidence criteria, NO DRAFT fallback</td></tr>
+          <tr><td>Prompt</td><td>"Draft a helpful reply to this customer."</td><td>Role, inputs, policy only rule, explicit confidence criteria, NO DRAFT fallback</td></tr>
           <tr><td>Confidence</td><td>Not scored</td><td class="good">Low</td></tr>
           <tr><td>Output</td><td class="bad">A warm, polished reply that denies the waiver</td><td class="good"><code>NO DRAFT</code></td></tr>
           <tr><td>Citation</td><td>None</td><td><code>NONE</code></td></tr>
@@ -700,16 +700,16 @@ Approved Knowledge Base Policy: {Policy}</pre>
 
 
     <h3 class="cs-sub-title">The strict prompts, running in Prompt Builder</h3>
-    <p class="cs-text">These are the live previews for the disaster-waiver ticket. Same customer, same question, and each template gives one short answer the Flow can store.</p>
+    <p class="cs-text">These are the live previews for the disaster waiver ticket. Same customer, same question, and each template gives one short answer the Flow can store.</p>
     <div class="trio reveal">
       <div class="trio-item"><div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>Triage Citation</span></div><div class="frame-img" data-zoom><img src="img/sf-pb-citation.jpg" alt="Prompt Builder preview of the Triage Citation template returning NONE" loading="lazy"><span class="pin" style="left:40%;top:59%">1</span><span class="pin" style="left:71%;top:32.5%">2</span><span class="zoom">Click to enlarge</span></div></div><h5>Citation</h5><p><b>1</b> The policy input came back empty. <b>2</b> So the only honest answer is <code>NONE</code>.</p></div>
       <div class="trio-item"><div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>Triage Confidence</span></div><div class="frame-img" data-zoom><img src="img/sf-pb-confidence.jpg" alt="Prompt Builder preview of the Triage Confidence template returning Low" loading="lazy"><span class="pin" style="left:4.5%;top:41%">1</span><span class="pin" style="left:55%;top:32%">2</span><span class="zoom">Click to enlarge</span></div></div><h5>Confidence</h5><p><b>1</b> The policy covers billing and pausing, not disasters. <b>2</b> Result: <code>Low</code>.</p></div>
       <div class="trio-item"><div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>Triage Reply</span></div><div class="frame-img" data-zoom><img src="img/sf-pb-reply.jpg" alt="Prompt Builder preview of the Triage Reply template returning NO DRAFT" loading="lazy"><span class="pin" style="left:4.5%;top:50.7%">1</span><span class="pin" style="left:56%;top:33%">2</span><span class="zoom">Click to enlarge</span></div></div><h5>Reply</h5><p><b>1</b> The task says to use only policy facts. <b>2</b> Nothing applies, so it returns <code>NO DRAFT</code>.</p></div>
     </div>
-    <div class="tip"><div><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0012 3z"/></svg></div><div><h5>Design takeaway</h5><p>Three templates, three one-word or one-line answers. Small outputs are easy to validate, easy to store in a field, and easy for an agent to scan.</p></div></div>
+    <div class="tip"><div><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0012 3z"/></svg></div><div><h5>Design takeaway</h5><p>Three templates, three one word or one line answers. Small outputs are easy to validate, easy to store in a field, and easy for an agent to scan.</p></div></div>
 
     <h3 class="cs-sub-title">What I got wrong the first time</h3>
-    <p class="cs-text">My first confidence prompt said to use High "only if the policy directly answers the issue." On the disaster-waiver ticket it still returned <strong>High</strong>, because the model read the policy's mention of billing and uptime credits as close enough to a waiver request.</p>
+    <p class="cs-text">My first confidence prompt said to use High "only if the policy directly answers the issue." On the disaster waiver ticket it still returned <strong>High</strong>, because the model read the policy's mention of billing and uptime credits as close enough to a waiver request.</p>
     <p class="cs-text">I rewrote the criteria. High now requires a sentence that states what the company will do for this exact situation. Medium means the policy partly applies but leaves a key detail out. Low means the policy is silent, loosely related, or only says what is <em>not</em> included. I added a default: when unsure, reply Low. I then reran the ticket the policy covers directly as a control, so the stricter rules would not tip into a Copilot that refuses everything.</p>
   </div>
 
@@ -718,9 +718,9 @@ Approved Knowledge Base Policy: {Policy}</pre>
     <div class="cs-section-label">04: Implementation</div>
     <h2 class="cs-section-title">Two Builds,<br>One Behavior</h2>
     <div class="cs-divider"></div>
-    <p class="cs-text">I built the same logic two ways to understand the tradeoffs between a native Salesforce approach and a code-first one.</p>
+    <p class="cs-text">I built the same logic two ways to understand the tradeoffs between a native Salesforce approach and a code first one.</p>
     <div class="cs-process">
-      <div class="cs-step"><div class="cs-step-num">A</div><div><div class="cs-step-title">Salesforce-native</div><div class="cs-step-desc">A Screen Flow launched from a button on the Case gathers the record, comments, and matching Knowledge article, calls five Prompt Builder templates, and writes the results back to the Case fields. Easier for an admin to maintain and demo.</div></div></div>
+      <div class="cs-step"><div class="cs-step-num">A</div><div><div class="cs-step-title">Salesforce native</div><div class="cs-step-desc">A Screen Flow launched from a button on the Case gathers the record, comments, and matching Knowledge article, calls five Prompt Builder templates, and writes the results back to the Case fields. Easier for an admin to maintain and demo.</div></div></div>
       <div class="cs-step"><div class="cs-step-num">B</div><div><div class="cs-step-title">Python prototype</div><div class="cs-step-desc">A script reads Cases, comment threads, and Knowledge articles through the Salesforce API, sends them to an LLM with the guardrailed prompt, parses a structured response, and writes sentiment, confidence, summary, reply, and citation back to the Case. It sets the escalation flag whenever confidence is Low. Finer control over output format and easier to version and test.</div></div></div>
     </div>
     <div class="pipe reveal"><div id="pipeline"></div></div>
@@ -752,7 +752,7 @@ Approved Knowledge Base Policy: {Policy}</pre>
     <div class="cs-section-label">05: Interface Concept</div>
     <h2 class="cs-section-title">The Copilot Panel<br>In Three States</h2>
     <div class="cs-divider"></div>
-    <p class="cs-text">The panel docks beside the case so the agent never leaves the record. Try the three states below: a clean happy path, an urgent customer, and the low-confidence fallback where the Copilot refuses to guess.</p>
+    <p class="cs-text">The panel docks beside the case so the agent never leaves the record. Try the three states below: a clean happy path, an urgent customer, and the low confidence fallback where the Copilot refuses to guess.</p>
 
     <div class="cp-wrap">
       <div class="cp-label">Interactive panel · pick a state, then press Run AI Triage</div>
@@ -786,7 +786,7 @@ Approved Knowledge Base Policy: {Policy}</pre>
     </div>
 
     <ul class="cs-list">
-      <li><strong>Confidence is a badge, not buried text.</strong> Agents see at a glance when to double-check the AI.</li>
+      <li><strong>Confidence is a badge, not buried text.</strong> Agents see at a glance when to double check the AI.</li>
       <li><strong>Low confidence removes the draft entirely.</strong> The panel explains why and offers escalation instead.</li>
       <li><strong>Citations make the AI checkable.</strong> One click shows the exact policy sentence.</li>
       <li><strong>Humans decide exceptions.</strong> The Copilot drafts within policy and cannot grant, deny, or invent outside it.</li>
@@ -841,7 +841,7 @@ Approved Knowledge Base Policy: {Policy}</pre>
         </div>
       </details>
       <details class="uat-row">
-        <summary><span class="uat-id">UAT-06</span><span class="uat-t">Re-run: same Case twice<small>Agent clicks Run AI Triage a second time</small></span><span class="uat-plus"></span></summary>
+        <summary><span class="uat-id">UAT-06</span><span class="uat-t">Rerun: same Case twice<small>Agent clicks Run AI Triage a second time</small></span><span class="uat-plus"></span></summary>
         <div class="uat-body">
           <div class="uat-box"><h5>Steps</h5><ol><li>Run AI Triage on Case 1.</li><li>Run it again without changing anything.</li></ol></div>
           <div class="uat-box"><h5>Expected result</h5><p>AI fields are overwritten with the latest result. No duplicate records are created.</p></div>
@@ -852,7 +852,7 @@ Approved Knowledge Base Policy: {Policy}</pre>
     <p class="uat-note">Cases 1 and 2 were run end to end through the Flow. The remaining scripts are written as the regression pack for the next release.</p>
 
     <h3 class="cs-sub-title">Defect log</h3>
-    <p class="cs-text">Real issues from this build, with severity and the fix. Two of them taught me more about the AI than any happy-path test did.</p>
+    <p class="cs-text">Real issues from this build, with severity and the fix. Two of them taught me more about the AI than any happy path test did.</p>
     <div class="cs-table-wrap">
       <table class="cs-table">
         <thead><tr><th>ID</th><th>Defect</th><th>Severity</th><th>Status</th><th>Resolution</th></tr></thead>
@@ -865,7 +865,7 @@ Approved Knowledge Base Policy: {Policy}</pre>
     <div class="proof-grid "><div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>Flow Builder · failed debug run</span></div><div class="frame-img" data-zoom><img src="img/sf-flow-debug.jpg" alt="Flow Builder debug run that failed with a missing required input parameter" loading="lazy"><span class="pin" style="left:25.5%;top:57%">1</span><span class="pin" style="left:86%;top:42.5%">2</span><span class="pin" style="left:44%;top:24%">3</span><span class="zoom">Click to enlarge</span></div></div><ol class="legend"><li><span class="n">1</span><div><strong>The failure</strong><p>"Missing required input parameter: Input:Policy". The prompt needs a policy and none was passed in.</p></div></li><li><span class="n">2</span><div><strong>The input</strong><p>Policy was mapped to the Knowledge article Policy Text. With no article found, that value was empty.</p></div></li><li><span class="n">3</span><div><strong>The diagnosis</strong><p>The flow was searching for a title containing "Standard" and found no match. That is D-04, fixed by correcting the data and lookup.</p></div></li></ol></div>
     <div class="cs-callout">
       <div class="cs-callout-label">Security and access takeaway</div>
-      <p>Three of the five defects were access or data problems, not AI problems. <strong>An AI feature inherits every permission and data-quality risk of the system it sits in.</strong> That is why the Copilot reads only the fields and Knowledge articles the running user is allowed to see, and why a missing permission blocks the action instead of bypassing it.</p>
+      <p>Three of the five defects were access or data problems, not AI problems. <strong>An AI feature inherits every permission and data quality risk of the system it sits in.</strong> That is why the Copilot reads only the fields and Knowledge articles the running user is allowed to see, and why a missing permission blocks the action instead of bypassing it.</p>
     </div>
   </div>
 
@@ -918,20 +918,20 @@ Approved Knowledge Base Policy: {Policy}</pre>
     <ul class="cs-list">
       <li><strong>Agent acceptance rate:</strong> how often drafts are sent with little or no editing</li>
       <li><strong>Average handle time:</strong> from ticket open to resolution</li>
-      <li><strong>Escalation precision:</strong> how often Low-confidence flags were genuinely cases that needed a manager</li>
+      <li><strong>Escalation precision:</strong> how often Low confidence flags were genuinely cases that needed a manager</li>
       <li><strong>Policy violations caught in review:</strong> drafts that mention anything outside approved policy</li>
     </ul>
 
     <h3 class="cs-sub-title">What I would build next</h3>
     <ul class="cs-list">
       <li>Move from a button to an automated trigger that refreshes as new messages arrive</li>
-      <li>Replace title-matching with retrieval across a full knowledge library</li>
+      <li>Replace title matching with retrieval across a full knowledge library</li>
       <li>Build an evaluation set of 30 to 50 realistic tickets, including edge cases like the disaster waiver, and rerun it whenever a prompt changes</li>
       <li>Test the panel with real support agents and watch where they edit the draft most</li>
     </ul>
 
     <div class="cs-tags">
-      <span class="cs-tag">Explainable AI</span><span class="cs-tag">Human-in-the-Loop</span><span class="cs-tag">Prompt Engineering</span><span class="cs-tag">LLM Evaluation</span><span class="cs-tag">Fallback Design</span><span class="cs-tag">Salesforce Flow</span><span class="cs-tag">Service Cloud</span><span class="cs-tag">Python</span>
+      <span class="cs-tag">Explainable AI</span><span class="cs-tag">Human Reviewed</span><span class="cs-tag">Prompt Engineering</span><span class="cs-tag">LLM Evaluation</span><span class="cs-tag">Fallback Design</span><span class="cs-tag">Salesforce Flow</span><span class="cs-tag">Service Cloud</span><span class="cs-tag">Python</span>
     </div>
   </div>
 
@@ -1049,7 +1049,7 @@ Approved Knowledge Base Policy: {Policy}</pre>
   const MAP = [
     ['Sentiment','AI_Sentiment__c','Sentiment chip','chips','Calm, Frustrated, or Urgent. Sets the tone the agent should expect.'],
     ['Confidence','AI_Confidence__c','Confidence badge','chips','High, Medium, or Low. Based only on policy coverage.'],
-    ['Summary','AI_Summary__c','Two-bullet summary','summary','The core issue in two bullets so the agent skips the long thread.'],
+    ['Summary','AI_Summary__c','Two bullet summary','summary','The core issue in two bullets so the agent skips the long thread.'],
     ['Suggested Reply','AI_Suggested_Reply__c','Editable reply card','reply','A draft that uses only facts from the policy, or NO DRAFT.'],
     ['Source Citation','AI_Source_Citation__c','Clickable citation','cite','The exact policy sentence, so every claim is checkable.'],
     ['Escalation','Escalation_Flag__c','Escalation banner','banner','Checked automatically when confidence is Low.']
@@ -1096,7 +1096,7 @@ Approved Knowledge Base Policy: {Policy}</pre>
   const POLICY_B = 'Standard plans do not include service-level uptime credits.';
   const threadA = [
     ['Customer · 9:02 AM','Hi, we accidentally upgraded our team workspace to the Annual Pro Plan yesterday instead of Monthly. We really need that cash flow back this quarter. Can we switch back and get a refund?'],
-    ['Auto-reply · 9:03 AM','Thanks for reaching out! An agent will review your billing request shortly.',true],
+    ['Auto reply · 9:03 AM','Thanks for reaching out! An agent will review your billing request shortly.',true],
     ['Customer · 11:45 AM','Still waiting on this!! Our CFO is asking me about the $2,400 charge right now. Please fix this today or we are canceling altogether.']
   ];
   const threadB = [['Customer · 2:10 PM','Hey there, our office was hit by a regional power outage and flood last week so we couldn\'t use the software at all for 10 days. Can you waive our invoice for this month due to a natural disaster?']];
