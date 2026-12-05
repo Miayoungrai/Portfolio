@@ -919,5 +919,18 @@
   window.addEventListener('hashchange',hash); hash();
 })();
 </script>
+<script>
+/* custom cursor over the embedded skills map (positions come from skills-map.html) */
+window.addEventListener('message',function(e){
+  var f=document.getElementById('mapFrame');
+  if(!f||e.source!==f.contentWindow||!e.data||e.data.mia!=='cursor')return;
+  var d=document.getElementById('cursor'),r=document.getElementById('cursorRing');if(!d||!r)return;
+  if(e.data.type!=='move')return;
+  var b=f.getBoundingClientRect(),x=b.left+e.data.x,y=b.top+e.data.y,h=e.data.hover;
+  d.style.left=(x-6)+'px';d.style.top=(y-6)+'px';r.style.left=(x-18)+'px';r.style.top=(y-18)+'px';
+  d.style.width=d.style.height=h?'20px':'12px';r.style.width=r.style.height=h?'56px':'36px';
+  r.style.borderColor=h?'rgba(255,77,28,0.5)':'var(--accent)';
+});
+</script>
 </body>
 </html>
