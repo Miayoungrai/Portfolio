@@ -8,7 +8,7 @@
 <style>
 /* Matches the UX Portfolio site: same tokens, fonts, nav and cursor as index.html */
 :root{--black:#0a0a0a;--white:#f5f2ee;--accent:#ff4d1c;--accent2:#ffe14d;--mid:#1c1c1c;--muted:#8a8a8a;--border:#2a2a2a;
---c0:#ff4d1c;--c1:#6fb0ff;--c2:#b18cff;--c3:#5fdc95;--c4:#ff7fb8;--c5:#ffe14d;--c6:#f5f2ee;color-scheme:dark}
+--c0:#ff4d1c;--c1:#6fb0ff;--c2:#b18cff;--c3:#5fdc95;--c4:#ff7fb8;--c5:#f5f2ee;--c6:#f5f2ee;color-scheme:dark}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;min-width:0}
 html{scroll-behavior:smooth}
 body{background:var(--black);color:var(--white);font:16px/1.6 'DM Sans',sans-serif;overflow-x:hidden}
@@ -176,6 +176,7 @@ const D=[
   ["Journey mapping and analytics","Mapping end to end customer journeys and reading journey analytics to find friction.","Hands on journey analytics work alongside conversational AI and virtual agents."],
   ["Wireframes and prototypes","Moving from sketches to clickable flows to test ideas early.","RoomCraft went from sketch to high fidelity prototype.","roomcraft-case-study.html"],
   ["UI and visual design","Clean, consistent interfaces with an editorial eye shaped by interior design.","Blended editorial aesthetics with intuitive UX for a luxury furnishings brand.","luxury-furnishings-case-study.html"],
+  ["VR and AR presentations","Using immersive tech so clients experience a design before buying in.","Introduced VR/AR to clients and raised my close rate from 65% to 99%."],
   ["Adobe Photoshop","Image editing, compositing and polishing visuals.","Proficient, and part of my everyday design toolkit."],
   ["Adobe Illustrator","Vector graphics, icons and logos that scale cleanly.","Proficient, and part of my everyday design toolkit."],
   ["Adobe InDesign","Layout for editorial pieces, decks and print.","Proficient, and part of my everyday design toolkit."],
@@ -220,12 +221,8 @@ const D=[
   ["Government contracting research","Exploring federal opportunities for design services.","Researched SAM.gov opportunities with women owned small business set aside relevance."],
   ["Content and video","Planning content and growing an audience.","I run an art-process YouTube channel."],
   ["Video editing","Cutting raw footage into clear, engaging videos.","Used for my YouTube channel and my Salesforce portfolio video walkthrough."]]},
- {n:"Interior and Spatial Design",s:"Interior",sum:"Where my design career began: spaces, clients and immersive presentation.",k:[
-  ["Interior Design B.F.A.","Formal training in space, materials, human factors and presentation.","SUNY Buffalo State College, 2015 to 2019. That spatial thinking shows up in RoomCraft.","roomcraft-case-study.html"],
-  ["Designer at La-Z-Boy","Client facing design work from concept to close.","Helped lead the team's move to remote work during COVID."],
-  ["VR and AR presentations","Using immersive tech so clients experience a design before buying in.","Introduced VR/AR to clients and raised my close rate from 65% to 99%."],
-  ["Client consultation","Turning a client's needs and taste into a confident decision.","The skill behind that 99% close rate."]]},
  {n:"Collaboration and Process",s:"Process",sum:"I make teams work better: agile delivery, training and support.",k:[
+  ["Client consultation","Turning a client's needs and taste into a confident decision.","Paired with VR and AR presentations, it helped raise my close rate from 65% to 99%."],
   ["Scrum certified","Agile ceremonies, backlogs and iterative delivery.","Holds a Scrum certification."],
   ["Remote team design ops","Keeping design work flowing when the team goes distributed.","Proposed a weekly deep collaboration design meeting at La-Z-Boy: about 20% growth in timely design execution."],
   ["End-user support","Troubleshooting problems from the user's side of the screen.","Hands on end-user support and troubleshooting."],
@@ -238,7 +235,6 @@ const IC=[
  '<path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4z"/><path d="M18 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>',
  '<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 6l-3 12"/>',
  '<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7L12 3z"/>',
- '<path d="M4 11V8a2 2 0 012-2h12a2 2 0 012 2v3"/><path d="M3 11a2 2 0 014 0v2h10v-2a2 2 0 014 0v6H3v-6z"/><path d="M5 17v2M19 17v2"/>',
  '<path d="M20 12a8 8 0 10-3 6.2"/><path d="M20 5v5h-5"/>'];
 const ico=i=>`<svg class="ai" viewBox="0 0 24 24" aria-hidden="true">${IC[i]}</svg>`;
 const CLOUD='<svg class="ai" viewBox="0 0 24 24" aria-hidden="true">'+IC[1]+'</svg>';
@@ -254,7 +250,7 @@ function draw(){
   const W=s.clientWidth,H=s.clientHeight;if(!W)return;
   const cx=W/2,cy=H/2,R1x=Math.max(122,Math.min(W*.15,180));
   const colR=Math.max(cx+R1x+86,Math.min(W-255,cx+R1x+150)),colL=W-colR;
-  const SIDE=[0,1,1,1,0,0,0],ORD=[0,0,1,2,3,2,1];
+  const SIDE=[0,1,1,1,0,0],ORD=[0,0,1,2,2,1];
   const B=D.map((b,bi)=>{const right=!!SIDE[bi],cnt=SIDE.filter(x=>x===SIDE[bi]).length,sp=Math.min(H*.2,150);return{bi,right,bx:cx+(right?R1x:-R1x),by:cy+(ORD[bi]-(cnt-1)/2)*sp}});
   const pos={};
   [true,false].forEach(side=>{
@@ -285,7 +281,7 @@ function list(){
   document.getElementById('list').innerHTML=D.map((b,bi)=>`<details ${open.has(bi)||q&&bMatch(bi)?'open':''} style="--k:var(--c${bi})"><summary>${ico(bi)}${esc(b.n)}<small>${b.k.length} skills</small></summary><ul>${b.k.map((k,i)=>`<li class="${q&&!match(bi,i)?'dim':''}"><button data-b="${bi}" data-i="${i}" class="${sel&&sel[0]===bi&&sel[1]===i?'sel':''}">${esc(k[0])}</button></li>`).join('')}</ul></details>`).join('');
 }
 function showPanel(){
-  if(!sel){panel.style.setProperty('--k','var(--accent)');panel.innerHTML=`<span class="tag"><i></i>Overview</span><h2>UX and CRM designer</h2><p>Seven years of design that started in physical spaces and moved into digital products, CRM and AI.</p><p class="proof" style="--k:var(--c5)">Raised my client close rate from 65% to 99% by introducing VR/AR presentations.</p><p class="proof" style="--k:var(--c3)">About 20% growth in timely design execution after I proposed a weekly deep collaboration meeting.</p><h3>Explore an area</h3><div class="rel">${D.map((b,i)=>`<button data-go="${i}">${esc(b.s)}</button>`).join('')}</div>`;return}
+  if(!sel){panel.style.setProperty('--k','var(--accent)');panel.innerHTML=`<span class="tag"><i></i>Overview</span><h2>UX and CRM designer</h2><p>Seven years of design that started in physical spaces and moved into digital products, CRM and AI.</p><p class="proof" style="--k:var(--c0)">Raised my client close rate from 65% to 99% by introducing VR/AR presentations.</p><p class="proof" style="--k:var(--c5)">About 20% growth in timely design execution after I proposed a weekly deep collaboration meeting.</p><h3>Explore an area</h3><div class="rel">${D.map((b,i)=>`<button data-go="${i}">${esc(b.s)}</button>`).join('')}</div>`;return}
   const [bi,i]=sel,b=D[bi],k=b.k[i];
   panel.style.setProperty('--k',`var(--c${bi})`);
   panel.innerHTML=`<span class="tag">${ico(bi)}${esc(b.n)}</span><h2>${esc(k[0])}</h2><p>${esc(k[1])}</p><p class="proof">${esc(k[2])}</p>${k[3]?`<a class="case-link" href="${esc(k[3])}">View case study</a>${/ai-copilot/.test(k[3])?`<span class="plat">${CLOUD}Salesforce build</span>`:''}`:''}<h3>More in ${esc(b.s)}</h3><div class="rel">${b.k.map((x,j)=>j===i?'':`<button data-b="${bi}" data-i="${j}">${esc(x[0])}</button>`).join('')}</div><h3>About this area</h3><p style="font-size:.9rem">${esc(b.sum)}</p>`;
@@ -316,7 +312,7 @@ setView(innerWidth<950?'list':'map');render();firstDraw=false;
 }
 </script>
 <style>
-html[data-theme="light"]{--c0:#d93a0b;--c1:#1565c0;--c2:#6b3fd0;--c3:#1b7f50;--c4:#c2185b;--c5:#a06f08;--c6:#141414}
+html[data-theme="light"]{--c0:#d93a0b;--c1:#1565c0;--c2:#6b3fd0;--c3:#1b7f50;--c4:#c2185b;--c5:#141414;--c6:#141414}
 html[data-theme="light"] .br text{fill:#fff}
 html[data-theme="light"] .btn[aria-pressed=true],html[data-theme="light"] .chip[aria-pressed=true]{color:#fff}
 html[data-theme="light"] .chip[aria-pressed=true] i{background:#fff}
