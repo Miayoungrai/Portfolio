@@ -86,7 +86,7 @@
       if (!running) return;
       var dt = Math.min((now - last) / 1000, 0.1);
       last = now;
-      x += SPEED * dt;
+      x += SPEED * (mia.offsetHeight / 84) * dt; /* same pace relative to her size on every screen */
       place();
       if (x > navW() + 4) { stopRun(); schedule(GAP_MIN + Math.random() * (GAP_MAX - GAP_MIN)); return; }
       requestAnimationFrame(tick);
