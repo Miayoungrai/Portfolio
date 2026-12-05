@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+  <defs>
+    <radialGradient id="gO"><stop offset="0" stop-color="#ff4d1c" stop-opacity=".5"/><stop offset="1" stop-color="#ff4d1c" stop-opacity="0"/></radialGradient>
+    <radialGradient id="gP"><stop offset="0" stop-color="#7a5cfa" stop-opacity=".45"/><stop offset="1" stop-color="#7a5cfa" stop-opacity="0"/></radialGradient>
+    <radialGradient id="gT"><stop offset="0" stop-color="#12c4bd" stop-opacity=".32"/><stop offset="1" stop-color="#12c4bd" stop-opacity="0"/></radialGradient>
+    <radialGradient id="orb" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#fff3e8"/><stop offset=".25" stop-color="#ffb37a"/><stop offset=".6" stop-color="#ff4d1c"/><stop offset="1" stop-color="#7a2a9c"/></radialGradient>
+    <linearGradient id="top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a1d4d"/><stop offset="1" stop-color="#14122b"/></linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2a4d" stop-opacity=".94"/><stop offset="1" stop-color="#101935" stop-opacity=".94"/></linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eef0f7"/></linearGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#12c4bd"/><stop offset="1" stop-color="#5fdc95"/></linearGradient>
+    <linearGradient id="flow" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffc533"/><stop offset=".5" stop-color="#ff4d1c"/><stop offset="1" stop-color="#7a5cfa"/></linearGradient>
+    <linearGradient id="flow2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff4d1c"/><stop offset="1" stop-color="#12c4bd"/></linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4d1c" stop-opacity="0"/><stop offset=".5" stop-color="#ff8a5c" stop-opacity=".55"/><stop offset="1" stop-color="#ff4d1c" stop-opacity="0"/></linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#000" flood-opacity=".45"/></filter>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="12"/></filter>
+  </defs>
+
+  <!-- atmosphere -->
+  <circle cx="600" cy="230" r="280" fill="url(#gO)"/>
+  <circle cx="980" cy="380" r="280" fill="url(#gP)"/>
+  <circle cx="300" cy="560" r="260" fill="url(#gT)"/>
+  <g fill="#fff" opacity=".5"><circle cx="110" cy="120" r="2"/><circle cx="1110" cy="90" r="1.6"/><circle cx="1150" cy="700" r="1.6"/><circle cx="260" cy="700" r="1.4"/><circle cx="760" cy="60" r="1.4"/></g>
+
+  <!-- beam through the stack -->
+  <rect x="590" y="140" width="20" height="580" fill="url(#beam)" filter="url(#glow)"/>
+  <line x1="600" y1="150" x2="600" y2="700" stroke="#ffb37a" stroke-width="1.5" stroke-dasharray="2 8" opacity=".7"/>
+
+  <!-- ticket flows into the bottom layer -->
+  <path d="M330 470 C 390 470, 400 560, 452 572" stroke="url(#flow)" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <circle cx="392" cy="512" r="6" fill="#fff"/>
+
+  <!-- LAYERS (isometric, bottom to top). Plate 280 units scaled to 230. -->
+  <!-- 01 case -->
+  <g filter="url(#sh)"><g transform="matrix(0.866 0.5 -0.866 0.5 600 452) scale(.82)">
+    <rect x="0" y="14" width="280" height="280" rx="26" fill="#b9c0d6"/>
+    <rect x="0" y="0" width="280" height="280" rx="26" fill="#f4f6fb"/>
+    <circle cx="48" cy="48" r="20" fill="#ffc533"/>
+    <rect x="82" y="34" width="150" height="12" rx="6" fill="#1b2440"/><rect x="82" y="54" width="100" height="9" rx="4.5" fill="#a9b1c8"/>
+    <rect x="28" y="96" width="224" height="16" rx="8" fill="#3a4466"/><rect x="28" y="122" width="180" height="16" rx="8" fill="#3a4466"/>
+    <rect x="28" y="168" width="224" height="9" rx="4.5" fill="#d5dae8"/><rect x="28" y="186" width="200" height="9" rx="4.5" fill="#d5dae8"/>
+  </g></g>
+  <!-- 02 mood -->
+  <g filter="url(#sh)"><g transform="matrix(0.866 0.5 -0.866 0.5 600 352) scale(.82)">
+    <rect x="0" y="12" width="280" height="280" rx="26" fill="#c98a2a" opacity=".55"/>
+    <rect x="0" y="0" width="280" height="280" rx="26" fill="#fff1db" opacity=".93"/>
+    <rect x="28" y="34" width="150" height="44" rx="22" fill="#ff9d1c"/><circle cx="54" cy="56" r="9" fill="#fff"/><rect x="72" y="50" width="88" height="12" rx="6" fill="#fff"/>
+    <rect x="28" y="96" width="120" height="44" rx="22" fill="#ff4d1c"/><rect x="50" y="112" width="78" height="12" rx="6" fill="#fff"/>
+    <g fill="#ffb347"><rect x="200" y="200" width="16" height="50" rx="5" opacity=".5"/><rect x="222" y="176" width="16" height="74" rx="5" opacity=".75"/><rect x="244" y="150" width="16" height="100" rx="5"/></g>
+  </g></g>
+  <!-- 03 policy -->
+  <g filter="url(#sh)"><g transform="matrix(0.866 0.5 -0.866 0.5 600 252) scale(.82)">
+    <rect x="0" y="12" width="280" height="280" rx="26" fill="#0b6f6b" opacity=".7"/>
+    <rect x="0" y="0" width="280" height="280" rx="26" fill="#13c4bd" opacity=".9"/>
+    <rect x="30" y="30" width="110" height="140" rx="14" fill="#fff"/>
+    <rect x="46" y="52" width="78" height="9" rx="4.5" fill="#9fd9d6"/><rect x="46" y="72" width="62" height="9" rx="4.5" fill="#9fd9d6"/>
+    <rect x="40" y="94" width="92" height="24" rx="6" fill="#ff4d1c" opacity=".85"/><rect x="46" y="130" width="70" height="9" rx="4.5" fill="#9fd9d6"/>
+    <circle cx="205" cy="96" r="36" fill="#fff" opacity=".95"/>
+    <path d="M188 96l11 11 22-24" stroke="#13a59f" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </g></g>
+  <!-- 04 draft (top, glowing) -->
+  <g><g transform="matrix(0.866 0.5 -0.866 0.5 600 152) scale(.82)">
+    <rect x="-8" y="-8" width="296" height="296" rx="32" fill="#ff4d1c" opacity=".55" filter="url(#glow)"/>
+    <rect x="0" y="12" width="280" height="280" rx="26" fill="#0d0b1e"/>
+    <rect x="0" y="0" width="280" height="280" rx="26" fill="url(#top)" stroke="#ff4d1c" stroke-width="3"/>
+    <rect x="28" y="30" width="120" height="12" rx="6" fill="#ff8a5c"/>
+    <rect x="28" y="62" width="224" height="10" rx="5" fill="#c7d2f0" opacity=".6"/><rect x="28" y="82" width="190" height="10" rx="5" fill="#c7d2f0" opacity=".6"/>
+    <rect x="28" y="136" width="5" height="40" rx="2.5" fill="#ff4d1c"/><rect x="42" y="140" width="150" height="10" rx="5" fill="#ffd3c2" opacity=".7"/>
+    <rect x="28" y="214" width="96" height="38" rx="19" fill="#ff4d1c"/>
+    <rect x="136" y="214" width="80" height="38" rx="19" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>
+  </g></g>
+
+  <!-- step numbers on the left edge of each layer -->
+  <g font-size="13" font-weight="800" text-anchor="middle">
+    <circle cx="380" cy="267" r="17" fill="#ff4d1c"/><text x="380" y="272" fill="#fff">04</text>
+    <circle cx="380" cy="367" r="17" fill="#13c4bd"/><text x="380" y="372" fill="#06302e">03</text>
+    <circle cx="380" cy="467" r="17" fill="#ffc533"/><text x="380" y="472" fill="#4a3000">02</text>
+    <circle cx="420" cy="590" r="17" fill="#f4f6fb"/><text x="420" y="595" fill="#1b2440">01</text>
+  </g>
+
+  <!-- AI orb hovering above the stack -->
+  <g>
+    <circle cx="600" cy="92" r="58" fill="#ff4d1c" opacity=".55" filter="url(#glow)"/>
+    <circle cx="600" cy="92" r="48" fill="url(#orb)"/>
+    <ellipse cx="586" cy="70" rx="18" ry="10" fill="#fff" opacity=".55"/>
+    <path d="M600 70l6 15 15 6-15 6-6 15-6-15-15-6 15-6z" fill="#fff"/>
+    <circle cx="600" cy="92" r="74" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="1.5" stroke-dasharray="3 8"/>
+  </g>
+
+  <!-- customer ticket (left) -->
+  <g transform="rotate(-6 185 440)" filter="url(#sh)">
+    <rect x="30" y="345" width="300" height="200" rx="22" fill="url(#paper)"/>
+    <circle cx="70" cy="385" r="19" fill="#ffc533"/><circle cx="70" cy="379" r="6.5" fill="#fff"/><path d="M57 396a13 9 0 0 1 26 0" fill="#fff"/>
+    <text x="100" y="382" font-size="14" font-weight="700" fill="#1b2440">New support case</text>
+    <text x="100" y="401" font-size="11.5" fill="#8a93ad">Enterprise customer · just now</text>
+    <text x="54" y="442" font-size="18" font-weight="700" fill="#1b2440">"I was upgraded to annual</text>
+    <text x="54" y="465" font-size="18" font-weight="700" fill="#1b2440">by mistake. Refund?"</text>
+    <rect x="54" y="488" width="132" height="32" rx="16" fill="#fff1db"/><circle cx="73" cy="504" r="6" fill="#ff9d1c"/>
+    <text x="86" y="509" font-size="13" font-weight="700" fill="#b45f00">Frustrated</text>
+  </g>
+
+  <!-- outputs (right) -->
+  <path d="M652 82 C 720 70, 760 120, 832 150" stroke="url(#flow2)" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="2 11"/>
+  <path d="M800 268 C 830 268, 830 330, 852 342" stroke="url(#flow)" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <circle cx="826" cy="300" r="6" fill="#fff"/>
+
+  <g filter="url(#sh)">
+    <rect x="832" y="96" width="250" height="130" rx="22" fill="url(#glass)" stroke="#fff" stroke-opacity=".12"/>
+    <circle cx="896" cy="161" r="36" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="11"/>
+    <circle cx="896" cy="161" r="36" fill="none" stroke="url(#ring)" stroke-width="11" stroke-linecap="round" stroke-dasharray="208 226" transform="rotate(-90 896 161)"/>
+    <text x="896" y="168" text-anchor="middle" font-size="19" font-weight="800" fill="#fff">92%</text>
+    <text x="948" y="151" font-size="11.5" font-weight="700" letter-spacing="2" fill="#8fa3d9">CONFIDENCE</text>
+    <text x="948" y="177" font-size="21" font-weight="800" fill="#5fdc95">High</text>
+  </g>
+
+  <g filter="url(#sh)" transform="rotate(3 1010 450)">
+    <rect x="852" y="300" width="320" height="250" rx="24" fill="url(#glass)" stroke="#fff" stroke-opacity=".14"/>
+    <text x="880" y="340" font-size="12" font-weight="700" letter-spacing="2.5" fill="#ff8a5c">SUGGESTED REPLY</text>
+    <rect x="880" y="360" width="262" height="9" rx="4.5" fill="#c7d2f0" opacity=".55"/>
+    <rect x="880" y="380" width="226" height="9" rx="4.5" fill="#c7d2f0" opacity=".55"/>
+    <rect x="880" y="400" width="244" height="9" rx="4.5" fill="#c7d2f0" opacity=".55"/>
+    <rect x="880" y="426" width="266" height="54" rx="11" fill="#ff4d1c" fill-opacity=".1"/>
+    <rect x="880" y="426" width="5" height="54" rx="2.5" fill="#ff4d1c"/>
+    <text x="898" y="448" font-size="11" font-weight="700" letter-spacing="1.4" fill="#ff8a5c">SOURCE · REFUND POLICY</text>
+    <rect x="898" y="460" width="206" height="7" rx="3.5" fill="#ffd3c2" opacity=".6"/>
+    <rect x="880" y="496" width="100" height="38" rx="19" fill="#ff4d1c"/>
+    <text x="930" y="520" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Insert</text>
+    <rect x="992" y="496" width="84" height="38" rx="19" fill="none" stroke="#fff" stroke-opacity=".3"/>
+    <text x="1034" y="520" text-anchor="middle" font-size="14" font-weight="700" fill="#e6ebf8">Edit</text>
+  </g>
+
+  <g filter="url(#sh)">
+    <rect x="860" y="596" width="250" height="74" rx="37" fill="#fff"/>
+    <circle cx="898" cy="633" r="23" fill="#7a5cfa"/><circle cx="898" cy="626" r="8" fill="#fff"/><path d="M882 646a16 11 0 0 1 32 0" fill="#fff"/>
+    <circle cx="915" cy="650" r="10.5" fill="#22c55e" stroke="#fff" stroke-width="3"/>
+    <path d="M910 650l3.5 3.5 6-6.5" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="936" y="629" font-size="15.5" font-weight="800" fill="#1b2440">Human reviewed</text>
+    <text x="936" y="648" font-size="12" fill="#6b7591">Agent approves every reply</text>
+  </g>
+</svg>
