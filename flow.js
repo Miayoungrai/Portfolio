@@ -32,3 +32,18 @@
   }
   document.querySelectorAll('.btn-primary,.btn-outline,.nav-social').forEach(magnet);
 })();
+
+/* Case study cards: clicking anywhere on a card opens its case study. */
+(function () {
+  document.querySelectorAll('.case-card').forEach(function (card) {
+    var link = card.querySelector('a.case-link');
+    if (!link) return;
+    card.classList.add('is-clickable');
+    card.addEventListener('click', function (e) {
+      if (e.target.closest('a')) return;
+      if (window.getSelection && String(window.getSelection())) return;
+      if (e.metaKey || e.ctrlKey) window.open(link.href, '_blank', 'noopener');
+      else window.location.href = link.href;
+    });
+  });
+})();

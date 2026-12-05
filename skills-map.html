@@ -329,6 +329,8 @@ html.embed nav,html.embed .head,html.embed footer,html.embed .cursor,html.embed 
 html.embed,html.embed body{background:transparent}
 html.embed *{cursor:auto!important}
 html.embed button,html.embed a,html.embed .lf,html.embed .br{cursor:pointer!important}
+/* embedded on a page with the custom cursor: hide the system cursor, the parent draws its own */
+html.embed.embed-cursor,html.embed.embed-cursor *{cursor:none!important}
 html.embed .bar{padding:0 0 14px}html.embed .chips{padding:0 0 12px}
 html.embed .main{padding:8px 0 8px}
 html.embed .fig{height:720px}
@@ -342,6 +344,21 @@ if(document.documentElement.classList.contains('embed')){
   new ResizeObserver(send).observe(document.body);addEventListener('load',send);
   addEventListener('message',function(e){if(e.data&&e.data.type==='mia-theme')document.documentElement.setAttribute('data-theme',e.data.v)});
 }
+</script>
+<script>
+/* When embedded in skills.html, send the pointer position to the parent page so its custom cursor
+   keeps following the mouse over the map instead of freezing at the edge. */
+(function(){
+  var root=document.documentElement;
+  if(!root.classList.contains('embed')||window.parent===window||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+  root.classList.add('embed-cursor');
+  function send(type,e){
+    var t=e&&e.target&&e.target.closest?e.target.closest('a,button,.lf,.br,[data-go],[role="button"]'):null;
+    window.parent.postMessage({mia:'cursor',type:type,x:e?e.clientX:0,y:e?e.clientY:0,hover:!!t},'*');
+  }
+  addEventListener('mousemove',function(e){send('move',e);},{passive:true});
+  document.addEventListener('mouseleave',function(){send('leave');});
+})();
 </script>
 </body>
 </html>
