@@ -107,6 +107,9 @@ footer .footer-link:hover { color: var(--accent); }
 }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; }
+  /* elements that fade in on load would otherwise stay invisible */
+  .hero-eyebrow, .hero-title, .hero-subtitle, .hero-actions, .hero-scroll, .cv-note, .cv-frame,
+  .cs-eyebrow, .cs-title, .cs-summary, .cs-meta, .cs-hero-visual { opacity: 1 !important; }
   html { scroll-behavior: auto; }
 }
 

@@ -74,7 +74,7 @@ html[data-theme="light"] .cs-stat { box-shadow: 0 1px 0 rgba(0,0,0,.04); }
    In light mode they stay dark and re-declare the dark palette, so their
    internal colors keep working. */
 html[data-theme="light"] :is(
-  .case-card, .hero-collage,
+  .case-card,
   .phone-showcase, .jb-proto-wrap, .flow-wrap, .jm-wrap, .emotion-wrap,
   .ai-callout, .platforms-callout,
   .compare-wrap, .checkout-compare, .analytics-wrap,
