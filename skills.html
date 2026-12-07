@@ -691,7 +691,7 @@
 </nav>
 
 <!-- SKILLS -->
-<section id="skills">
+<section id="skills" class="map-on">
   <div class="section-label reveal">Capabilities</div>
   <h2 class="section-title reveal">What I Do</h2>
   <div class="skills-head reveal">
@@ -702,12 +702,12 @@
       <button class="sf-btn" data-f="salesforce">Salesforce</button>
     </div>
     <div class="view-switch" role="group" aria-label="Skills view">
-      <button type="button" class="on" id="vCards" aria-pressed="true">Cards</button>
-      <button type="button" id="vMap" aria-pressed="false">Map</button>
+      <button type="button" class="on" id="vMap" aria-pressed="true">Map</button>
+      <button type="button" id="vCards" aria-pressed="false">Cards</button>
     </div>
   </div>
   <div class="map-embed" id="mapEmbed">
-    <iframe id="mapFrame" title="Interactive skills map" loading="lazy"></iframe>
+    <iframe id="mapFrame" title="Interactive skills map" src="skills-map.html?embed=1"></iframe>
   </div>
   <div class="skills-grid">
     <div class="skill-block reveal" data-group="design" data-delay="0">
@@ -915,7 +915,12 @@
       try{frame.contentWindow.postMessage({type:'mia-theme',v:document.documentElement.getAttribute('data-theme')},'*')}catch(x){}
     },30);
   });
-  function hash(){ if(location.hash==='#map'){ setView('map'); sec.scrollIntoView(); } }
+  /* the map is the default view; skills.html#cards opens the cards, #map jumps to the map */
+  function hash(){
+    if(location.hash==='#cards'){ setView('cards'); sec.scrollIntoView(); }
+    else if(location.hash==='#map'){ setView('map'); sec.scrollIntoView(); }
+    else setView('map');
+  }
   window.addEventListener('hashchange',hash); hash();
 })();
 </script>
