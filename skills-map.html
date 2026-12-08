@@ -145,10 +145,18 @@ aside .tag .ai{stroke:var(--k);width:16px;height:16px}
 .case-link:hover{color:var(--accent)}.case-link:hover::after{transform:translateX(4px)}
 aside{position:static}
 @media(min-width:1360px){.main{grid-template-columns:minmax(0,1fr) 340px}aside{position:sticky}}
-@media(max-width:900px){.main{padding:8px 24px 80px}}
+@media(max-width:900px){.main{padding:8px 24px 80px}.fig{height:min(62vh,460px)}}
+/* pan and zoom */
+.fig>svg{touch-action:none;user-select:none;-webkit-user-select:none}
+.zoomctl{position:absolute;right:14px;bottom:14px;z-index:2;display:flex;flex-direction:column;gap:6px}
+.zoomctl button{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--border);background:var(--black);color:var(--white);font:500 22px/1 'DM Sans',sans-serif;transition:border-color .2s,color .2s}
+.zoomctl button.fit{font:700 .56rem/1 Syne,sans-serif;letter-spacing:1.5px;text-transform:uppercase}
+.zoomctl button:hover,.zoomctl button:focus-visible{border-color:var(--accent);color:var(--accent)}
+.maphint{position:absolute;left:16px;bottom:16px;z-index:2;max-width:calc(100% - 92px);padding:10px 14px;border-radius:999px;background:rgba(10,10,10,.82);color:#fff;font:700 .58rem/1.3 Syne,sans-serif;letter-spacing:1.6px;text-transform:uppercase;pointer-events:none;transition:opacity .5s}
+.maphint.gone{opacity:0}
 </style>
 <main class="main" id="main">
-  <div class="fig" id="fig"><svg id="s" role="img" aria-label="Mind map of Mia Young's skills"></svg></div>
+  <div class="fig" id="fig"><svg id="s" role="img" aria-label="Mind map of Mia Young's skills"></svg><div class="zoomctl"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">−</button><button type="button" class="fit" id="zfit" aria-label="Fit the whole map">Fit</button></div><div class="maphint" id="maphint" aria-hidden="true"></div></div>
   <div class="list" id="list"></div>
   <aside id="panel" aria-live="polite"></aside>
 </main>
@@ -247,7 +255,8 @@ const match=(b,i)=>!q||D[b].k[i].slice(0,3).join(' ').toLowerCase().includes(q);
 const bMatch=b=>!q||D[b].k.some((_,i)=>match(b,i))||D[b].n.toLowerCase().includes(q);
 function chips(){document.getElementById('chips').innerHTML=D.map((b,i)=>`<button class="chip" data-b="${i}" style="--k:var(--c${i})" aria-pressed="${open.has(i)}">${ico(i)}${esc(b.s)}</button>`).join('')}
 function draw(){
-  const W=s.clientWidth,H=s.clientHeight;if(!W)return;
+  const W0=s.clientWidth,H0=s.clientHeight;if(!W0)return;
+  const W=W0<900?1100:W0,H=W0<900?760:H0; /* small screens get the full layout, then pan and zoom */
   const cx=W/2,cy=H/2,R1x=Math.max(122,Math.min(W*.15,180));
   const colR=Math.max(cx+R1x+86,Math.min(W-255,cx+R1x+150)),colL=W-colR;
   const SIDE=[0,1,1,1,0,0],ORD=[0,0,1,2,2,1];
@@ -275,8 +284,9 @@ function draw(){
   });
   nodes+=`<g class="br" data-center tabindex="0" role="button" aria-label="Overview"><circle cx="${cx}" cy="${cy}" r="46" fill="var(--black)" stroke="var(--accent)" stroke-width="1.5"/><circle cx="${cx}" cy="${cy}" r="54" fill="none" stroke="var(--border)" stroke-dasharray="3 5"/><text x="${cx}" y="${cy+10}" text-anchor="middle" style="font-family:'Gloock',Georgia,serif;font-size:28px;font-weight:400;letter-spacing:2px;fill:var(--white)">MIA<tspan style="fill:var(--accent)">.</tspan></text></g>`;
   s.innerHTML=e+nodes;
+  setCanvas(W,H);
 }
-const ro=new ResizeObserver(()=>{firstDraw=true;draw();firstDraw=false});ro.observe(s);
+const ro=new ResizeObserver(()=>{firstDraw=true;view=null;draw();firstDraw=false});ro.observe(s);
 function list(){
   document.getElementById('list').innerHTML=D.map((b,bi)=>`<details ${open.has(bi)||q&&bMatch(bi)?'open':''} style="--k:var(--c${bi})"><summary>${ico(bi)}${esc(b.n)}<small>${b.k.length} skills</small></summary><ul>${b.k.map((k,i)=>`<li class="${q&&!match(bi,i)?'dim':''}"><button data-b="${bi}" data-i="${i}" class="${sel&&sel[0]===bi&&sel[1]===i?'sel':''}">${esc(k[0])}</button></li>`).join('')}</ul></details>`).join('');
 }
@@ -287,7 +297,7 @@ function showPanel(){
   panel.innerHTML=`<span class="tag">${ico(bi)}${esc(b.n)}</span><h2>${esc(k[0])}</h2><p>${esc(k[1])}</p><p class="proof">${esc(k[2])}</p>${k[3]?`<a class="case-link" href="${esc(k[3])}">View case study</a>${/ai-copilot/.test(k[3])?`<span class="plat">${CLOUD}Salesforce build</span>`:''}`:''}<h3>More in ${esc(b.s)}</h3><div class="rel">${b.k.map((x,j)=>j===i?'':`<button data-b="${bi}" data-i="${j}">${esc(x[0])}</button>`).join('')}</div><h3>About this area</h3><p style="font-size:.9rem">${esc(b.sum)}</p>`;
 }
 function render(){chips();draw();list();showPanel();hover()}
-function pick(bi,i){sel=[bi,i];open.add(bi);render()}
+function pick(bi,i){sel=[bi,i];open.add(bi);render();if(innerWidth<1360)setTimeout(()=>panel.scrollIntoView({behavior:'smooth',block:'nearest'}),60)}
 function toggle(bi){open.has(bi)?open.delete(bi):open.add(bi);render()}
 document.addEventListener('click',ev=>{
   const t=ev.target.closest('[data-i],[data-br],[data-center],[data-b],[data-go]');if(!t)return;
@@ -308,7 +318,48 @@ document.getElementById('vList').onclick=()=>setView('list');
 const cd=document.getElementById('cursor'),cr=document.getElementById('cursorRing');
 addEventListener('mousemove',e=>{cd.style.transform=`translate(${e.clientX-6}px,${e.clientY-6}px)`;cr.style.transform=`translate(${e.clientX-18}px,${e.clientY-18}px)`});
 function hover(){document.querySelectorAll('a,button,input,.lf,.br').forEach(el=>{if(el.dataset.h)return;el.dataset.h=1;el.addEventListener('mouseenter',()=>{cr.style.width=cr.style.height='56px';cr.style.marginLeft=cr.style.marginTop='-10px'});el.addEventListener('mouseleave',()=>{cr.style.width=cr.style.height='36px';cr.style.marginLeft=cr.style.marginTop='0'})})}
-setView(innerWidth<950?'list':'map');render();firstDraw=false;
+/* ---------- pan and zoom (drag, pinch, ctrl/cmd + scroll, +/- buttons) ---------- */
+let LW=0,LH=0,view=null,fitV=null;
+function vb(){return [s.clientWidth||1,s.clientHeight||1]}
+function setCanvas(w,h){if(w!==LW||h!==LH){LW=w;LH=h;view=null}if(!view)fitView();else applyView()}
+function fitView(){const [W,H]=vb(),k=Math.min(W/LW,H/LH);view={w:W/k,h:H/k};view.x=(LW-view.w)/2;view.y=(LH-view.h)/2;fitV={w:view.w};applyView()}
+function limits(){const [W]=vb();return [Math.min(fitV.w,W/2.5),fitV.w*1.15]}
+function applyView(){
+  const [W,H]=vb(),[lo,hi]=limits();view.w=Math.max(lo,Math.min(hi,view.w));view.h=view.w*H/W;
+  const cl=(v,sz,L)=>Math.max(Math.min(0,L-sz)-sz*.3,Math.min(Math.max(0,L-sz)+sz*.3,v));
+  view.x=cl(view.x,view.w,LW);view.y=cl(view.y,view.h,LH);
+  s.setAttribute('viewBox',`${view.x.toFixed(1)} ${view.y.toFixed(1)} ${view.w.toFixed(1)} ${view.h.toFixed(1)}`);
+}
+function zoomAt(f,px,py){
+  const [W,H]=vb(),[lo,hi]=limits(),sx=view.x+px/W*view.w,sy=view.y+py/H*view.h,nw=Math.max(lo,Math.min(hi,view.w/f));
+  view.x=sx-px/W*nw;view.y=sy-py/H*(nw*H/W);view.w=nw;applyView();hint(false);
+}
+const hintEl=document.getElementById('maphint'),coarse=matchMedia('(pointer:coarse)').matches;
+hintEl.textContent=coarse?'Pinch to zoom · Drag · Tap a skill':'Drag to move · Ctrl or ⌘ + scroll to zoom';
+function hint(show){hintEl.classList.toggle('gone',!show)}
+const pts=new Map();let drag=null,pinch=null,moved=false,suppress=false;
+s.addEventListener('pointerdown',e=>{
+  if(e.button>0)return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pts.size===1){moved=false;drag={x:e.clientX,y:e.clientY,vx:view.x,vy:view.y};pinch=null}
+  else if(pts.size===2){const [a,b]=[...pts.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),mx:(a.x+b.x)/2,my:(a.y+b.y)/2};drag=null;moved=true}
+});
+addEventListener('pointermove',e=>{
+  if(!pts.has(e.pointerId))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});const [W,H]=vb();
+  if(pts.size===1&&drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!moved&&Math.hypot(dx,dy)<6)return;moved=true;view.x=drag.vx-dx*view.w/W;view.y=drag.vy-dy*view.h/H;applyView();hint(false)}
+  else if(pts.size===2&&pinch){const [a,b]=[...pts.values()],r=s.getBoundingClientRect(),d=Math.hypot(a.x-b.x,a.y-b.y),mx=(a.x+b.x)/2,my=(a.y+b.y)/2;
+    view.x-=(mx-pinch.mx)*view.w/W;view.y-=(my-pinch.my)*view.h/H;zoomAt(d/pinch.d,mx-r.left,my-r.top);pinch={d,mx,my}}
+},{passive:true});
+function up(e){if(!pts.has(e.pointerId))return;pts.delete(e.pointerId);if(pts.size<2)pinch=null;
+  if(pts.size===1){const p=[...pts.values()][0];drag={x:p.x,y:p.y,vx:view.x,vy:view.y}}else drag=null;
+  if(moved){suppress=true;setTimeout(()=>suppress=false,80)}}
+addEventListener('pointerup',up);addEventListener('pointercancel',up);
+s.addEventListener('click',e=>{if(suppress){e.stopPropagation();e.preventDefault()}},true);
+s.addEventListener('wheel',e=>{if(!(e.ctrlKey||e.metaKey))return;e.preventDefault();const r=s.getBoundingClientRect();zoomAt(Math.exp(-e.deltaY*.01),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+document.getElementById('zin').onclick=()=>{const [W,H]=vb();zoomAt(1.4,W/2,H/2)};
+document.getElementById('zout').onclick=()=>{const [W,H]=vb();zoomAt(1/1.4,W/2,H/2)};
+document.getElementById('zfit').onclick=()=>{fitView()};
+
+setView('map');render();firstDraw=false;
 }
 </script>
 <style>
