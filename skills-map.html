@@ -114,7 +114,7 @@ svg text{font-family:'DM Sans',sans-serif}
 .pop{animation:pop .35s ease-out both}
 @keyframes pop{from{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.6)}to{opacity:1;transform:none}}
 .list{display:none}
-.main.listv .fig{display:none}.main.listv .list{display:block}
+.main.listv .figwrap{display:none}.main.listv .list{display:block}
 .list details{border:1px solid var(--border);margin-bottom:2px;background:var(--mid)}
 .list summary{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 18px;font-family:'Gloock',Georgia,serif;font-size:1.5rem;letter-spacing:1px;list-style:none}
 .list summary::-webkit-details-marker{display:none}
@@ -145,18 +145,19 @@ aside .tag .ai{stroke:var(--k);width:16px;height:16px}
 .case-link:hover{color:var(--accent)}.case-link:hover::after{transform:translateX(4px)}
 aside{position:static}
 @media(min-width:1360px){.main{grid-template-columns:minmax(0,1fr) 340px}aside{position:sticky}}
-@media(max-width:900px){.main{padding:8px 24px 80px}.fig{height:min(62vh,460px)}}
+@media(max-width:900px){.main{padding:8px 24px 80px}.fig{height:300px}}
 /* pan and zoom */
 .fig>svg{touch-action:none;user-select:none;-webkit-user-select:none}
-.zoomctl{position:absolute;right:14px;bottom:14px;z-index:2;display:flex;flex-direction:column;gap:6px}
-.zoomctl button{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--border);background:var(--black);color:var(--white);font:500 22px/1 'DM Sans',sans-serif;transition:border-color .2s,color .2s}
-.zoomctl button.fit{font:700 .56rem/1 Syne,sans-serif;letter-spacing:1.5px;text-transform:uppercase}
+.mapbar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:40px;padding:0 0 8px}
+.zoomctl{display:flex;gap:4px;margin-left:auto}
+.zoomctl button{width:30px;height:30px;display:grid;place-items:center;border:1px solid var(--border);background:var(--mid);color:var(--white);font:500 17px/1 'DM Sans',sans-serif;transition:border-color .2s,color .2s}
+.zoomctl button.fit{width:auto;padding:0 10px;font:700 .55rem/1 Syne,sans-serif;letter-spacing:1.5px;text-transform:uppercase}
 .zoomctl button:hover,.zoomctl button:focus-visible{border-color:var(--accent);color:var(--accent)}
-.maphint{position:absolute;left:16px;bottom:16px;z-index:2;max-width:calc(100% - 92px);padding:10px 14px;border-radius:999px;background:rgba(10,10,10,.82);color:#fff;font:700 .58rem/1.3 Syne,sans-serif;letter-spacing:1.6px;text-transform:uppercase;pointer-events:none;transition:opacity .5s}
+.maphint{font:700 .58rem/1.3 Syne,sans-serif;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted);transition:opacity .5s}
 .maphint.gone{opacity:0}
 </style>
 <main class="main" id="main">
-  <div class="fig" id="fig"><svg id="s" role="img" aria-label="Mind map of Mia Young's skills"></svg><div class="zoomctl"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">−</button><button type="button" class="fit" id="zfit" aria-label="Fit the whole map">Fit</button></div><div class="maphint" id="maphint" aria-hidden="true"></div></div>
+  <div class="figwrap"><div class="mapbar"><span class="maphint" id="maphint" aria-hidden="true"></span><div class="zoomctl"><button type="button" id="zout" aria-label="Zoom out">−</button><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" class="fit" id="zfit" aria-label="Fit the whole map">Fit</button></div></div><div class="fig" id="fig"><svg id="s" role="img" aria-label="Mind map of Mia Young's skills"></svg></div></div>
   <div class="list" id="list"></div>
   <aside id="panel" aria-live="polite"></aside>
 </main>
@@ -249,7 +250,7 @@ const CLOUD='<svg class="ai" viewBox="0 0 24 24" aria-hidden="true">'+IC[1]+'</s
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const total=D.reduce((a,b)=>a+b.k.length,0);
 document.getElementById('stats').innerHTML=`<div class="stat"><b>${D.length}</b><span>Skill areas</span></div><div class="stat"><b>${total}</b><span>Skills</span></div><div class="stat"><b>7+</b><span>Years designing</span></div>`;
-const open=new Set([0]);let sel=null,q='',firstDraw=true;
+const open=new Set(D.map((_,i)=>i)); /* the map opens in full */let sel=null,q='',firstDraw=true;
 const s=document.getElementById('s'),main=document.getElementById('main'),panel=document.getElementById('panel');
 const match=(b,i)=>!q||D[b].k[i].slice(0,3).join(' ').toLowerCase().includes(q);
 const bMatch=b=>!q||D[b].k.some((_,i)=>match(b,i))||D[b].n.toLowerCase().includes(q);
@@ -381,7 +382,7 @@ html.embed.embed-cursor,html.embed.embed-cursor *{cursor:none!important}
 html.embed .bar{padding:0 0 14px}html.embed .chips{padding:0 0 12px}
 html.embed .main{padding:8px 0 8px}
 html.embed .fig{height:720px}
-@media(max-width:900px){html.embed .fig{height:560px}}
+@media(max-width:900px){html.embed .fig{height:300px}}
 </style>
 <script>
 if(document.documentElement.classList.contains('embed')){
