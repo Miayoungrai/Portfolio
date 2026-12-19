@@ -60,12 +60,25 @@
   .ab-jump { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 40px; }
 
   /* SHEETS (match the home page) */
-  #gallery, #paintings, #edible-art, #on-screen, #say-hi { position: relative; isolation: isolate; overflow: clip; border-radius: 44px 44px 0 0; margin-top: -44px; }
+  #story, #gallery, #paintings, #edible-art, #on-screen, #say-hi { position: relative; isolation: isolate; overflow: clip; border-radius: 44px 44px 0 0; margin-top: -44px; }
   #gallery { background: var(--black); }
   #paintings { background: var(--mid); }
   #edible-art { background: var(--black); }
   #on-screen { background: var(--mid); }
   #say-hi { background: var(--black); }
+
+  /* WHAT I DO */
+  #story { background: var(--mid); }
+  .st-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 64px; align-items: center; }
+  #story .section-intro { margin-bottom: 32px; }
+  .st-certs { display: flex; flex-wrap: wrap; gap: 12px; }
+  .st-cert, .st-item { display: flex; align-items: center; gap: 14px; padding: 16px 20px; border: 1px solid var(--border); border-radius: 16px; background: rgba(var(--fg), .02); }
+  .st-cert svg, .st-item svg { width: 32px; height: 32px; flex: none; stroke: var(--accent); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .st-cert b, .st-item b { display: block; font-family: 'Syne', sans-serif; font-size: .76rem; letter-spacing: 1px; text-transform: uppercase; }
+  .st-cert span, .st-item span { font-size: .86rem; color: var(--muted); }
+  .st-focus { display: grid; gap: 12px; }
+  @media (max-width: 900px) { .st-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
+  @media (max-width: 560px) { .st-cert span { display: none; } }
 
   /* ===== VIRTUAL GALLERY ===== */
   #gallery, #paintings, #edible-art, #on-screen, #say-hi {
@@ -236,6 +249,11 @@
   .w-scene { position: absolute; inset: 0; overflow: hidden; }
   .w-room { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; transition: transform 1s cubic-bezier(.2,.7,.2,1); }
   .walkin.entering .w-room { transition-duration: 1.6s; }
+  .walkin.dragging .w-room { transition: none; }
+  .walkin, .walkin * { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  .walkin img { -webkit-user-drag: none; pointer-events: none; }
+  .w-wall, .w-floor, .w-ceil { -webkit-backface-visibility: hidden; }
+  .walkin { overscroll-behavior: none; }
   .w-wall, .w-floor, .w-ceil { position: absolute; left: 0; top: 0; backface-visibility: hidden; }
   .w-wall { width: var(--W); height: var(--H); margin: calc(var(--H) / -2) 0 0 calc(var(--W) / -2); background: radial-gradient(ellipse 70% 60% at 50% 30%, var(--wl), var(--wl2)); container-type: size; }
   .w-wall::after { content: ''; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 60px 0 80px -40px rgba(0,0,0,.35), inset -60px 0 80px -40px rgba(0,0,0,.35), inset 0 40px 60px -40px rgba(0,0,0,.3); }
@@ -346,7 +364,7 @@
     section { padding: 80px 24px; }
     .ab-hero { grid-template-columns: 1fr; gap: 40px; min-height: auto; padding-top: 120px; }
     .ab-photo { justify-self: start; width: min(100%, 300px); }
-    #gallery, #paintings, #edible-art, #on-screen, #say-hi { border-radius: 30px 30px 0 0; margin-top: -30px; }
+    #story, #gallery, #paintings, #edible-art, #on-screen, #say-hi { border-radius: 30px 30px 0 0; margin-top: -30px; }
     footer { flex-direction: column; gap: 16px; padding: 24px; }
   }
   @media (max-width: 560px) {
@@ -374,7 +392,7 @@
   <a href="index.html" class="nav-logo">MIA<span>.</span></a>
   <ul class="nav-links">
     <li><a href="about.html" aria-current="page">About</a></li>
-    <li><a href="index.html#case-studies">Work</a></li>
+    <li><a href="index.html#case-studies">Projects</a></li>
     <li><a href="skills.html">Skills</a></li>
     <li><a href="index.html#contact">Contact</a></li>
   </ul>
@@ -385,14 +403,34 @@
   <div>
     <div class="section-label">About Me</div>
     <h1 class="ab-title">Designer by day,<br><span class="highlight">maker</span> always.</h1>
-    <p class="ab-lede">I'm Mia, a UX and CRM designer who treats trust as a design requirement. I began in <strong>interior design</strong>, and I still think about every product the way I think about a room: how people move through it, and where they hesitate.</p>
-    <p class="ab-lede">Away from the screen I paint and create edible art. Making things by hand is how I recharge, and it keeps my design work grounded in craft.</p>
+    <p class="ab-lede">I'm Mia, a <strong>UX &amp; CRM designer</strong> who treats trust as a design requirement. I began in interior design, and I still think about every product the way I think about a room: how people move through it, and where they hesitate.</p>
+    <p class="ab-lede">Away from the screen, I paint and create edible art. Making things by hand is how I recharge, and it keeps my design work grounded in craft.</p>
     <div class="ab-jump">
       <a href="#gallery" class="btn-primary" data-enter>Enter the gallery</a>
       <a href="#edible-art" class="btn-outline">See my edible art</a>
     </div>
   </div>
   <div class="ab-photo"><img src="img/mia-headshot.jpg" alt="Mia Young"></div>
+</section>
+
+<!-- WHAT I DO -->
+<section id="story">
+  <div class="st-grid">
+    <div>
+      <div class="section-label reveal">What I do</div>
+      <h2 class="section-title reveal">Trust First Design</h2>
+      <p class="section-intro reveal">My work covers the full cycle: user research, prototypes, prompt design with guardrails, Salesforce configuration, and UAT. With Salesforce Administrator and Scrum certifications, I design what a team can actually build, test, and ship.</p>
+      <div class="st-certs reveal">
+        <div class="st-cert"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg><div><b>Salesforce Administrator</b><span>Certified. Security, Flow, Knowledge, and data.</span></div></div>
+        <div class="st-cert"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg><div><b>Scrum Certification</b><span>Certified. Sprints, backlog, and team delivery.</span></div></div>
+      </div>
+    </div>
+    <div class="st-focus reveal">
+      <div class="st-item"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8M12 18v3"/></svg><div><b>User Experience</b><span>Research to high fidelity prototypes</span></div></div>
+      <div class="st-item"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.3 8-8 9-4.7-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><div><b>Security</b><span>Roles, access, and data protection</span></div></div>
+      <div class="st-item"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4z"/><path d="M18 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg><div><b>AI</b><span>Prompts, guardrails, and trust</span></div></div>
+    </div>
+  </div>
 </section>
 
 <!-- GALLERY ENTRANCE -->
@@ -732,11 +770,15 @@
     var map = Array.prototype.slice.call(document.querySelectorAll('#wMap [data-go]'));
     var viewer = document.getElementById('viewer');
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var W = 0, H = 0, P = 0, turn = 0, back = 0, yaw = 0, pitch = 0, opener = null, hidden = [];
+    var W = 0, H = 0, P = 0, D = 0, turn = 0, back = 0, yaw = 0, pitch = 0, opener = null, hidden = [];
     function size() {
       W = scene.clientWidth; H = scene.clientHeight;
       var portrait = W < H;
-      P = Math.round(W * (portrait ? 0.43 : 0.40));
+      // The camera stands just outside the near wall (which is culled because it faces away),
+      // so no surface ever crosses the camera plane while the room turns. Crossing that plane
+      // is what made the room flicker and tear in some browsers.
+      D = W * 0.76;
+      P = Math.round((D + W / 2) * (portrait ? 0.86 : 0.8));
       scene.style.perspective = P + 'px';
       room.style.setProperty('--W', W + 'px'); room.style.setProperty('--H', H + 'px');
       walls.forEach(function (el, i) { el.style.transform = 'rotateY(' + (-90 * i) + 'deg) translateZ(' + (-W / 2) + 'px)'; });
@@ -744,7 +786,7 @@
       room.querySelector('.w-ceil').style.transform = 'translateY(' + (-H / 2) + 'px) rotateX(-90deg)';
       apply();
     }
-    function apply() { room.style.transform = 'translateZ(' + (P - back) + 'px) rotateX(' + pitch + 'deg) rotateY(' + (turn * 90 + yaw) + 'deg)'; }
+    function apply() { room.style.transform = 'translateZ(' + Math.round(P - D - back) + 'px) rotateX(' + pitch.toFixed(2) + 'deg) rotateY(' + (turn * 90 + yaw).toFixed(2) + 'deg)'; }
     function idx() { return ((turn % 4) + 4) % 4; }
     function update() {
       var i = idx();
@@ -752,7 +794,8 @@
       map.forEach(function (b, j) { b.setAttribute('aria-current', j === i ? 'true' : 'false'); });
       walls.forEach(function (el, j) { if (j === i) el.removeAttribute('inert'); else el.setAttribute('inert', ''); });
     }
-    function go(n) { turn += n; yaw = 0; apply(); update(); hint.classList.add('gone'); }
+    var busyT = 0;
+    function go(n) { turn += n; yaw = 0; pitch = 0; busy = true; clearTimeout(busyT); busyT = setTimeout(function () { busy = false; }, 1100); apply(); update(); hint.classList.add('gone'); }
     function goTo(i) { var d = ((i - idx()) % 4 + 4) % 4; if (d === 3) d = -1; go(d); }
     function enter(e) {
       if (e) e.preventDefault();
@@ -761,7 +804,7 @@
       hidden = Array.prototype.slice.call(document.body.children).filter(function (el) { return el !== w && el !== viewer && !el.classList.contains('cursor') && !el.classList.contains('cursor-ring') && el.tagName !== 'SCRIPT' && !el.hasAttribute('inert'); });
       hidden.forEach(function (el) { el.setAttribute('inert', ''); });
       turn = 0; yaw = 0; pitch = 0; back = reduce ? 0 : 0; size();
-      back = reduce ? 0 : W * 0.42; w.classList.add('entering'); room.style.transition = 'none'; apply(); update();
+      back = reduce ? 0 : W * 0.9; w.classList.add('entering'); room.style.transition = 'none'; apply(); update();
       doors.classList.remove('open'); doors.hidden = reduce; hint.classList.remove('gone');
       room.getBoundingClientRect();
       room.style.transition = '';
@@ -790,21 +833,43 @@
       else if (e.key === 'Escape') { e.preventDefault(); leave(); }
     });
     // Look around with the mouse, turn by dragging or swiping
-    var sx = null, sy = 0, dragged = false;
-    scene.addEventListener('pointerdown', function (e) { sx = e.clientX; sy = e.clientY; dragged = false; });
+    var sx = null, dragged = false, raf = 0, busy = false;
+    function frame() { raf = 0; apply(); }
+    function soon() { if (!raf) raf = requestAnimationFrame(frame); }
+    room.addEventListener('transitionend', function () { busy = false; });
+    scene.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    scene.addEventListener('pointerdown', function (e) {
+      if (e.button !== 0) return;
+      sx = e.clientX; dragged = false;
+    });
     scene.addEventListener('pointermove', function (e) {
       if (sx !== null) {
         var dx = e.clientX - sx;
-        if (Math.abs(dx) > 12) { dragged = true; yaw = Math.max(-35, Math.min(35, dx / W * 70)); apply(); }
-      } else if (e.pointerType === 'mouse' && !reduce) {
-        yaw = (e.clientX / W - .5) * 8; pitch = -(e.clientY / H - .5) * 5; apply();
+        if (!dragged && Math.abs(dx) > 10) {
+          dragged = true; w.classList.add('dragging');
+          try { scene.setPointerCapture(e.pointerId); } catch (err) {}
+        }
+        if (dragged) { yaw = Math.max(-40, Math.min(40, dx / W * 80)); pitch = 0; soon(); }
+      } else if (e.pointerType === 'mouse' && !reduce && !busy) {
+        // gentle look-around, only while the room is not mid-turn
+        yaw = (e.clientX / W - .5) * 6; pitch = -(e.clientY / H - .5) * 3; soon();
       }
     });
     function end(e) {
       if (sx === null) return;
       var dx = e.clientX - sx; sx = null;
+      w.classList.remove('dragging');
       if (dragged && Math.abs(dx) > 50) go(dx < 0 ? 1 : -1); else if (dragged) { yaw = 0; apply(); }
     }
+    // Two-finger sideways swipe on a trackpad (or shift + wheel) turns the room
+    var acc = 0, wheelT = 0;
+    w.addEventListener('wheel', function (e) {
+      var dx = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : (e.shiftKey ? e.deltaY : 0);
+      if (!dx) return;
+      e.preventDefault();
+      acc += dx; clearTimeout(wheelT); wheelT = setTimeout(function () { acc = 0; }, 250);
+      if (!busy && Math.abs(acc) > 60) { go(acc > 0 ? 1 : -1); acc = 0; }
+    }, { passive: false });
     scene.addEventListener('pointerup', end); scene.addEventListener('pointercancel', end);
     scene.addEventListener('click', function (e) { if (dragged) { e.stopPropagation(); e.preventDefault(); dragged = false; } }, true);
   })();
