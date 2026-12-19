@@ -909,7 +909,13 @@
   });
   /* the map is the default view; skills.html#cards opens the cards, #map jumps to the map */
   function hash(){
-    if(location.hash==='#cards'){ setView('cards'); sec.scrollIntoView(); }
+    var g=location.hash.slice(1);
+    if(g==='design'||g==='ai'||g==='salesforce'){
+      setView('cards');
+      var btn=document.querySelector('.sf-btn[data-f="'+g+'"]'); if(btn) btn.click();
+      sec.scrollIntoView();
+    }
+    else if(location.hash==='#cards'){ setView('cards'); sec.scrollIntoView(); }
     else if(location.hash==='#map'){ setView('map'); sec.scrollIntoView(); }
     else setView('map');
   }
