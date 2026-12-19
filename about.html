@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>About | Mia: UX Portfolio</title>
-<meta name="description" content="More about Mia Young: the designer behind the work, plus her paintings, cakes and creative interests.">
+<meta name="description" content="More about Mia Young: the designer behind the work, plus her paintings and edible art.">
 <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -60,11 +60,10 @@
   .ab-jump { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 40px; }
 
   /* SHEETS (match the home page) */
-  #paintings, #cakes, #interests, #say-hi { position: relative; isolation: isolate; overflow: clip; border-radius: 44px 44px 0 0; margin-top: -44px; }
+  #paintings, #edible-art, #say-hi { position: relative; isolation: isolate; overflow: clip; border-radius: 44px 44px 0 0; margin-top: -44px; }
   #paintings { background: var(--mid); }
-  #cakes { background: var(--black); }
-  #interests { background: var(--mid); }
-  #say-hi { background: var(--black); text-align: center; }
+  #edible-art { background: var(--black); }
+  #say-hi { background: var(--mid); text-align: center; }
 
   /* GALLERY GRIDS */
   .gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
@@ -78,17 +77,8 @@
   /* Empty slots: drop a photo in and replace the slot with a .piece */
   .slot .frame { display: grid; place-items: center; text-align: center; padding: 24px; border-bottom: 1px dashed rgba(var(--fg), .18); background: repeating-linear-gradient(135deg, rgba(var(--fg), .025) 0 12px, transparent 12px 24px); color: rgba(var(--fg), .45); font-size: .9rem; }
   .slot .frame svg { display: block; width: 34px; height: 34px; margin: 0 auto 10px; stroke: currentColor; fill: none; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
-  #cakes .piece { background: var(--mid); }
-  #cakes .piece .frame { aspect-ratio: 1 / 1; }
-
-  /* INTERESTS */
-  .interests { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-  .interest { padding: 30px 26px; border-radius: 22px; border: 1px solid var(--border); background: var(--black); }
-  .interest svg { width: 40px; height: 40px; margin-bottom: 20px; stroke: var(--accent); fill: none; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
-  .interest h3 { font-family: 'Gloock', Georgia, serif; font-weight: 400; font-size: 1.35rem; line-height: 1.2; margin-bottom: 10px; }
-  .interest p { font-size: .92rem; color: var(--muted); line-height: 1.65; }
-  .interest a { color: var(--white); text-decoration: none; border-bottom: 1px solid var(--accent); }
-  .interest a:hover { color: var(--accent); }
+  #edible-art .piece { background: var(--mid); }
+  #edible-art .piece .frame { aspect-ratio: 1 / 1; }
 
   /* SAY HI */
   #say-hi .section-title { margin-bottom: 18px; }
@@ -109,7 +99,6 @@
   .js-ready .reveal.visible { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) { .ab-hero > * { opacity: 1; animation: none; } }
 
-  @media (max-width: 1100px) { .interests { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 900px) {
     nav { padding: 20px 24px; }
     .nav-links { display: none; }
@@ -117,12 +106,12 @@
     .ab-hero { grid-template-columns: 1fr; gap: 40px; min-height: auto; padding-top: 120px; }
     .ab-photo { justify-self: start; width: min(100%, 300px); }
     .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    #paintings, #cakes, #interests, #say-hi { border-radius: 30px 30px 0 0; margin-top: -30px; }
+    #paintings, #edible-art, #say-hi { border-radius: 30px 30px 0 0; margin-top: -30px; }
     footer { flex-direction: column; gap: 16px; padding: 24px; }
   }
   @media (max-width: 560px) {
     section { padding: 56px 20px; }
-    .gallery, .interests { grid-template-columns: 1fr; }
+    .gallery { grid-template-columns: 1fr; }
     .ab-photo { width: 220px; }
   }
 </style>
@@ -154,10 +143,10 @@
     <div class="section-label">About Me</div>
     <h1 class="ab-title">Designer by day,<br><span class="highlight">maker</span> always.</h1>
     <p class="ab-lede">I'm Mia, a UX and CRM designer who treats trust as a design requirement. I began in <strong>interior design</strong>, and I still think about every product the way I think about a room: how people move through it, and where they hesitate.</p>
-    <p class="ab-lede">Away from the screen I paint, draw, and bake and decorate cakes. Making things by hand is how I recharge, and it keeps my design work grounded in craft.</p>
+    <p class="ab-lede">Away from the screen I paint and create edible art. Making things by hand is how I recharge, and it keeps my design work grounded in craft.</p>
     <div class="ab-jump">
       <a href="#paintings" class="btn-primary">See my paintings</a>
-      <a href="#cakes" class="btn-outline">See my cakes</a>
+      <a href="#edible-art" class="btn-outline">See my edible art</a>
     </div>
   </div>
   <div class="ab-photo"><img src="img/mia-headshot.jpg" alt="Mia Young"></div>
@@ -166,7 +155,7 @@
 <!-- PAINTINGS -->
 <section id="paintings">
   <div class="section-label reveal">Art</div>
-  <h2 class="section-title reveal">Paintings &amp; drawings</h2>
+  <h2 class="section-title reveal">Paintings</h2>
   <p class="section-intro reveal">Pieces I've made over the years, in pencil, acrylic and mixed media.</p>
   <div class="gallery">
     <figure class="piece reveal">
@@ -185,54 +174,25 @@
   </div>
 </section>
 
-<!-- CAKES -->
-<section id="cakes">
-  <div class="section-label reveal">Baking</div>
-  <h2 class="section-title reveal">Cakes</h2>
-  <p class="section-intro reveal">Cakes I've designed and baked for birthdays, celebrations and just because.</p>
+<!-- EDIBLE ART -->
+<section id="edible-art">
+  <div class="section-label reveal">Cakes &amp; baking</div>
+  <h2 class="section-title reveal">Edible Art</h2>
+  <p class="section-intro reveal">Cakes and treats I've designed and made by hand for birthdays, celebrations and just because.</p>
   <div class="gallery">
-    <!-- To add a cake: put the photo in img/ and swap a slot for a .piece like the Golden Bond block -->
+    <!-- To add a piece: put the photo in img/ and swap a slot for a .piece like the Golden Bond block -->
     <figure class="piece slot reveal">
-      <div class="frame"><div><svg viewBox="0 0 24 24"><path d="M4 21h16M5 21v-7h14v7M7 14v-3h10v3M12 11V8M12 8c-1 0-1.5-.8-1.5-1.5S12 4 12 4s1.5 1.8 1.5 2.5S13 8 12 8z"/></svg>Cake photo goes here</div></div>
-      <figcaption><b>Cake name</b><span>Occasion, flavor</span></figcaption>
+      <div class="frame"><div><svg viewBox="0 0 24 24"><path d="M4 21h16M5 21v-7h14v7M7 14v-3h10v3M12 11V8M12 8c-1 0-1.5-.8-1.5-1.5S12 4 12 4s1.5 1.8 1.5 2.5S13 8 12 8z"/></svg>Edible art photo goes here</div></div>
+      <figcaption><b>Piece name</b><span>Occasion, flavor</span></figcaption>
     </figure>
     <figure class="piece slot reveal">
-      <div class="frame"><div><svg viewBox="0 0 24 24"><path d="M4 21h16M5 21v-7h14v7M7 14v-3h10v3M12 11V8M12 8c-1 0-1.5-.8-1.5-1.5S12 4 12 4s1.5 1.8 1.5 2.5S13 8 12 8z"/></svg>Cake photo goes here</div></div>
-      <figcaption><b>Cake name</b><span>Occasion, flavor</span></figcaption>
+      <div class="frame"><div><svg viewBox="0 0 24 24"><path d="M4 21h16M5 21v-7h14v7M7 14v-3h10v3M12 11V8M12 8c-1 0-1.5-.8-1.5-1.5S12 4 12 4s1.5 1.8 1.5 2.5S13 8 12 8z"/></svg>Edible art photo goes here</div></div>
+      <figcaption><b>Piece name</b><span>Occasion, flavor</span></figcaption>
     </figure>
     <figure class="piece slot reveal">
-      <div class="frame"><div><svg viewBox="0 0 24 24"><path d="M4 21h16M5 21v-7h14v7M7 14v-3h10v3M12 11V8M12 8c-1 0-1.5-.8-1.5-1.5S12 4 12 4s1.5 1.8 1.5 2.5S13 8 12 8z"/></svg>Cake photo goes here</div></div>
-      <figcaption><b>Cake name</b><span>Occasion, flavor</span></figcaption>
+      <div class="frame"><div><svg viewBox="0 0 24 24"><path d="M4 21h16M5 21v-7h14v7M7 14v-3h10v3M12 11V8M12 8c-1 0-1.5-.8-1.5-1.5S12 4 12 4s1.5 1.8 1.5 2.5S13 8 12 8z"/></svg>Edible art photo goes here</div></div>
+      <figcaption><b>Piece name</b><span>Occasion, flavor</span></figcaption>
     </figure>
-  </div>
-</section>
-
-<!-- INTERESTS -->
-<section id="interests">
-  <div class="section-label reveal">Off the clock</div>
-  <h2 class="section-title reveal">Other interests</h2>
-  <p class="section-intro reveal">The things that feed my creativity and show up in my design work.</p>
-  <div class="interests">
-    <div class="interest reveal">
-      <svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9H3z"/><path d="M9 20v-6h6v6"/></svg>
-      <h3>Interior design</h3>
-      <p>Where I started. I still notice how a space makes people feel, and that shapes how I lay out a screen.</p>
-    </div>
-    <div class="interest reveal">
-      <svg viewBox="0 0 24 24"><path d="M14 4l6 6-9 9H5v-6z"/><path d="M12 6l6 6"/></svg>
-      <h3>Painting &amp; drawing</h3>
-      <p>Pencil, acrylic and mixed media. Making art helps me slow down and see details.</p>
-    </div>
-    <div class="interest reveal">
-      <svg viewBox="0 0 24 24"><path d="M4 21h16M5 21v-7h14v7M7 14v-3h10v3M12 11V8"/></svg>
-      <h3>Baking &amp; cake design</h3>
-      <p>Sketching a cake, planning layers and finishing the details uses the same muscles as designing a product.</p>
-    </div>
-    <div class="interest reveal">
-      <svg viewBox="0 0 24 24"><path d="M12 21s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 11c0 5.6-7 10-7 10z"/></svg>
-      <h3>Creative wellness</h3>
-      <p>Through <a href="https://raicreates.com" target="_blank" rel="noopener">RaiCreates</a>, I host art experiences that help people slow down and reconnect with their creativity.</p>
-    </div>
   </div>
 </section>
 
