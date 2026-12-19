@@ -155,8 +155,9 @@
 
   /* Gift shop / say hi */
   .shop { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 72px; align-items: center; max-width: 1100px; margin: 0 auto; }
-  .shop-item { position: relative; display: block; padding: 0; border: 0; background: none; border-radius: 18px; overflow: hidden; box-shadow: 0 0 0 1px rgba(var(--fg), .1), 0 30px 50px -26px rgba(0,0,0,.5); transform: rotate(-2deg); transition: transform .5s cubic-bezier(.22,1,.36,1); }
-  .shop-item:hover, .shop-item:focus-visible { transform: rotate(0deg) translateY(-4px); }
+  .shop-item { position: relative; display: block; padding: 0; border: 0; background: none; border-radius: 18px; overflow: hidden; box-shadow: 0 0 0 1px rgba(var(--fg), .1), 0 30px 50px -26px rgba(0,0,0,.5); transition: transform .5s cubic-bezier(.22,1,.36,1); justify-self: center; width: 100%; max-width: 400px; }
+  .shop-item img { width: 100%; height: auto; }
+  .shop-item:hover, .shop-item:focus-visible { transform: translateY(-4px); }
   .shop-item:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
   .shop-item .tag { position: absolute; top: 16px; right: -34px; transform: rotate(35deg); background: var(--accent); color: #fff; font-family: 'Syne', sans-serif; font-weight: 700; font-size: .62rem; letter-spacing: 2px; text-transform: uppercase; padding: 6px 40px; }
   #say-hi .section-title { margin-bottom: 18px; }
@@ -220,7 +221,12 @@
 
   /* ===== GALLERY ENTRANCE ===== */
   .g-entry { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: center; }
-  .g-copy .btn-primary { border: 0; font: inherit; font-family: 'Syne', sans-serif; font-weight: 700; font-size: .85rem; letter-spacing: 2px; text-transform: uppercase; }
+  .g-arrow { display: inline-flex; align-items: center; justify-content: center; width: 168px; height: 64px; padding: 0 22px; border-radius: 999px; background: var(--accent); border: 0; color: #fff; transition: transform .3s, background .2s; }
+  .g-arrow svg { width: 100%; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; animation: nudge 1.6s ease-in-out infinite; }
+  .g-arrow:hover, .g-arrow:focus-visible { background: var(--accent2); transform: translateX(6px); }
+  .g-arrow:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  @keyframes nudge { 0%, 100% { transform: translateX(-6px); } 50% { transform: translateX(6px); } }
+  @media (prefers-reduced-motion: reduce) { .g-arrow svg { animation: none; } }
   .g-door { display: flex; flex-direction: column; align-items: center; background: none; border: 0; padding: 0; color: inherit; font: inherit; justify-self: center; width: min(100%, 420px); }
   .g-sign { font-family: 'Gloock', Georgia, serif; font-size: 1.15rem; letter-spacing: 3px; text-transform: uppercase; padding: 10px 22px; border: 1px solid rgba(var(--fg), .2); margin-bottom: 18px; background: var(--mid); }
   .g-frame { position: relative; display: block; width: 100%; aspect-ratio: 3 / 4; padding: 14px 14px 0; background: linear-gradient(145deg, var(--wood-hi), var(--wood)); border-radius: 160px 160px 0 0; perspective: 1200px; box-shadow: 0 40px 60px -30px rgba(0,0,0,.55); }
@@ -331,7 +337,8 @@
   .w-hint.gone { opacity: 0; }
   body.in-gallery { overflow: hidden; }
 
-  @media (max-width: 900px) { .g-entry { grid-template-columns: minmax(0, 1fr); gap: 40px; } .g-door { width: min(100%, 340px); } }
+  @media (max-width: 900px) { .g-entry { grid-template-columns: minmax(0, 1fr); gap: 40px; } .g-door { width: min(100%, 340px); } .g-arrow { width: 64px; height: 120px; padding: 18px 0; } .g-arrow svg { transform: rotate(90deg); width: 100px; animation-name: nudge-down; } }
+  @keyframes nudge-down { 0%, 100% { transform: rotate(90deg) translateX(-6px); } 50% { transform: rotate(90deg) translateX(6px); } }
   @media (max-width: 640px) {
     .g-sign { font-size: .9rem; letter-spacing: 2px; }
     .w-hud { padding: 14px 16px; }
@@ -403,7 +410,7 @@
   <div>
     <div class="section-label">About Me</div>
     <h1 class="ab-title">Designer by day,<br><span class="highlight">maker</span> always.</h1>
-    <p class="ab-lede">I'm Mia, a <strong>UX &amp; CRM designer</strong> who treats trust as a design requirement. I began in interior design, and I still think about every product the way I think about a room: how people move through it, and where they hesitate.</p>
+    <p class="ab-lede">I'm Mia, a UX &amp; CRM designer who treats trust as a design requirement. I began in interior design, and I still think about every product the way I think about a room: how people move through it, and where they hesitate.</p>
     <p class="ab-lede">Away from the screen, I paint and create edible art. Making things by hand is how I recharge, and it keeps my design work grounded in craft.</p>
     <div class="ab-jump">
       <a href="#gallery" class="btn-primary" data-enter>Enter the gallery</a>
@@ -440,7 +447,7 @@
       <div class="section-label reveal">Now open · Free entry</div>
       <h2 class="section-title reveal">The Mia Young Gallery</h2>
       <p class="section-intro reveal">Four rooms of paintings, cake and screen time. Step through the doors, turn to look around, and get up close with anything that catches your eye.</p>
-      <button type="button" class="btn-primary reveal" data-enter>Step inside</button>
+      <button type="button" class="g-arrow reveal" data-enter aria-label="Step inside the gallery"><svg viewBox="0 0 120 24" aria-hidden="true"><path d="M2 12h112M100 2l14 10-14 10"/></svg></button>
     </div>
     <button type="button" class="g-door reveal" data-enter aria-label="Open the gallery doors and step inside">
       <span class="g-sign">The Mia Young Gallery</span>
@@ -582,7 +589,7 @@
       <h2 class="section-title reveal">Want to work together?</h2>
       <p class="reveal">Today's featured item: <strong>Human</strong>, the premium add-on your AI keeps asking for. Reads the room, decides the exceptions, and needs snacks. Only one in stock.</p>
       <div class="hi-actions reveal">
-        <a href="index.html#case-studies" class="btn-primary">View my work</a>
+        <a href="index.html#case-studies" class="btn-primary">View my projects</a>
         <a href="https://www.linkedin.com/in/miayoungdesigns/" target="_blank" rel="noopener" class="btn-outline">Connect on LinkedIn</a>
       </div>
     </div>
