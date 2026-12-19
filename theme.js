@@ -7,7 +7,7 @@
   function save(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
 
   var start = saved();
-  if (start !== 'light' && start !== 'dark') start = 'dark';
+  if (start !== 'light' && start !== 'dark') start = 'light';
   root.setAttribute('data-theme', start);
 
   var SUN = '<svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
@@ -47,7 +47,7 @@
     var path = location.pathname.split('/').pop();
     var home = (path === '' || path === 'index.html');
     var base = home ? '' : 'index.html';
-    var items = [['Home', home ? '#hero' : 'index.html'], ['About', base + '#about'], ['Work', base + '#case-studies'], ['Skills', 'skills.html'], ['Contact', base + '#contact']];
+    var items = [['Home', home ? '#hero' : 'index.html'], ['About', 'about.html'], ['Work', base + '#case-studies'], ['Skills', 'skills.html'], ['Contact', base + '#contact']];
     var burger = document.createElement('button');
     burger.type = 'button'; burger.className = 'nav-menu';
     burger.setAttribute('aria-label', 'Open menu'); burger.setAttribute('aria-expanded', 'false'); burger.setAttribute('aria-controls', 'navPanel');
@@ -55,7 +55,7 @@
     var panel = document.createElement('div');
     panel.className = 'nav-panel'; panel.id = 'navPanel';
     panel.innerHTML = items.map(function (it) {
-      var cur = (it[1] === 'skills.html' && path === 'skills.html') ? ' aria-current="page"' : '';
+      var cur = (it[1] === path) ? ' aria-current="page"' : '';
       return '<a href="' + it[1] + '"' + cur + '>' + it[0] + '</a>';
     }).join('');
     function setOpen(o) {
