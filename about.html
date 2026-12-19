@@ -124,6 +124,12 @@
   .dish:focus-visible { outline: none; }
   .dish:focus-visible .case { outline: 2px solid var(--accent); outline-offset: 4px; }
 
+  /* Paintings use the same cards as the pastry wing */
+  .paint-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .dish.art .case { aspect-ratio: 4 / 5; background: var(--mat); }
+  .dish.art .case img { object-fit: contain; padding: 7%; filter: drop-shadow(0 6px 10px rgba(0,0,0,.25)); }
+  @media (max-width: 1200px) { .paint-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .paint-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   /* Screening room */
   .screens { display: grid; grid-template-columns: minmax(0, 2.3fr) minmax(0, 1fr); gap: 28px; align-items: end; }
   .screen { margin: 0; }
@@ -410,44 +416,43 @@
 <section id="paintings">
   <div class="section-label reveal">Collection · Paintings</div>
   <h2 class="section-title reveal">Paintings</h2>
-  <p class="section-intro reveal">Prefer to browse? Scroll the hall, click any piece for a closer look, then hit "See it on a wall" to picture it at home.</p>
-  <div class="hall reveal" role="region" aria-label="Paintings gallery hall">
-    <div class="hall-track" id="hallTrack" tabindex="0">
-      <button type="button" class="exhibit" data-view data-group="paintings" data-src="img/gallery/p-pink-portrait.jpg" data-room="img/gallery/room-pink-portrait.jpg" data-title="Main Character Energy" data-note="Sunglasses on, plot armor up. Fairy wings optional." data-meta="No. 01 · Painting · Mia Young" aria-label="Main Character Energy: open in the viewing room">
-        <span class="frame"><span class="mat"><img src="img/gallery/p-pink-portrait.jpg" width="435" height="660" alt="" loading="lazy"></span></span>
-        <span class="placard"><small>No. 01 · Mia Young</small><b>Main Character Energy</b><span>Sunglasses on, plot armor up. Fairy wings optional.</span></span>
-      </button>
-      <button type="button" class="exhibit land" data-view data-group="paintings" data-src="img/gallery/p-tiger-glasses.jpg" data-room="img/gallery/room-tiger-glasses.jpg" data-title="Professor Stripes" data-note="Tenured. Strict about deadlines. Gives extra credit for snacks." data-meta="No. 02 · Painting · Mia Young" aria-label="Professor Stripes: open in the viewing room">
-        <span class="frame"><span class="mat"><img src="img/gallery/p-tiger-glasses.jpg" width="965" height="767" alt="" loading="lazy"></span></span>
-        <span class="placard"><small>No. 02 · Mia Young</small><b>Professor Stripes</b><span>Tenured. Strict about deadlines. Gives extra credit for snacks.</span></span>
-      </button>
-      <button type="button" class="exhibit" data-view data-group="paintings" data-src="img/gallery/p-savanna-sunset.jpg" data-room="img/gallery/room-savanna-sunset.jpg" data-title="Giraffes Don't Do Mornings" data-note="Three giraffes, one moon, zero interest in sunrise." data-meta="No. 03 · Painting · Mia Young" aria-label="Giraffes Don't Do Mornings: open in the viewing room">
-        <span class="frame"><span class="mat"><img src="img/gallery/p-savanna-sunset.jpg" width="338" height="500" alt="" loading="lazy"></span></span>
-        <span class="placard"><small>No. 03 · Mia Young</small><b>Giraffes Don't Do Mornings</b><span>Three giraffes, one moon, zero interest in sunrise.</span></span>
-      </button>
-      <button type="button" class="exhibit" data-view data-group="paintings" data-src="img/gallery/p-abstract-brown-blue.jpg" data-room="img/gallery/room-abstract-brown-blue.jpg" data-title="Coffee, No Sugar, Extra Swirl" data-note="What my brain looks like before the first cup." data-meta="No. 04 · Painting · Mia Young" aria-label="Coffee, No Sugar, Extra Swirl: open in the viewing room">
-        <span class="frame"><span class="mat"><img src="img/gallery/p-abstract-brown-blue.jpg" width="517" height="716" alt="" loading="lazy"></span></span>
-        <span class="placard"><small>No. 04 · Mia Young</small><b>Coffee, No Sugar, Extra Swirl</b><span>What my brain looks like before the first cup.</span></span>
-      </button>
-      <button type="button" class="exhibit" data-view data-group="paintings" data-src="img/gallery/p-pink-moon-lake.jpg" data-room="img/gallery/room-pink-moon-lake.jpg" data-title="Moonlight in Bubblegum" data-note="Night shift, but make it pink." data-meta="No. 05 · Painting · Mia Young" aria-label="Moonlight in Bubblegum: open in the viewing room">
-        <span class="frame"><span class="mat"><img src="img/gallery/p-pink-moon-lake.jpg" width="435" height="660" alt="" loading="lazy"></span></span>
-        <span class="placard"><small>No. 05 · Mia Young</small><b>Moonlight in Bubblegum</b><span>Night shift, but make it pink.</span></span>
-      </button>
-      <button type="button" class="exhibit land" data-view data-group="paintings" data-src="img/gallery/p-rainbow-heart.jpg" data-room="img/gallery/room-rainbow-heart.jpg" data-title="Heart on My Canvas" data-note="Wore it on my sleeve first. Ran out of sleeve." data-meta="No. 06 · Painting · Mia Young" aria-label="Heart on My Canvas: open in the viewing room">
-        <span class="frame"><span class="mat"><img src="img/gallery/p-rainbow-heart.jpg" width="472" height="319" alt="" loading="lazy"></span></span>
-        <span class="placard"><small>No. 06 · Mia Young</small><b>Heart on My Canvas</b><span>Wore it on my sleeve first. Ran out of sleeve.</span></span>
-      </button>
-      <button type="button" class="exhibit" data-view data-group="paintings" data-src="img/gallery/p-golden-sunset-sea.jpg" data-room="img/gallery/room-golden-sunset-sea.jpg" data-title="Sunset With Extra Glitter" data-note="The sky asked for more sparkle. I said yes." data-meta="No. 07 · Painting · Mia Young" aria-label="Sunset With Extra Glitter: open in the viewing room">
-        <span class="frame"><span class="mat"><img src="img/gallery/p-golden-sunset-sea.jpg" width="327" height="470" alt="" loading="lazy"></span></span>
-        <span class="placard"><small>No. 07 · Mia Young</small><b>Sunset With Extra Glitter</b><span>The sky asked for more sparkle. I said yes.</span></span>
-      </button>
-    </div>
-  </div>
-  <div class="hall-ui reveal">
-    <button type="button" class="hall-btn" id="hallPrev" aria-label="Previous painting"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <span class="hall-count" id="hallCount" aria-live="polite">01 / 07</span>
-    <button type="button" class="hall-btn" id="hallNext" aria-label="Next painting"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-    <span class="hall-hint">Scroll, swipe or use the arrow keys</span>
+  <p class="section-intro reveal">Prefer to browse? Click any piece for a closer look, then hit "See it on a wall" to picture it at home.</p>
+  <div class="pastry paint-grid reveal">
+    <button type="button" class="dish art" data-view data-group="paintings" data-src="img/gallery/p-pink-portrait.jpg" data-room="img/gallery/room-pink-portrait.jpg" data-title="Main Character Energy" data-note="Sunglasses on, plot armor up. Fairy wings optional." data-meta="No. 01 · Painting · Mia Young" aria-label="Main Character Energy: open in the viewing room">
+      <span class="case"><img src="img/gallery/p-pink-portrait.jpg" alt="" loading="lazy"></span>
+      <span class="pedestal" aria-hidden="true"></span>
+      <span class="placard"><small>No. 01 · Mia Young</small><b>Main Character Energy</b><span>Sunglasses on, plot armor up. Fairy wings optional.</span></span>
+    </button>
+    <button type="button" class="dish art" data-view data-group="paintings" data-src="img/gallery/p-tiger-glasses.jpg" data-room="img/gallery/room-tiger-glasses.jpg" data-title="Professor Stripes" data-note="Tenured. Strict about deadlines. Gives extra credit for snacks." data-meta="No. 02 · Painting · Mia Young" aria-label="Professor Stripes: open in the viewing room">
+      <span class="case"><img src="img/gallery/p-tiger-glasses.jpg" alt="" loading="lazy"></span>
+      <span class="pedestal" aria-hidden="true"></span>
+      <span class="placard"><small>No. 02 · Mia Young</small><b>Professor Stripes</b><span>Tenured. Strict about deadlines. Gives extra credit for snacks.</span></span>
+    </button>
+    <button type="button" class="dish art" data-view data-group="paintings" data-src="img/gallery/p-savanna-sunset.jpg" data-room="img/gallery/room-savanna-sunset.jpg" data-title="Giraffes Don't Do Mornings" data-note="Three giraffes, one moon, zero interest in sunrise." data-meta="No. 03 · Painting · Mia Young" aria-label="Giraffes Don't Do Mornings: open in the viewing room">
+      <span class="case"><img src="img/gallery/p-savanna-sunset.jpg" alt="" loading="lazy"></span>
+      <span class="pedestal" aria-hidden="true"></span>
+      <span class="placard"><small>No. 03 · Mia Young</small><b>Giraffes Don't Do Mornings</b><span>Three giraffes, one moon, zero interest in sunrise.</span></span>
+    </button>
+    <button type="button" class="dish art" data-view data-group="paintings" data-src="img/gallery/p-abstract-brown-blue.jpg" data-room="img/gallery/room-abstract-brown-blue.jpg" data-title="Coffee, No Sugar, Extra Swirl" data-note="What my brain looks like before the first cup." data-meta="No. 04 · Painting · Mia Young" aria-label="Coffee, No Sugar, Extra Swirl: open in the viewing room">
+      <span class="case"><img src="img/gallery/p-abstract-brown-blue.jpg" alt="" loading="lazy"></span>
+      <span class="pedestal" aria-hidden="true"></span>
+      <span class="placard"><small>No. 04 · Mia Young</small><b>Coffee, No Sugar, Extra Swirl</b><span>What my brain looks like before the first cup.</span></span>
+    </button>
+    <button type="button" class="dish art" data-view data-group="paintings" data-src="img/gallery/p-pink-moon-lake.jpg" data-room="img/gallery/room-pink-moon-lake.jpg" data-title="Moonlight in Bubblegum" data-note="Night shift, but make it pink." data-meta="No. 05 · Painting · Mia Young" aria-label="Moonlight in Bubblegum: open in the viewing room">
+      <span class="case"><img src="img/gallery/p-pink-moon-lake.jpg" alt="" loading="lazy"></span>
+      <span class="pedestal" aria-hidden="true"></span>
+      <span class="placard"><small>No. 05 · Mia Young</small><b>Moonlight in Bubblegum</b><span>Night shift, but make it pink.</span></span>
+    </button>
+    <button type="button" class="dish art" data-view data-group="paintings" data-src="img/gallery/p-rainbow-heart.jpg" data-room="img/gallery/room-rainbow-heart.jpg" data-title="Heart on My Canvas" data-note="Wore it on my sleeve first. Ran out of sleeve." data-meta="No. 06 · Painting · Mia Young" aria-label="Heart on My Canvas: open in the viewing room">
+      <span class="case"><img src="img/gallery/p-rainbow-heart.jpg" alt="" loading="lazy"></span>
+      <span class="pedestal" aria-hidden="true"></span>
+      <span class="placard"><small>No. 06 · Mia Young</small><b>Heart on My Canvas</b><span>Wore it on my sleeve first. Ran out of sleeve.</span></span>
+    </button>
+    <button type="button" class="dish art" data-view data-group="paintings" data-src="img/gallery/p-golden-sunset-sea.jpg" data-room="img/gallery/room-golden-sunset-sea.jpg" data-title="Sunset With Extra Glitter" data-note="The sky asked for more sparkle. I said yes." data-meta="No. 07 · Painting · Mia Young" aria-label="Sunset With Extra Glitter: open in the viewing room">
+      <span class="case"><img src="img/gallery/p-golden-sunset-sea.jpg" alt="" loading="lazy"></span>
+      <span class="pedestal" aria-hidden="true"></span>
+      <span class="placard"><small>No. 07 · Mia Young</small><b>Sunset With Extra Glitter</b><span>The sky asked for more sparkle. I said yes.</span></span>
+    </button>
   </div>
 </section>
 
