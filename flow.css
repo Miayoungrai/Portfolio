@@ -238,3 +238,31 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 @media (max-width: 640px) {
   .mia-runner, .mia-coffee { display: none !important; }
 }
+
+/* ---------- Home: case studies grouped by kind of work ---------- */
+.work-jump { display: flex; flex-wrap: wrap; gap: 10px; margin: -32px 0 48px; }
+.work-jump a { display: inline-flex; align-items: center; gap: 10px; padding: 10px 18px; border: 1px solid var(--border); border-radius: 999px; font-family: 'Syne', sans-serif; font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--white); text-decoration: none; transition: border-color .2s, color .2s; }
+.work-jump a:hover { border-color: var(--accent); color: var(--accent); }
+.work-jump span { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: rgba(var(--fg), .08); font-size: .66rem; letter-spacing: 0; }
+.case-group { scroll-margin-top: 110px; }
+.case-group + .case-group { margin-top: 72px; }
+.case-group-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 20px; padding-bottom: 16px; margin-bottom: 24px; border-bottom: 1px solid var(--border); }
+.case-group-head h3 { font-family: 'Gloock', Georgia, serif; font-weight: 400; font-size: clamp(24px, 2.6vw, 34px); line-height: 1.1; }
+.case-group-head p { color: var(--muted); font-size: .95rem; }
+/* The UX group sits three across, each card the same size */
+@media (min-width: 901px) {
+  .case-group-ux .case-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .case-group-ux .case-card, .case-group-ux .case-card:first-child { grid-column: auto; aspect-ratio: 4 / 5; }
+  .case-group-ux .case-card:first-child .case-img { background-size: cover; background-position: center; mix-blend-mode: luminosity; opacity: .34; }
+  .case-group-ux .case-card:first-child:hover .case-img { opacity: .7; }
+  .case-group-ux .case-card:first-child .case-content { background: linear-gradient(to top, rgba(10,10,10,0.94) 0%, rgba(10,10,10,0.78) 42%, rgba(10,10,10,0.3) 100%); }
+  .case-group-ux .case-content { padding: 32px; }
+  .case-group-ux .case-desc { font-size: .88rem; }
+}
+@media (max-width: 900px) { .work-jump { margin: -12px 0 32px; } .case-group + .case-group { margin-top: 48px; } }
+
+/* Home: link from the short bio to the About page */
+.about-more { display: inline-flex; align-items: center; gap: 10px; margin-top: 32px; font-family: 'Syne', sans-serif; font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--white); text-decoration: none; border-bottom: 1px solid var(--accent); padding-bottom: 3px; }
+.about-more::after { content: '→'; transition: transform .2s; }
+.about-more:hover { color: var(--accent); }
+.about-more:hover::after { transform: translateX(4px); }
