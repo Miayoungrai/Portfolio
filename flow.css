@@ -344,3 +344,34 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   .contact-cta { gap: 14px !important; }
   .contact-sub { margin-top: 20px; }
 }
+
+/* ---------- Home: compact About (full story lives on about.html) ---------- */
+#about.about-mini { display: block; padding-top: 88px; padding-bottom: 96px; }
+.am-card { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "photo text stats" "photo more stats"; gap: 6px 44px; align-items: center; max-width: 1180px; margin: 0 auto; }
+.am-photo { grid-area: photo; width: 148px; height: 148px; border-radius: 50%; object-fit: cover; object-position: 50% 12%; border: 3px solid color-mix(in srgb, var(--accent) 45%, transparent); }
+.am-text { grid-area: text; align-self: end; }
+.am-text .section-label { margin-bottom: 8px; }
+.am-title { font-family: 'Gloock', Georgia, serif; font-weight: 400; font-size: clamp(28px, 3vw, 40px); line-height: 1.1; margin-bottom: 10px; }
+.am-line { max-width: 620px; color: rgba(var(--fg), .78); font-size: 1.02rem; line-height: 1.65; }
+.am-line strong { color: var(--accent); font-weight: 400; }
+.am-more { grid-area: more; justify-self: start; align-self: start; margin-top: 14px !important; }
+.am-stats { grid-area: stats; list-style: none; display: flex; flex-direction: column; gap: 14px; padding: 0 0 0 36px; margin: 0; border-left: 1px solid var(--border); }
+.am-stats li { display: flex; align-items: baseline; gap: 12px; }
+.am-stats b { font-family: 'Gloock', Georgia, serif; font-weight: 400; font-size: 2rem; line-height: 1; color: var(--accent); min-width: 58px; }
+.am-stats span { font-family: 'Syne', sans-serif; font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+@media (max-width: 900px) {
+  .am-card { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "photo text" "stats stats" "more more"; gap: 22px 28px; }
+  .am-stats { flex-direction: row; flex-wrap: wrap; gap: 14px 28px; padding: 20px 0 0; border-left: 0; border-top: 1px solid var(--border); }
+  .am-stats li { flex-direction: column; gap: 4px; }
+  .am-more { margin-top: 0 !important; }
+}
+@media (max-width: 640px) {
+  #about.about-mini { padding-top: 64px; padding-bottom: 72px; }
+  .am-card { grid-template-columns: minmax(0, 1fr); grid-template-areas: "photo" "text" "stats" "more"; }
+  .am-photo { width: 96px; height: 96px; }
+  .am-stats { justify-content: space-between; flex-wrap: nowrap; gap: 12px; }
+  .am-stats li { min-width: 0; }
+  .am-stats span { letter-spacing: .06em; line-height: 1.3; }
+  .am-stats b { font-size: 1.6rem; min-width: 0; }
+  .am-stats span { font-size: .6rem; }
+}
