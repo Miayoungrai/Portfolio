@@ -181,3 +181,166 @@ aside h2 { font-size: 2rem !important; letter-spacing: 0 !important; }
 /* ---------- Case cards: whole card is clickable ---------- */
 .case-card.is-clickable:hover .case-link { color: var(--accent); }
 .case-card.is-clickable:hover .case-link::after { transform: translateX(4px); }
+
+
+/* ---------- Polish pass: readability, rhythm, consistency ---------- */
+/* Secondary text was #555 on near black (about 2.6:1). This keeps the same quiet feel and passes WCAG AA. */
+:root { --muted: #8f8a84; }
+footer .footer-copy, footer .footer-logo { color: var(--muted); }
+
+/* Display type: a little more air so glyphs stop touching */
+.hero-title { letter-spacing: -.01em !important; line-height: 1.06 !important; }
+.section-title, .case-title, .cs-section-title { letter-spacing: 0 !important; }
+.contact-big, .cs-title, .head h1 { letter-spacing: -.01em !important; }
+
+/* Tracked capitals: calmer spacing, still the same voice */
+.hero-eyebrow, .section-label, .cs-section-label, .cs-eyebrow, .tools-label, .tools-group-title { letter-spacing: .18em !important; }
+.case-tag, .skill-group { letter-spacing: .16em !important; }
+.nav-links a, .btn-primary, .btn-outline, .case-link, .contact-link, .skill-proof, .sf-btn { letter-spacing: .1em !important; }
+.ribbon-track span { letter-spacing: .16em; }
+
+/* Small labels were 9px; bring them up to a readable size */
+.case-chips span { font-size: .64rem; }
+.plat { font-size: .62rem; }
+.skill-group { font-size: .64rem; }
+.about-cert span, .focus-item span { font-size: .86rem; }
+
+/* Hero intro: upright and a touch brighter */
+.hero-subtitle { font-style: normal !important; font-weight: 400 !important; font-size: 1.15rem !important; line-height: 1.65; color: rgba(var(--fg), .74) !important; max-width: 540px !important; }
+
+/* About: stats line up under the photo; focus tiles match the cert cards */
+@media (min-width: 641px) {
+  .about-right { align-items: center; }
+  .about-right .about-stat { width: 240px; }
+}
+.focus-strip { gap: 12px !important; max-width: 640px; }
+.focus-item { border: 1px solid var(--border); border-radius: 16px; }
+
+/* Case studies: an even last card spans the row, so the grid ends cleanly */
+@media (min-width: 901px) {
+  .case-card:last-child:nth-child(even) { grid-column: 1 / -1; aspect-ratio: 16 / 7; }
+}
+
+/* Contact: the two columns sit on one line */
+@media (min-width: 901px) { #contact { align-items: center !important; } }
+
+/* Keyboard focus everywhere */
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+.btn-primary:focus-visible, .btn-outline:focus-visible { border-radius: 999px; }
+
+/* Touch screens: no custom cursor, normal pointer behaviour */
+@media (hover: none), (pointer: coarse) {
+  .cursor, .cursor-ring { display: none !important; }
+  html, html * { cursor: auto !important; }
+}
+
+/* Phones: the running character crowds the nav icons */
+@media (max-width: 640px) {
+  .mia-runner, .mia-coffee { display: none !important; }
+}
+
+/* ---------- Home: case studies in two side-by-side, interactive columns ---------- */
+.work-tabs { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; margin: -32px 0 40px; border: 1px solid var(--border); border-radius: 999px; background: rgba(var(--fg), .02); }
+.work-tabs button { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: transparent; font-family: 'Syne', sans-serif; font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); cursor: none; transition: background .3s var(--ease), color .2s; }
+.work-tabs button:hover { color: var(--white); }
+.work-tabs button[aria-pressed="true"] { background: var(--accent); color: var(--black); }
+.work-tabs i { font-style: normal; }
+.work-tabs span { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: rgba(var(--fg), .1); font-size: .66rem; letter-spacing: 0; }
+.work-tabs button[aria-pressed="true"] span { background: rgba(0,0,0,.18); }
+
+.work-split { display: flex; gap: 22px; align-items: stretch; }
+.work-col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; transition: flex-grow .7s var(--ease), opacity .5s var(--ease), filter .5s var(--ease); }
+.work-col .case-grid { flex: 1; display: flex !important; flex-direction: column; gap: 16px !important; }
+.case-group-head { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; column-gap: 16px; padding: 18px 22px; margin-bottom: 16px; border: 1px solid var(--border); border-radius: 22px; background: rgba(var(--fg), .02); cursor: none; transition: border-color .3s, background .3s; }
+.case-group-head:hover { border-color: color-mix(in srgb, var(--accent) 50%, var(--border)); }
+.case-group-head h3 { grid-column: 1; font-family: 'Gloock', Georgia, serif; font-weight: 400; font-size: clamp(22px, 2.2vw, 30px); line-height: 1.1; }
+.case-group-head p { grid-column: 1; color: var(--muted); font-size: .9rem; margin-top: 4px; }
+.case-group-head::after { content: '+'; grid-column: 2; grid-row: 1 / span 2; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border); font-size: 1.2rem; color: var(--white); transition: transform .5s var(--ease), background .3s, color .3s; }
+.work-split[data-show="sf"] [data-col="sf"] .case-group-head::after,
+.work-split[data-show="ux"] [data-col="ux"] .case-group-head::after { transform: rotate(45deg); background: var(--accent); color: var(--black); border-color: var(--accent); }
+
+/* Cards inside the columns: one tall Salesforce card, three compact UX cards */
+.work-col .case-card, .work-col .case-card:first-child { aspect-ratio: auto !important; grid-column: auto !important; }
+[data-col="sf"] .case-card { flex: 1; min-height: 560px; }
+[data-col="sf"] .case-card .case-img { background-size: 92% auto !important; background-position: center 18% !important; background-repeat: no-repeat; }
+[data-col="sf"] .case-card .case-content { background: linear-gradient(to top, rgba(10,10,10,0.95) 0%, rgba(10,10,10,0.8) 38%, transparent 68%) !important; }
+[data-col="ux"] .case-card { flex: 1; min-height: 250px; }
+[data-col="ux"] .case-card .case-img { background-size: cover !important; background-position: center !important; mix-blend-mode: luminosity !important; opacity: .3 !important; }
+[data-col="ux"] .case-card:hover .case-img { opacity: .65 !important; }
+[data-col="ux"] .case-card .case-content { padding: 26px 28px !important; background: linear-gradient(to right, rgba(10,10,10,0.92) 0%, rgba(10,10,10,0.7) 55%, rgba(10,10,10,0.35) 100%) !important; }
+[data-col="ux"] .case-title { font-size: clamp(22px, 2.1vw, 30px) !important; margin-bottom: 8px; }
+[data-col="ux"] .case-desc { font-size: .86rem; margin-bottom: 14px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+[data-col="ux"] .case-chips { margin: -4px 0 14px; }
+.work-col .case-content > * { flex-shrink: 0; }
+
+@media (min-width: 901px) {
+  /* hover a column to widen it; pick a tab or a column header to keep one open */
+  .work-split[data-show="all"]:hover .work-col { flex-grow: .82; }
+  .work-split[data-show="all"] .work-col:hover { flex-grow: 1.25; }
+  .work-split[data-show="sf"] [data-col="sf"], .work-split[data-show="ux"] [data-col="ux"] { flex-grow: 2.1; }
+  .work-split[data-show="sf"] [data-col="ux"], .work-split[data-show="ux"] [data-col="sf"] { flex-grow: .7; opacity: .45; filter: saturate(.4); }
+  .work-split[data-show="sf"] [data-col="ux"]:hover, .work-split[data-show="ux"] [data-col="sf"]:hover { opacity: .8; }
+  .work-split[data-show="ux"] [data-col="ux"] .case-desc { -webkit-line-clamp: 3; }
+}
+@media (max-width: 900px) {
+  .work-tabs { margin: -12px 0 28px; }
+  .work-split { flex-direction: column; gap: 40px; }
+  .work-split[data-show="sf"] [data-col="ux"], .work-split[data-show="ux"] [data-col="sf"] { display: none; }
+  [data-col="sf"] .case-card, [data-col="ux"] .case-card { min-height: 0; }
+  [data-col="sf"] .case-card .case-img { background-size: contain !important; }
+  [data-col="ux"] .case-card .case-img { mix-blend-mode: normal !important; opacity: 1 !important; }
+  [data-col="ux"] .case-card .case-content, [data-col="sf"] .case-card .case-content { background: none !important; }
+}
+@media (max-width: 520px) { .work-tabs { border-radius: 22px; } .work-tabs button { padding: 0 14px; } }
+@media (hover: none), (pointer: coarse) { .work-tabs button, .case-group-head { cursor: pointer !important; } }
+
+/* Home: link from the short bio to the About page */
+.about-more { display: inline-flex; align-items: center; gap: 10px; margin-top: 32px; font-family: 'Syne', sans-serif; font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--white); text-decoration: none; border-bottom: 1px solid var(--accent); padding-bottom: 3px; }
+.about-more::after { content: '→'; transition: transform .2s; }
+.about-more:hover { color: var(--accent); }
+.about-more:hover::after { transform: translateX(4px); }
+
+/* ---------- Phones: fewer stacked pieces, more breathing room ---------- */
+@media (max-width: 640px) {
+  section { padding: 72px 22px !important; }
+  #hero { padding: 112px 22px 56px !important; }
+  .hero-eyebrow { display: none; }
+  .hero-title { margin-bottom: 24px !important; }
+  .hero-subtitle { font-size: 1.05rem !important; margin-bottom: 32px !important; }
+  .section-title { margin-bottom: 36px !important; }
+
+  /* About: lighter text block, certificates as single lines */
+  .about-intro { font-size: 1.02rem !important; line-height: 1.7 !important; margin-bottom: 20px !important; }
+  .cert-stack { margin-top: 28px; gap: 10px; }
+  .about-cert { padding: 14px 16px; }
+  .about-cert span { display: none; }
+  .about-more { margin-top: 28px; }
+
+  /* Case studies: one row of tabs, plain group headings, simpler cards */
+  .work-tabs { display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; border-radius: 999px !important; margin: -16px 0 36px !important; }
+  .work-tabs::-webkit-scrollbar { display: none; }
+  .work-tabs button { flex: none; padding: 0 12px !important; font-size: .62rem; letter-spacing: .04em !important; white-space: nowrap; }
+  .work-tabs button span, .work-tabs .tl { display: none; }
+  .work-split { gap: 56px !important; }
+  .case-group-head { padding: 0 0 14px; margin-bottom: 20px; border: 0; border-bottom: 1px solid var(--border); border-radius: 0; background: none; }
+  .case-group-head p { display: none; }
+  .case-group-head::after { width: 32px; height: 32px; }
+  .work-col .case-grid { gap: 24px !important; }
+  .case-card .plat, .case-card .case-chips { display: none !important; }
+  .case-img { height: 180px !important; }
+  .case-content { padding: 22px 22px 24px !important; }
+  .case-tag { margin-bottom: 8px; }
+  .case-desc { -webkit-line-clamp: 2 !important; margin-bottom: 18px !important; }
+
+  /* Skills teaser: more space between cards */
+  .skills-grid { gap: 18px !important; }
+  .skill-block { padding: 26px 24px !important; }
+  .skill-desc { margin-bottom: 18px; }
+  .teaser-actions { flex-direction: column; align-items: stretch; }
+  .teaser-actions a { text-align: center; }
+
+  /* Contact: one clear call to action */
+  .contact-links, .contact-cta-text { display: none !important; }
+  .contact-cta { gap: 14px !important; }
+  .contact-sub { margin-top: 20px; }
+}
