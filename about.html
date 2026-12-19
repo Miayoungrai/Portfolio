@@ -221,10 +221,10 @@
 
   /* ===== GALLERY ENTRANCE ===== */
   .g-entry { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: center; }
-  .g-arrow { display: inline-flex; align-items: center; justify-content: center; width: 168px; height: 64px; padding: 0 22px; border-radius: 999px; background: var(--accent); border: 0; color: #fff; transition: transform .3s, background .2s; }
-  .g-arrow svg { width: 100%; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; animation: nudge 1.6s ease-in-out infinite; }
-  .g-arrow:hover, .g-arrow:focus-visible { background: var(--accent2); transform: translateX(6px); }
-  .g-arrow:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  .g-arrow { display: inline-flex; align-items: center; justify-content: center; width: 150px; height: 48px; padding: 0; background: none; border: 0; color: var(--accent); transition: transform .3s, color .2s; }
+  .g-arrow svg { width: 100%; height: 24px; fill: none; stroke: currentColor; stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round; animation: nudge 1.6s ease-in-out infinite; }
+  .g-arrow:hover, .g-arrow:focus-visible { color: var(--accent2); transform: translateX(6px); }
+  .g-arrow:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; border-radius: 6px; }
   @keyframes nudge { 0%, 100% { transform: translateX(-6px); } 50% { transform: translateX(6px); } }
   @media (prefers-reduced-motion: reduce) { .g-arrow svg { animation: none; } }
   .g-door { display: flex; flex-direction: column; align-items: center; background: none; border: 0; padding: 0; color: inherit; font: inherit; justify-self: center; width: min(100%, 420px); }
@@ -337,7 +337,7 @@
   .w-hint.gone { opacity: 0; }
   body.in-gallery { overflow: hidden; }
 
-  @media (max-width: 900px) { .g-entry { grid-template-columns: minmax(0, 1fr); gap: 40px; } .g-door { width: min(100%, 340px); } .g-arrow { width: 64px; height: 120px; padding: 18px 0; } .g-arrow svg { transform: rotate(90deg); width: 100px; animation-name: nudge-down; } }
+  @media (max-width: 900px) { .g-entry { grid-template-columns: minmax(0, 1fr); gap: 40px; } .g-door { width: min(100%, 340px); } .g-arrow { width: 48px; height: 110px; } .g-arrow svg { transform: rotate(90deg); width: 100px; animation-name: nudge-down; } }
   @keyframes nudge-down { 0%, 100% { transform: rotate(90deg) translateX(-6px); } 50% { transform: rotate(90deg) translateX(6px); } }
   @media (max-width: 640px) {
     .g-sign { font-size: .9rem; letter-spacing: 2px; }
