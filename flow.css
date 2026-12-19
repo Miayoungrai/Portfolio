@@ -181,3 +181,60 @@ aside h2 { font-size: 2rem !important; letter-spacing: 0 !important; }
 /* ---------- Case cards: whole card is clickable ---------- */
 .case-card.is-clickable:hover .case-link { color: var(--accent); }
 .case-card.is-clickable:hover .case-link::after { transform: translateX(4px); }
+
+
+/* ---------- Polish pass: readability, rhythm, consistency ---------- */
+/* Secondary text was #555 on near black (about 2.6:1). This keeps the same quiet feel and passes WCAG AA. */
+:root { --muted: #8f8a84; }
+footer .footer-copy, footer .footer-logo { color: var(--muted); }
+
+/* Display type: a little more air so glyphs stop touching */
+.hero-title { letter-spacing: -.01em !important; line-height: 1.06 !important; }
+.section-title, .case-title, .cs-section-title { letter-spacing: 0 !important; }
+.contact-big, .cs-title, .head h1 { letter-spacing: -.01em !important; }
+
+/* Tracked capitals: calmer spacing, still the same voice */
+.hero-eyebrow, .section-label, .cs-section-label, .cs-eyebrow, .tools-label, .tools-group-title { letter-spacing: .18em !important; }
+.case-tag, .skill-group { letter-spacing: .16em !important; }
+.nav-links a, .btn-primary, .btn-outline, .case-link, .contact-link, .skill-proof, .sf-btn { letter-spacing: .1em !important; }
+.ribbon-track span { letter-spacing: .16em; }
+
+/* Small labels were 9px; bring them up to a readable size */
+.case-chips span { font-size: .64rem; }
+.plat { font-size: .62rem; }
+.skill-group { font-size: .64rem; }
+.about-cert span, .focus-item span { font-size: .86rem; }
+
+/* Hero intro: upright and a touch brighter */
+.hero-subtitle { font-style: normal !important; font-weight: 400 !important; font-size: 1.15rem !important; line-height: 1.65; color: rgba(var(--fg), .74) !important; max-width: 540px !important; }
+
+/* About: stats line up under the photo; focus tiles match the cert cards */
+@media (min-width: 641px) {
+  .about-right { align-items: center; }
+  .about-right .about-stat { width: 240px; }
+}
+.focus-strip { gap: 12px !important; max-width: 640px; }
+.focus-item { border: 1px solid var(--border); border-radius: 16px; }
+
+/* Case studies: an even last card spans the row, so the grid ends cleanly */
+@media (min-width: 901px) {
+  .case-card:last-child:nth-child(even) { grid-column: 1 / -1; aspect-ratio: 16 / 7; }
+}
+
+/* Contact: the two columns sit on one line */
+@media (min-width: 901px) { #contact { align-items: center !important; } }
+
+/* Keyboard focus everywhere */
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+.btn-primary:focus-visible, .btn-outline:focus-visible { border-radius: 999px; }
+
+/* Touch screens: no custom cursor, normal pointer behaviour */
+@media (hover: none), (pointer: coarse) {
+  .cursor, .cursor-ring { display: none !important; }
+  html, html * { cursor: auto !important; }
+}
+
+/* Phones: the running character crowds the nav icons */
+@media (max-width: 640px) {
+  .mia-runner, .mia-coffee { display: none !important; }
+}
