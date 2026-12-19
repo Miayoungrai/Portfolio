@@ -47,7 +47,7 @@
     var path = location.pathname.split('/').pop();
     var home = (path === '' || path === 'index.html');
     var base = home ? '' : 'index.html';
-    var items = [['Home', home ? '#hero' : 'index.html'], ['About', base + '#about'], ['Work', base + '#case-studies'], ['Skills', 'skills.html'], ['Contact', base + '#contact']];
+    var items = [['Home', home ? '#hero' : 'index.html'], ['About', 'about.html'], ['Work', base + '#case-studies'], ['Skills', 'skills.html'], ['Contact', base + '#contact']];
     var burger = document.createElement('button');
     burger.type = 'button'; burger.className = 'nav-menu';
     burger.setAttribute('aria-label', 'Open menu'); burger.setAttribute('aria-expanded', 'false'); burger.setAttribute('aria-controls', 'navPanel');
@@ -55,7 +55,7 @@
     var panel = document.createElement('div');
     panel.className = 'nav-panel'; panel.id = 'navPanel';
     panel.innerHTML = items.map(function (it) {
-      var cur = (it[1] === 'skills.html' && path === 'skills.html') ? ' aria-current="page"' : '';
+      var cur = (it[1] === path) ? ' aria-current="page"' : '';
       return '<a href="' + it[1] + '"' + cur + '>' + it[0] + '</a>';
     }).join('');
     function setOpen(o) {

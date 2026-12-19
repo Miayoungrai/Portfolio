@@ -665,7 +665,7 @@
 <nav>
   <a href="#hero" class="nav-logo">MIA<span>.</span></a>
   <ul class="nav-links">
-    <li><a href="#about">About</a></li>
+    <li><a href="about.html">About</a></li>
     <li><a href="#case-studies">Work</a></li>
     <li><a href="skills.html">Skills</a></li>
     <li><a href="#contact">Contact</a></li>
@@ -722,6 +722,7 @@
       <div class="focus-item"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.3 8-8 9-4.7-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><b>Security</b><span>Roles, access, and data protection</span></div>
       <div class="focus-item"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4z"/><path d="M18 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg><b>AI</b><span>Prompts, guardrails, and trust</span></div>
     </div>
+    <a href="about.html" class="about-more">More about me</a>
   </div>
   <div class="about-right reveal">
     <div class="headshot-wrap">
@@ -748,7 +749,17 @@
 <section id="case-studies">
   <div class="section-label reveal">Selected Work</div>
   <h2 class="section-title reveal">Case Studies</h2>
-  <div class="case-grid">
+  <div class="work-jump reveal" aria-label="Jump to a group">
+    <a href="#work-salesforce">Salesforce &amp; AI <span>1</span></a>
+    <a href="#work-ux">UX &amp; Product Design <span>3</span></a>
+  </div>
+
+  <div class="case-group" id="work-salesforce">
+    <div class="case-group-head reveal">
+      <h3>Salesforce &amp; AI</h3>
+      <p>Enterprise work inside Salesforce: AI assistants, security, Flow and UAT.</p>
+    </div>
+    <div class="case-grid">
 
     <div class="case-card reveal">
       <span class="plat sf"><svg viewBox="0 0 24 24"><path d="M7 18a4 4 0 010-8 5 5 0 019.6-1A4.5 4.5 0 0117 18H7z"/></svg>Salesforce</span>
@@ -765,6 +776,16 @@
         <a href="ai-copilot-case-study.html" class="case-link">View Case Study</a>
       </div>
     </div>
+
+    </div>
+  </div>
+
+  <div class="case-group case-group-ux" id="work-ux">
+    <div class="case-group-head reveal">
+      <h3>UX &amp; Product Design</h3>
+      <p>Research led redesigns for mobile apps and ecommerce.</p>
+    </div>
+    <div class="case-grid">
 
     <div class="case-card reveal">
       <span class="plat "><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg>Mobile app</span>
@@ -814,6 +835,7 @@
       </div>
     </div>
 
+    </div>
   </div>
 </section>
 
