@@ -47,7 +47,7 @@
     var path = location.pathname.split('/').pop();
     var home = (path === '' || path === 'index.html');
     var base = home ? '' : 'index.html';
-    var items = [['Home', home ? '#hero' : 'index.html'], ['About', 'about.html'], ['Work', base + '#case-studies'], ['Skills', 'skills.html'], ['Contact', base + '#contact']];
+    var items = [['Home', home ? '#hero' : 'index.html'], ['About', 'about.html'], ['Projects', base + '#case-studies'], ['Skills', 'skills.html'], ['Contact', base + '#contact']];
     var burger = document.createElement('button');
     burger.type = 'button'; burger.className = 'nav-menu';
     burger.setAttribute('aria-label', 'Open menu'); burger.setAttribute('aria-expanded', 'false'); burger.setAttribute('aria-controls', 'navPanel');
