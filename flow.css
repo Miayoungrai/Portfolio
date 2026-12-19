@@ -244,6 +244,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .work-tabs button { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: transparent; font-family: 'Syne', sans-serif; font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); cursor: none; transition: background .3s var(--ease), color .2s; }
 .work-tabs button:hover { color: var(--white); }
 .work-tabs button[aria-pressed="true"] { background: var(--accent); color: var(--black); }
+.work-tabs i { font-style: normal; }
 .work-tabs span { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: rgba(var(--fg), .1); font-size: .66rem; letter-spacing: 0; }
 .work-tabs button[aria-pressed="true"] span { background: rgba(0,0,0,.18); }
 
@@ -298,3 +299,48 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .about-more::after { content: '→'; transition: transform .2s; }
 .about-more:hover { color: var(--accent); }
 .about-more:hover::after { transform: translateX(4px); }
+
+/* ---------- Phones: fewer stacked pieces, more breathing room ---------- */
+@media (max-width: 640px) {
+  section { padding: 72px 22px !important; }
+  #hero { padding: 112px 22px 56px !important; }
+  .hero-eyebrow { display: none; }
+  .hero-title { margin-bottom: 24px !important; }
+  .hero-subtitle { font-size: 1.05rem !important; margin-bottom: 32px !important; }
+  .section-title { margin-bottom: 36px !important; }
+
+  /* About: lighter text block, certificates as single lines */
+  .about-intro { font-size: 1.02rem !important; line-height: 1.7 !important; margin-bottom: 20px !important; }
+  .cert-stack { margin-top: 28px; gap: 10px; }
+  .about-cert { padding: 14px 16px; }
+  .about-cert span { display: none; }
+  .about-more { margin-top: 28px; }
+
+  /* Case studies: one row of tabs, plain group headings, simpler cards */
+  .work-tabs { display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; border-radius: 999px !important; margin: -16px 0 36px !important; }
+  .work-tabs::-webkit-scrollbar { display: none; }
+  .work-tabs button { flex: none; padding: 0 12px !important; font-size: .62rem; letter-spacing: .04em !important; white-space: nowrap; }
+  .work-tabs button span, .work-tabs .tl { display: none; }
+  .work-split { gap: 56px !important; }
+  .case-group-head { padding: 0 0 14px; margin-bottom: 20px; border: 0; border-bottom: 1px solid var(--border); border-radius: 0; background: none; }
+  .case-group-head p { display: none; }
+  .case-group-head::after { width: 32px; height: 32px; }
+  .work-col .case-grid { gap: 24px !important; }
+  .case-card .plat, .case-card .case-chips { display: none !important; }
+  .case-img { height: 180px !important; }
+  .case-content { padding: 22px 22px 24px !important; }
+  .case-tag { margin-bottom: 8px; }
+  .case-desc { -webkit-line-clamp: 2 !important; margin-bottom: 18px !important; }
+
+  /* Skills teaser: more space between cards */
+  .skills-grid { gap: 18px !important; }
+  .skill-block { padding: 26px 24px !important; }
+  .skill-desc { margin-bottom: 18px; }
+  .teaser-actions { flex-direction: column; align-items: stretch; }
+  .teaser-actions a { text-align: center; }
+
+  /* Contact: one clear call to action */
+  .contact-links, .contact-cta-text { display: none !important; }
+  .contact-cta { gap: 14px !important; }
+  .contact-sub { margin-top: 20px; }
+}
