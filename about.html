@@ -236,6 +236,11 @@
   .w-scene { position: absolute; inset: 0; overflow: hidden; }
   .w-room { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; transition: transform 1s cubic-bezier(.2,.7,.2,1); }
   .walkin.entering .w-room { transition-duration: 1.6s; }
+  .walkin.dragging .w-room { transition: none; }
+  .walkin, .walkin * { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  .walkin img { -webkit-user-drag: none; pointer-events: none; }
+  .w-wall, .w-floor, .w-ceil { -webkit-backface-visibility: hidden; }
+  .walkin { overscroll-behavior: none; }
   .w-wall, .w-floor, .w-ceil { position: absolute; left: 0; top: 0; backface-visibility: hidden; }
   .w-wall { width: var(--W); height: var(--H); margin: calc(var(--H) / -2) 0 0 calc(var(--W) / -2); background: radial-gradient(ellipse 70% 60% at 50% 30%, var(--wl), var(--wl2)); container-type: size; }
   .w-wall::after { content: ''; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 60px 0 80px -40px rgba(0,0,0,.35), inset -60px 0 80px -40px rgba(0,0,0,.35), inset 0 40px 60px -40px rgba(0,0,0,.3); }
@@ -732,11 +737,15 @@
     var map = Array.prototype.slice.call(document.querySelectorAll('#wMap [data-go]'));
     var viewer = document.getElementById('viewer');
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var W = 0, H = 0, P = 0, turn = 0, back = 0, yaw = 0, pitch = 0, opener = null, hidden = [];
+    var W = 0, H = 0, P = 0, D = 0, turn = 0, back = 0, yaw = 0, pitch = 0, opener = null, hidden = [];
     function size() {
       W = scene.clientWidth; H = scene.clientHeight;
       var portrait = W < H;
-      P = Math.round(W * (portrait ? 0.43 : 0.40));
+      // The camera stands just outside the near wall (which is culled because it faces away),
+      // so no surface ever crosses the camera plane while the room turns. Crossing that plane
+      // is what made the room flicker and tear in some browsers.
+      D = W * 0.76;
+      P = Math.round((D + W / 2) * (portrait ? 0.86 : 0.8));
       scene.style.perspective = P + 'px';
       room.style.setProperty('--W', W + 'px'); room.style.setProperty('--H', H + 'px');
       walls.forEach(function (el, i) { el.style.transform = 'rotateY(' + (-90 * i) + 'deg) translateZ(' + (-W / 2) + 'px)'; });
@@ -744,7 +753,7 @@
       room.querySelector('.w-ceil').style.transform = 'translateY(' + (-H / 2) + 'px) rotateX(-90deg)';
       apply();
     }
-    function apply() { room.style.transform = 'translateZ(' + (P - back) + 'px) rotateX(' + pitch + 'deg) rotateY(' + (turn * 90 + yaw) + 'deg)'; }
+    function apply() { room.style.transform = 'translateZ(' + Math.round(P - D - back) + 'px) rotateX(' + pitch.toFixed(2) + 'deg) rotateY(' + (turn * 90 + yaw).toFixed(2) + 'deg)'; }
     function idx() { return ((turn % 4) + 4) % 4; }
     function update() {
       var i = idx();
@@ -752,7 +761,8 @@
       map.forEach(function (b, j) { b.setAttribute('aria-current', j === i ? 'true' : 'false'); });
       walls.forEach(function (el, j) { if (j === i) el.removeAttribute('inert'); else el.setAttribute('inert', ''); });
     }
-    function go(n) { turn += n; yaw = 0; apply(); update(); hint.classList.add('gone'); }
+    var busyT = 0;
+    function go(n) { turn += n; yaw = 0; pitch = 0; busy = true; clearTimeout(busyT); busyT = setTimeout(function () { busy = false; }, 1100); apply(); update(); hint.classList.add('gone'); }
     function goTo(i) { var d = ((i - idx()) % 4 + 4) % 4; if (d === 3) d = -1; go(d); }
     function enter(e) {
       if (e) e.preventDefault();
@@ -761,7 +771,7 @@
       hidden = Array.prototype.slice.call(document.body.children).filter(function (el) { return el !== w && el !== viewer && !el.classList.contains('cursor') && !el.classList.contains('cursor-ring') && el.tagName !== 'SCRIPT' && !el.hasAttribute('inert'); });
       hidden.forEach(function (el) { el.setAttribute('inert', ''); });
       turn = 0; yaw = 0; pitch = 0; back = reduce ? 0 : 0; size();
-      back = reduce ? 0 : W * 0.42; w.classList.add('entering'); room.style.transition = 'none'; apply(); update();
+      back = reduce ? 0 : W * 0.9; w.classList.add('entering'); room.style.transition = 'none'; apply(); update();
       doors.classList.remove('open'); doors.hidden = reduce; hint.classList.remove('gone');
       room.getBoundingClientRect();
       room.style.transition = '';
@@ -790,21 +800,43 @@
       else if (e.key === 'Escape') { e.preventDefault(); leave(); }
     });
     // Look around with the mouse, turn by dragging or swiping
-    var sx = null, sy = 0, dragged = false;
-    scene.addEventListener('pointerdown', function (e) { sx = e.clientX; sy = e.clientY; dragged = false; });
+    var sx = null, dragged = false, raf = 0, busy = false;
+    function frame() { raf = 0; apply(); }
+    function soon() { if (!raf) raf = requestAnimationFrame(frame); }
+    room.addEventListener('transitionend', function () { busy = false; });
+    scene.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    scene.addEventListener('pointerdown', function (e) {
+      if (e.button !== 0) return;
+      sx = e.clientX; dragged = false;
+    });
     scene.addEventListener('pointermove', function (e) {
       if (sx !== null) {
         var dx = e.clientX - sx;
-        if (Math.abs(dx) > 12) { dragged = true; yaw = Math.max(-35, Math.min(35, dx / W * 70)); apply(); }
-      } else if (e.pointerType === 'mouse' && !reduce) {
-        yaw = (e.clientX / W - .5) * 8; pitch = -(e.clientY / H - .5) * 5; apply();
+        if (!dragged && Math.abs(dx) > 10) {
+          dragged = true; w.classList.add('dragging');
+          try { scene.setPointerCapture(e.pointerId); } catch (err) {}
+        }
+        if (dragged) { yaw = Math.max(-40, Math.min(40, dx / W * 80)); pitch = 0; soon(); }
+      } else if (e.pointerType === 'mouse' && !reduce && !busy) {
+        // gentle look-around, only while the room is not mid-turn
+        yaw = (e.clientX / W - .5) * 6; pitch = -(e.clientY / H - .5) * 3; soon();
       }
     });
     function end(e) {
       if (sx === null) return;
       var dx = e.clientX - sx; sx = null;
+      w.classList.remove('dragging');
       if (dragged && Math.abs(dx) > 50) go(dx < 0 ? 1 : -1); else if (dragged) { yaw = 0; apply(); }
     }
+    // Two-finger sideways swipe on a trackpad (or shift + wheel) turns the room
+    var acc = 0, wheelT = 0;
+    w.addEventListener('wheel', function (e) {
+      var dx = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : (e.shiftKey ? e.deltaY : 0);
+      if (!dx) return;
+      e.preventDefault();
+      acc += dx; clearTimeout(wheelT); wheelT = setTimeout(function () { acc = 0; }, 250);
+      if (!busy && Math.abs(acc) > 60) { go(acc > 0 ? 1 : -1); acc = 0; }
+    }, { passive: false });
     scene.addEventListener('pointerup', end); scene.addEventListener('pointercancel', end);
     scene.addEventListener('click', function (e) { if (dragged) { e.stopPropagation(); e.preventDefault(); dragged = false; } }, true);
   })();
