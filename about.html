@@ -60,20 +60,21 @@
   .ab-jump { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 40px; }
 
   /* SHEETS (match the home page) */
-  #paintings, #edible-art, #on-screen, #say-hi { position: relative; isolation: isolate; overflow: clip; border-radius: 44px 44px 0 0; margin-top: -44px; }
+  #gallery, #paintings, #edible-art, #on-screen, #say-hi { position: relative; isolation: isolate; overflow: clip; border-radius: 44px 44px 0 0; margin-top: -44px; }
+  #gallery { background: var(--black); }
   #paintings { background: var(--mid); }
   #edible-art { background: var(--black); }
   #on-screen { background: var(--mid); }
   #say-hi { background: var(--black); }
 
   /* ===== VIRTUAL GALLERY ===== */
-  #paintings, #edible-art, #on-screen, #say-hi {
+  #gallery, #paintings, #edible-art, #on-screen, #say-hi {
     --wall: #ebe4d8; --wall2: #e0d6c6; --floor1: #bfa384; --floor2: #8f7257;
     --wood: #2f2218; --wood-hi: #5a4431; --mat: #fbf8f3;
     --spot: rgba(255, 238, 200, .95); --plaque: #fffdf9; --ink: #2a2420;
     --ped1: #ffffff; --ped2: #ddd5c8; --glass: rgba(255,255,255,.35);
   }
-  html[data-theme="dark"] #paintings, html[data-theme="dark"] #edible-art,
+  html[data-theme="dark"] #gallery, html[data-theme="dark"] #paintings, html[data-theme="dark"] #edible-art,
   html[data-theme="dark"] #on-screen, html[data-theme="dark"] #say-hi {
     --wall: #24201c; --wall2: #181513; --floor1: #3b3029; --floor2: #1d1815;
     --wood: #0e0b09; --wood-hi: #3a2c21; --mat: #f1ece4;
@@ -153,6 +154,8 @@
   .viewer .v-nav, .viewer .v-close { color: #f5f2ee; border-color: rgba(245,242,238,.3); }
   .viewer .v-nav:hover, .viewer .v-close:hover, .viewer .v-nav:focus-visible, .viewer .v-close:focus-visible { border-color: #ff4d1c; color: #ff4d1c; }
   .v-stage { position: relative; display: grid; place-items: center; padding: 0 96px; min-height: 0; }
+  .v-stage video { max-width: 100%; max-height: calc(100vh - 230px); max-height: calc(100dvh - 230px); border-radius: 6px; background: #000; box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+  .v-stage video[hidden], .v-stage img[hidden] { display: none; }
   .v-stage img { max-width: 100%; max-height: calc(100vh - 230px); max-height: calc(100dvh - 230px); width: auto; height: auto; object-fit: contain; border-radius: 6px; box-shadow: 0 30px 80px rgba(0,0,0,.6); }
   .v-nav { position: absolute; top: 50%; transform: translateY(-50%); }
   .v-prev { left: 26px; } .v-next { right: 26px; }
@@ -196,6 +199,127 @@
   }
   @media (prefers-reduced-motion: reduce) { .exhibit .frame, .dish .case img, .shop-item, .viewer { transition: none; } }
 
+  /* ===== GALLERY ENTRANCE ===== */
+  .g-entry { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: center; }
+  .g-copy .btn-primary { border: 0; font: inherit; font-family: 'Syne', sans-serif; font-weight: 700; font-size: .85rem; letter-spacing: 2px; text-transform: uppercase; }
+  .g-door { display: flex; flex-direction: column; align-items: center; background: none; border: 0; padding: 0; color: inherit; font: inherit; justify-self: center; width: min(100%, 420px); }
+  .g-sign { font-family: 'Gloock', Georgia, serif; font-size: 1.15rem; letter-spacing: 3px; text-transform: uppercase; padding: 10px 22px; border: 1px solid rgba(var(--fg), .2); margin-bottom: 18px; background: var(--mid); }
+  .g-frame { position: relative; display: block; width: 100%; aspect-ratio: 3 / 4; padding: 14px 14px 0; background: linear-gradient(145deg, var(--wood-hi), var(--wood)); border-radius: 160px 160px 0 0; perspective: 1200px; box-shadow: 0 40px 60px -30px rgba(0,0,0,.55); }
+  .g-glow { position: absolute; inset: 14px 14px 0; border-radius: 146px 146px 0 0; background: radial-gradient(ellipse 60% 50% at 50% 40%, #fff3d6, #e8c98f 55%, #b98a4a); overflow: hidden; }
+  html[data-theme="dark"] .g-glow { background: radial-gradient(ellipse 60% 50% at 50% 40%, #ffe7b5, #c99a55 55%, #6d4a22); }
+  .g-leaf { position: absolute; top: 14px; bottom: 0; width: calc(50% - 14px); background: linear-gradient(160deg, #6b4c33, #3b291b); transition: transform .9s cubic-bezier(.22,1,.36,1); box-shadow: inset 0 0 0 1px rgba(0,0,0,.25); }
+  .g-leaf.l { left: 14px; border-radius: 146px 0 0 0; transform-origin: left center; }
+  .g-leaf.r { right: 14px; border-radius: 0 146px 0 0; transform-origin: right center; }
+  .g-leaf::before { content: ''; position: absolute; inset: 18% 16% 42%; border-radius: inherit; background: linear-gradient(160deg, rgba(255,240,210,.55), rgba(255,240,210,.12)); box-shadow: inset 0 0 0 3px rgba(0,0,0,.25); }
+  .g-leaf::after { content: ''; position: absolute; left: 16%; right: 16%; top: 64%; bottom: 10%; box-shadow: inset 0 0 0 3px rgba(0,0,0,.22); }
+  .g-leaf i { position: absolute; top: 56%; width: 8px; height: 46px; border-radius: 4px; background: linear-gradient(90deg, #f4d27a, #b8892e); }
+  .g-leaf.l i { right: 12px; } .g-leaf.r i { left: 12px; }
+  .g-door:hover .g-leaf.l, .g-door:focus-visible .g-leaf.l { transform: rotateY(-28deg); }
+  .g-door:hover .g-leaf.r, .g-door:focus-visible .g-leaf.r { transform: rotateY(28deg); }
+  .g-door:focus-visible { outline: none; } .g-door:focus-visible .g-frame { outline: 2px solid var(--accent); outline-offset: 6px; }
+  .g-mat { display: block; width: 76%; padding: 8px 0; text-align: center; font-family: 'Syne', sans-serif; font-weight: 700; font-size: .66rem; letter-spacing: 4px; text-transform: uppercase; color: #f5f2ee; background: #7a2a14; border-radius: 0 0 8px 8px; }
+
+  /* ===== WALK-IN ROOM ===== */
+  .walkin {
+    --wl: #efe8dc; --wl2: #d9cdb9; --base: #3a2a1e; --fl1: #b8916a; --fl2: #7d5c3f; --cl: #f7f3ec;
+    --wood: #2f2218; --wood-hi: #5a4431; --mat: #fbf8f3; --spot: rgba(255, 236, 190, .9); --ink: #2a2420; --tag: #fffdf9;
+    position: fixed; inset: 0; z-index: 8000; background: #0c0a09; color: #f5f2ee; overflow: hidden; touch-action: pan-y;
+  }
+  html[data-theme="dark"] .walkin { --wl: #3d3630; --wl2: #211c18; --base: #0d0a08; --fl1: #3a2c21; --fl2: #1a130e; --cl: #1c1815; --spot: rgba(255, 220, 150, .3); --ink: #f5f2ee; --tag: #2c2824; }
+  .walkin[hidden] { display: none; }
+  .w-scene { position: absolute; inset: 0; overflow: hidden; }
+  .w-room { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; transition: transform 1s cubic-bezier(.2,.7,.2,1); }
+  .walkin.entering .w-room { transition-duration: 1.6s; }
+  .w-wall, .w-floor, .w-ceil { position: absolute; left: 0; top: 0; backface-visibility: hidden; }
+  .w-wall { width: var(--W); height: var(--H); margin: calc(var(--H) / -2) 0 0 calc(var(--W) / -2); background: radial-gradient(ellipse 70% 60% at 50% 30%, var(--wl), var(--wl2)); container-type: size; }
+  .w-wall::after { content: ''; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 60px 0 80px -40px rgba(0,0,0,.35), inset -60px 0 80px -40px rgba(0,0,0,.35), inset 0 40px 60px -40px rgba(0,0,0,.3); }
+  .w-base { position: absolute; left: 0; right: 0; bottom: 0; height: 3.2cqh; background: linear-gradient(180deg, var(--wood-hi), var(--base)); }
+  .w-in { position: absolute; inset: 0 0 3.2cqh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4cqh; padding: 4cqh 5cqw; }
+  .w-sign { color: var(--ink); text-align: center; font-family: 'Gloock', Georgia, serif; font-size: clamp(14px, 4.4cqh, 44px); line-height: 1.05; }
+  .w-sign small { display: block; font-family: 'Syne', sans-serif; font-weight: 700; font-size: clamp(8px, 1.3cqh, 12px); letter-spacing: 3px; text-transform: uppercase; color: #c2410c; margin-bottom: .5em; }
+  .w-floor { width: var(--W); height: var(--W); margin: calc(var(--W) / -2) 0 0 calc(var(--W) / -2); background: radial-gradient(circle at 50% 50%, rgba(255,240,210,.18), transparent 60%), repeating-linear-gradient(90deg, rgba(0,0,0,.18) 0 2px, transparent 2px 9%), linear-gradient(180deg, var(--fl1), var(--fl2)); }
+  .w-ceil { width: var(--W); height: var(--W); margin: calc(var(--W) / -2) 0 0 calc(var(--W) / -2); background: radial-gradient(circle at 50% 50%, rgba(255,250,235,.9) 0 3%, transparent 3.5%), repeating-linear-gradient(0deg, transparent 0 24%, rgba(0,0,0,.08) 24% 25%), var(--cl); }
+  .w-row { display: flex; align-items: flex-end; justify-content: center; gap: 4cqw; }
+  .w-art, .w-cake, .w-tv, .w-shop { position: relative; background: none; border: 0; padding: 0; color: inherit; font: inherit; display: flex; flex-direction: column; align-items: center; }
+  .w-art::before { content: ''; position: absolute; left: 50%; bottom: 30%; width: 230%; height: 150%; transform: translateX(-50%); background: radial-gradient(ellipse 34% 50% at 50% 0%, var(--spot), transparent 70%); pointer-events: none; z-index: -1; }
+  .w-frame { display: block; padding: 1.1cqh; background: linear-gradient(145deg, var(--wood-hi), var(--wood)); box-shadow: 0 2.4cqh 3cqh -1.6cqh rgba(0,0,0,.6); transition: transform .4s; }
+  .w-frame img { height: var(--ih); width: auto; max-width: none; border: 1.6cqh solid var(--mat); box-shadow: inset 0 0 0 1px rgba(0,0,0,.1); }
+  .w-a { --ih: min(50cqh, 24cqw); } .w-a .land { --ih: min(38cqh, 17cqw); }
+  .w-b { --ih: min(42cqh, 17cqw); } .w-b .land { --ih: min(32cqh, 13cqw); }
+  .w-tag { margin-top: 2cqh; padding: .5em .9em; background: var(--tag); color: var(--ink); font-family: 'Gloock', Georgia, serif; font-size: clamp(9px, 1.7cqh, 15px); line-height: 1.2; border-radius: 3px; box-shadow: 0 2px 6px rgba(0,0,0,.18); max-width: 22cqw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .w-art:hover .w-frame, .w-art:focus-visible .w-frame { transform: translateY(-.8cqh) scale(1.03); }
+  .w-cakes { display: grid; grid-template-columns: repeat(5, 13cqw); gap: 5cqh 2.4cqw; }
+  .w-cake img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 1cqh 1cqh 2px 2px; box-shadow: 0 0 0 1px rgba(255,255,255,.3), 0 1.6cqh 2cqh -1cqh rgba(0,0,0,.5); transition: transform .4s; }
+  .w-stand { display: block; width: 86%; height: 2.6cqh; background: linear-gradient(180deg, #fff, #cfc6b8); box-shadow: 0 1cqh 1cqh -.6cqh rgba(0,0,0,.4); }
+  html[data-theme="dark"] .w-stand { background: linear-gradient(180deg, #4a443d, #221e1a); }
+  .w-cake:hover img, .w-cake:focus-visible img { transform: translateY(-.8cqh) scale(1.05); }
+  .w-screen-row { display: flex; align-items: flex-end; justify-content: center; gap: 3.4cqw; }
+  .w-tv img { height: min(38cqh, 24cqw); width: auto; max-width: none; border: 1.2cqh solid #111; border-radius: 1cqh; box-shadow: 0 2cqh 3cqh -1.6cqh rgba(0,0,0,.6); }
+  .w-tv.tall img { height: min(46cqh, 15cqw); }
+  .w-shop img { height: min(40cqh, 14cqw); width: auto; max-width: none; transform: rotate(-3deg); box-shadow: 0 2cqh 3cqh -1.6cqh rgba(0,0,0,.5); transition: transform .4s; }
+  .w-shop:hover img, .w-shop:focus-visible img { transform: rotate(0); }
+  .w-play { position: absolute; left: 50%; top: 40%; width: 7cqh; height: 7cqh; margin: -3.5cqh 0 0 -3.5cqh; border-radius: 50%; background: #ff4d1c; box-shadow: 0 6px 20px rgba(0,0,0,.4); }
+  .w-play::after { content: ''; position: absolute; left: 40%; top: 30%; border-style: solid; border-width: 1.4cqh 0 1.4cqh 2.2cqh; border-color: transparent transparent transparent #fff; }
+  .w-art:focus-visible, .w-cake:focus-visible, .w-tv:focus-visible, .w-shop:focus-visible { outline: 2px solid #ff4d1c; outline-offset: 6px; }
+  /* Tall phone walls: stack things */
+  @container (max-aspect-ratio: 4/5) {
+    .w-row { flex-wrap: wrap; gap: 4cqh 6cqw; }
+    .w-in { gap: 2.4cqh; padding: 9cqh 4cqw 4cqh; }
+    .w-a { --ih: 19cqh; } .w-a .land { --ih: 12cqh; }
+    .w-b { --ih: 16cqh; } .w-b .land { --ih: 10.5cqh; }
+    .w-tag { white-space: normal; text-align: center; margin-top: 1.4cqh; }
+    .w-tag { max-width: 40cqw; font-size: clamp(9px, 3.4cqw, 14px); }
+    .w-cakes { display: flex; flex-wrap: wrap; justify-content: center; gap: 2.6cqh 4cqw; }
+    .w-cake { width: 24cqw; }
+    .w-stand { height: 1.4cqh; }
+    .w-screen-row { flex-wrap: wrap; gap: 3cqh 6cqw; }
+    .w-tv img { height: auto; width: 76cqw; }
+    .w-tv.tall img { width: auto; height: 26cqh; }
+    .w-shop img { height: 26cqh; }
+    .w-play { width: 12cqw; height: 12cqw; margin: -6cqw 0 0 -6cqw; }
+  }
+
+  /* Doors you walk through */
+  .w-doors { position: absolute; inset: 0; z-index: 3; perspective: 1400px; pointer-events: none; display: flex; }
+  .w-door { flex: 1; position: relative; background: linear-gradient(160deg, #6b4c33, #2e2015); transition: transform 1.3s cubic-bezier(.6,.05,.25,1) .15s, opacity .5s 1s; box-shadow: inset 0 0 0 2px rgba(0,0,0,.3); }
+  .w-door::before { content: ''; position: absolute; inset: 12% 18% 46%; background: linear-gradient(160deg, rgba(255,240,210,.5), rgba(255,240,210,.1)); box-shadow: inset 0 0 0 4px rgba(0,0,0,.25); }
+  .w-door i { position: absolute; top: 55%; width: 10px; height: 70px; border-radius: 5px; background: linear-gradient(90deg, #f4d27a, #b8892e); }
+  .w-door.l { transform-origin: left center; } .w-door.l i { right: 20px; }
+  .w-door.r { transform-origin: right center; } .w-door.r i { left: 20px; }
+  .w-doors.open .w-door.l { transform: rotateY(-100deg); opacity: 0; }
+  .w-doors.open .w-door.r { transform: rotateY(100deg); opacity: 0; }
+
+  /* HUD */
+  .w-hud { position: absolute; left: 0; right: 0; z-index: 2; display: flex; align-items: center; padding: 18px 24px; pointer-events: none; }
+  .w-hud > * { pointer-events: auto; }
+  .w-top { top: 0; justify-content: space-between; background: linear-gradient(180deg, rgba(0,0,0,.55), transparent); }
+  .w-bottom { bottom: 0; justify-content: center; gap: 16px; padding-bottom: max(22px, env(safe-area-inset-bottom)); background: linear-gradient(0deg, rgba(0,0,0,.6), transparent); }
+  .w-where small { display: block; font-family: 'Syne', sans-serif; font-size: .6rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #ff4d1c; }
+  .w-where b { font-family: 'Gloock', Georgia, serif; font-weight: 400; font-size: 1.5rem; }
+  .w-exit { display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px 10px 20px; border-radius: 999px; background: rgba(0,0,0,.45); border: 1px solid rgba(245,242,238,.3); color: #f5f2ee; font-family: 'Syne', sans-serif; font-weight: 700; font-size: .68rem; letter-spacing: 2px; text-transform: uppercase; }
+  .w-exit svg, .w-turn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .w-exit:hover, .w-exit:focus-visible, .w-turn:hover, .w-turn:focus-visible { border-color: #ff4d1c; color: #ff4d1c; }
+  .w-turn { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: rgba(0,0,0,.45); border: 1px solid rgba(245,242,238,.3); color: #f5f2ee; }
+  .w-map { display: flex; gap: 6px; padding: 6px; border-radius: 999px; background: rgba(0,0,0,.45); border: 1px solid rgba(245,242,238,.18); }
+  .w-map button { padding: 8px 14px; border-radius: 999px; background: none; border: 0; color: rgba(245,242,238,.7); font-family: 'Syne', sans-serif; font-weight: 700; font-size: .62rem; letter-spacing: 1.6px; text-transform: uppercase; }
+  .w-map button[aria-current="true"] { background: #ff4d1c; color: #0a0a0a; }
+  .w-hint { position: absolute; left: 50%; bottom: 96px; z-index: 2; transform: translateX(-50%); margin: 0; padding: 8px 16px; border-radius: 999px; background: rgba(0,0,0,.55); font-size: .82rem; color: rgba(245,242,238,.85); white-space: nowrap; transition: opacity .6s; pointer-events: none; }
+  .w-hint.gone { opacity: 0; }
+  body.in-gallery { overflow: hidden; }
+
+  @media (max-width: 900px) { .g-entry { grid-template-columns: minmax(0, 1fr); gap: 40px; } .g-door { width: min(100%, 340px); } }
+  @media (max-width: 640px) {
+    .g-sign { font-size: .9rem; letter-spacing: 2px; }
+    .w-hud { padding: 14px 16px; }
+    .w-where b { font-size: 1.15rem; }
+    .w-exit { padding: 9px 12px 9px 14px; font-size: .6rem; }
+    .w-map button { padding: 9px; width: 30px; height: 30px; }
+    .w-map button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .w-map button::before { content: ''; display: block; width: 8px; height: 8px; margin: auto; border-radius: 50%; background: currentColor; }
+    .w-hint { white-space: normal; width: 86%; text-align: center; bottom: 92px; font-size: .78rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .w-room, .w-door, .g-leaf { transition-duration: .01s !important; } }
+
   /* FOOTER */
   footer { padding: 32px 48px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; background: var(--black); }
   .footer-copy { font-family: 'Syne', sans-serif; font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; color: var(--border); }
@@ -216,7 +340,7 @@
     section { padding: 80px 24px; }
     .ab-hero { grid-template-columns: 1fr; gap: 40px; min-height: auto; padding-top: 120px; }
     .ab-photo { justify-self: start; width: min(100%, 300px); }
-    #paintings, #edible-art, #on-screen, #say-hi { border-radius: 30px 30px 0 0; margin-top: -30px; }
+    #gallery, #paintings, #edible-art, #on-screen, #say-hi { border-radius: 30px 30px 0 0; margin-top: -30px; }
     footer { flex-direction: column; gap: 16px; padding: 24px; }
   }
   @media (max-width: 560px) {
@@ -258,18 +382,35 @@
     <p class="ab-lede">I'm Mia, a UX and CRM designer who treats trust as a design requirement. I began in <strong>interior design</strong>, and I still think about every product the way I think about a room: how people move through it, and where they hesitate.</p>
     <p class="ab-lede">Away from the screen I paint and create edible art. Making things by hand is how I recharge, and it keeps my design work grounded in craft.</p>
     <div class="ab-jump">
-      <a href="#paintings" class="btn-primary">Enter the gallery</a>
+      <a href="#gallery" class="btn-primary" data-enter>Enter the gallery</a>
       <a href="#edible-art" class="btn-outline">See my edible art</a>
     </div>
   </div>
   <div class="ab-photo"><img src="img/mia-headshot.jpg" alt="Mia Young"></div>
 </section>
 
+<!-- GALLERY ENTRANCE -->
+<section id="gallery">
+  <div class="g-entry">
+    <div class="g-copy">
+      <div class="section-label reveal">Now open · Free entry</div>
+      <h2 class="section-title reveal">The Mia Young Gallery</h2>
+      <p class="section-intro reveal">Four rooms of paintings, cake and screen time. Step through the doors, turn to look around, and get up close with anything that catches your eye.</p>
+      <button type="button" class="btn-primary reveal" data-enter>Step inside</button>
+    </div>
+    <button type="button" class="g-door reveal" data-enter aria-label="Open the gallery doors and step inside">
+      <span class="g-sign">The Mia Young Gallery</span>
+      <span class="g-frame"><span class="g-glow"></span><span class="g-leaf l"><i></i></span><span class="g-leaf r"><i></i></span></span>
+      <span class="g-mat">Welcome</span>
+    </button>
+  </div>
+</section>
+
 <!-- PAINTINGS: the gallery hall -->
 <section id="paintings">
-  <div class="section-label reveal">The gallery · East wing</div>
+  <div class="section-label reveal">Collection · Paintings</div>
   <h2 class="section-title reveal">Paintings</h2>
-  <p class="section-intro reveal">Take a stroll down the hall. Click any piece to step into the viewing room, then hit "See it on a wall" to picture it at home.</p>
+  <p class="section-intro reveal">Prefer to browse? Scroll the hall, click any piece for a closer look, then hit "See it on a wall" to picture it at home.</p>
   <div class="hall reveal" role="region" aria-label="Paintings gallery hall">
     <div class="hall-track" id="hallTrack" tabindex="0">
       <button type="button" class="exhibit" data-view data-group="paintings" data-src="img/gallery/p-pink-portrait.jpg" data-room="img/gallery/room-pink-portrait.jpg" data-title="Main Character Energy" data-note="Sunglasses on, plot armor up. Fairy wings optional." data-meta="No. 01 · Painting · Mia Young" aria-label="Main Character Energy: open in the viewing room">
@@ -312,7 +453,7 @@
 
 <!-- EDIBLE ART: the pastry wing -->
 <section id="edible-art">
-  <div class="section-label reveal">The gallery · Pastry wing</div>
+  <div class="section-label reveal">Collection · Edible art</div>
   <h2 class="section-title reveal">Edible Art</h2>
   <p class="section-intro reveal">The only exhibit where touching the art is encouraged. Cakes I've designed and made by hand for birthdays, holidays, weddings and just because.</p>
   <div class="pastry reveal">
@@ -371,7 +512,7 @@
 
 <!-- ON SCREEN: the screening room -->
 <section id="on-screen">
-  <div class="section-label reveal">The gallery · Screening room</div>
+  <div class="section-label reveal">Collection · On screen</div>
   <h2 class="section-title reveal">Now Showing</h2>
   <p class="section-intro reveal">Grab some popcorn (or cake). Design talk on TV, and proof that a messy palette can still make a tidy tiger.</p>
   <div class="screens reveal">
@@ -405,6 +546,52 @@
   </div>
 </section>
 
+<!-- WALK-IN GALLERY (3D room) -->
+<div class="walkin" id="walkin" role="dialog" aria-modal="true" aria-label="The Mia Young Gallery, walk-in view" hidden>
+  <div class="w-scene" id="wScene">
+    <div class="w-room" id="wRoom">
+      <div class="w-wall" data-wall="0" data-name="Main Hall"><div class="w-in">
+        <div class="w-sign"><small>Paintings · Room 1</small>Main Hall</div>
+        <div class="w-row w-a"><button type="button" class="w-art" data-view data-group="room-paint" data-src="img/gallery/p-pink-portrait.jpg" data-room="img/gallery/room-pink-portrait.jpg" data-title="Main Character Energy" data-note="Sunglasses on, plot armor up. Fairy wings optional." data-meta="No. 01 · Painting · Mia Young" aria-label="Main Character Energy: look closer"><span class="w-frame"><img src="img/gallery/p-pink-portrait.jpg" alt="" width="435" height="660" loading="lazy"></span><span class="w-tag">Main Character Energy</span></button><button type="button" class="w-art land" data-view data-group="room-paint" data-src="img/gallery/p-tiger-glasses.jpg" data-room="img/gallery/room-tiger-glasses.jpg" data-title="Professor Stripes" data-note="Tenured. Strict about deadlines. Gives extra credit for snacks." data-meta="No. 02 · Painting · Mia Young" aria-label="Professor Stripes: look closer"><span class="w-frame"><img src="img/gallery/p-tiger-glasses.jpg" alt="" width="965" height="767" loading="lazy"></span><span class="w-tag">Professor Stripes</span></button><button type="button" class="w-art" data-view data-group="room-paint" data-src="img/gallery/p-savanna-sunset.jpg" data-room="img/gallery/room-savanna-sunset.jpg" data-title="Giraffes Don't Do Mornings" data-note="Three giraffes, one moon, zero interest in sunrise." data-meta="No. 03 · Painting · Mia Young" aria-label="Giraffes Don't Do Mornings: look closer"><span class="w-frame"><img src="img/gallery/p-savanna-sunset.jpg" alt="" width="338" height="500" loading="lazy"></span><span class="w-tag">Giraffes Don't Do Mornings</span></button></div>
+      </div><div class="w-base"></div></div>
+      <div class="w-wall" data-wall="1" data-name="East Wing"><div class="w-in">
+        <div class="w-sign"><small>Paintings · Room 2</small>East Wing</div>
+        <div class="w-row w-b"><button type="button" class="w-art" data-view data-group="room-paint" data-src="img/gallery/p-abstract-brown-blue.jpg" data-room="img/gallery/room-abstract-brown-blue.jpg" data-title="Coffee, No Sugar, Extra Swirl" data-note="What my brain looks like before the first cup." data-meta="No. 04 · Painting · Mia Young" aria-label="Coffee, No Sugar, Extra Swirl: look closer"><span class="w-frame"><img src="img/gallery/p-abstract-brown-blue.jpg" alt="" width="517" height="716" loading="lazy"></span><span class="w-tag">Coffee, No Sugar, Extra Swirl</span></button><button type="button" class="w-art" data-view data-group="room-paint" data-src="img/gallery/p-pink-moon-lake.jpg" data-room="img/gallery/room-pink-moon-lake.jpg" data-title="Moonlight in Bubblegum" data-note="Night shift, but make it pink." data-meta="No. 05 · Painting · Mia Young" aria-label="Moonlight in Bubblegum: look closer"><span class="w-frame"><img src="img/gallery/p-pink-moon-lake.jpg" alt="" width="435" height="660" loading="lazy"></span><span class="w-tag">Moonlight in Bubblegum</span></button><button type="button" class="w-art land" data-view data-group="room-paint" data-src="img/gallery/p-rainbow-heart.jpg" data-room="img/gallery/room-rainbow-heart.jpg" data-title="Heart on My Canvas" data-note="Wore it on my sleeve first. Ran out of sleeve." data-meta="No. 06 · Painting · Mia Young" aria-label="Heart on My Canvas: look closer"><span class="w-frame"><img src="img/gallery/p-rainbow-heart.jpg" alt="" width="472" height="319" loading="lazy"></span><span class="w-tag">Heart on My Canvas</span></button><button type="button" class="w-art" data-view data-group="room-paint" data-src="img/gallery/p-golden-sunset-sea.jpg" data-room="img/gallery/room-golden-sunset-sea.jpg" data-title="Sunset With Extra Glitter" data-note="The sky asked for more sparkle. I said yes." data-meta="No. 07 · Painting · Mia Young" aria-label="Sunset With Extra Glitter: look closer"><span class="w-frame"><img src="img/gallery/p-golden-sunset-sea.jpg" alt="" width="327" height="470" loading="lazy"></span><span class="w-tag">Sunset With Extra Glitter</span></button></div>
+      </div><div class="w-base"></div></div>
+      <div class="w-wall" data-wall="2" data-name="Pastry Wing"><div class="w-in">
+        <div class="w-sign"><small>Edible art · Please do touch</small>Pastry Wing</div>
+        <div class="w-cakes"><button type="button" class="w-cake" data-view data-group="room-cake" data-src="img/gallery/c-jurassic-bake.jpg" data-title="Jurassic Bake" data-note="Roar-some on the outside, sponge on the inside." data-meta="Edible art · 2024" aria-label="Jurassic Bake: look closer"><img src="img/gallery/c-jurassic-bake.jpg" alt="" loading="lazy"><span class="w-stand"></span></button><button type="button" class="w-cake" data-view data-group="room-cake" data-src="img/gallery/c-wedding.jpg" data-title="Mr. &amp; Mrs. Winter Wonderland" data-note="Said yes to the dress and the buttercream." data-meta="Edible art · 2019" aria-label="Mr. &amp; Mrs. Winter Wonderland: look closer"><img src="img/gallery/c-wedding.jpg" alt="" loading="lazy"><span class="w-stand"></span></button><button type="button" class="w-cake" data-view data-group="room-cake" data-src="img/gallery/c-field-goal.jpg" data-title="Sweet Field Goal" data-note="Three points, zero calories. (Not true.)" data-meta="Edible art · 2016" aria-label="Sweet Field Goal: look closer"><img src="img/gallery/c-field-goal.jpg" alt="" loading="lazy"><span class="w-stand"></span></button><button type="button" class="w-cake" data-view data-group="room-cake" data-src="img/gallery/c-woodland.jpg" data-title="Forest Friends, Buttercream Edition" data-note="No woodland creatures were harmed. Some were eaten." data-meta="Edible art · 2023" aria-label="Forest Friends, Buttercream Edition: look closer"><img src="img/gallery/c-woodland.jpg" alt="" loading="lazy"><span class="w-stand"></span></button><button type="button" class="w-cake" data-view data-group="room-cake" data-src="img/gallery/c-turkey.jpg" data-title="The Turkey That's Actually Cake" data-note="Thanksgiving's greatest plot twist." data-meta="Edible art · 2019" aria-label="The Turkey That's Actually Cake: look closer"><img src="img/gallery/c-turkey.jpg" alt="" loading="lazy"><span class="w-stand"></span></button><button type="button" class="w-cake" data-view data-group="room-cake" data-src="img/gallery/c-marble.jpg" data-title="Marble-ous" data-note="Every swirl is one of a kind." data-meta="Edible art · 2018" aria-label="Marble-ous: look closer"><img src="img/gallery/c-marble.jpg" alt="" loading="lazy"><span class="w-stand"></span></button><button type="button" class="w-cake" data-view data-group="room-cake" data-src="img/gallery/c-christmas-tree.jpg" data-title="Oh Christmas Treat" data-note="No needles to vacuum afterward." data-meta="Edible art · 2019" aria-label="Oh Christmas Treat: look closer"><img src="img/gallery/c-christmas-tree.jpg" alt="" loading="lazy"><span class="w-stand"></span></button><button type="button" class="w-cake" data-view data-group="room-cake" data-src="img/gallery/c-ladyfingers.jpg" data-title="Ladyfingers in Lace" data-note="Dressed up and ready for the party." data-meta="Edible art · 2018" aria-label="Ladyfingers in Lace: look closer"><img src="img/gallery/c-ladyfingers.jpg" alt="" loading="lazy"><span class="w-stand"></span></button><button type="button" class="w-cake" data-view data-group="room-cake" data-src="img/gallery/c-slice.jpg" data-title="Slice, Slice, Baby" data-note="Stop. Collaborate and pass a fork." data-meta="Edible art · 2023" aria-label="Slice, Slice, Baby: look closer"><img src="img/gallery/c-slice.jpg" alt="" loading="lazy"><span class="w-stand"></span></button><button type="button" class="w-cake" data-view data-group="room-cake" data-src="img/gallery/c-santa-boots.jpg" data-title="Santa Left His Boots" data-note="Found by the fireplace. Fully edible." data-meta="Edible art · 2018" aria-label="Santa Left His Boots: look closer"><img src="img/gallery/c-santa-boots.jpg" alt="" loading="lazy"><span class="w-stand"></span></button></div>
+      </div><div class="w-base"></div></div>
+      <div class="w-wall" data-wall="3" data-name="Screening Room"><div class="w-in">
+        <div class="w-sign"><small>Now showing · Gift shop</small>Screening Room</div>
+        <div class="w-screen-row">
+          <button type="button" class="w-tv" data-view data-group="room-screen" data-video="media/design-center-segment.mp4" data-src="img/gallery/poster-design-center.jpg" data-title="Cool vs. Warm, Live on TV" data-note="A Design Center segment on using cool and warm colors to set the mood of a space." data-meta="Feature presentation · TV segment" aria-label="Play Cool vs. Warm, Live on TV"><img src="img/gallery/poster-design-center.jpg" alt="" loading="lazy"><span class="w-play"></span><span class="w-tag">Cool vs. Warm, Live on TV</span></button>
+          <button type="button" class="w-tv tall" data-view data-group="room-screen" data-video="media/palette-vs-art.mp4" data-src="img/gallery/poster-palette.jpg" data-title="The Palette vs. The Art" data-note="Spoiler: the palette is a mess. The tiger is not." data-meta="Short film · 8 seconds" aria-label="Play The Palette vs. The Art"><img src="img/gallery/poster-palette.jpg" alt="" loading="lazy"><span class="w-play"></span><span class="w-tag">The Palette vs. The Art</span></button>
+          <button type="button" class="w-shop" data-view data-group="room-screen" data-src="img/gallery/human-addon.jpg" data-title="Human: the premium add-on" data-note="Battery lasts until about 3 PM. Recharges with snacks. Only one in stock." data-meta="Gift shop · Limited edition" aria-label="Gift shop: Human, the premium add-on"><img src="img/gallery/human-addon.jpg" alt="" loading="lazy"><span class="w-tag">Gift shop: Human</span></button>
+        </div>
+      </div><div class="w-base"></div></div>
+      <div class="w-floor"></div>
+      <div class="w-ceil"></div>
+    </div>
+  </div>
+  <div class="w-doors" id="wDoors" aria-hidden="true"><div class="w-door l"><i></i></div><div class="w-door r"><i></i></div></div>
+  <div class="w-hud w-top">
+    <div class="w-where"><small>You are in</small><b id="wWhere">Main Hall</b></div>
+    <button type="button" class="w-exit" id="wExit">Leave gallery <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="w-hud w-bottom">
+    <button type="button" class="w-turn" id="wLeft" aria-label="Turn left"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="w-map" id="wMap" role="group" aria-label="Rooms">
+      <button type="button" data-go="0" aria-label="Main Hall"><span>Main Hall</span></button>
+      <button type="button" data-go="1" aria-label="East Wing"><span>East Wing</span></button>
+      <button type="button" data-go="2" aria-label="Pastry Wing"><span>Pastry Wing</span></button>
+      <button type="button" data-go="3" aria-label="Screening Room"><span>Screening Room</span></button>
+    </div>
+    <button type="button" class="w-turn" id="wRight" aria-label="Turn right"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <p class="w-hint" id="wHint">Drag, swipe or use the arrow keys to turn. Tap any piece to look closer.</p>
+</div>
+
 <!-- VIEWING ROOM (lightbox) -->
 <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-labelledby="vTitle" hidden>
   <div class="v-top">
@@ -414,6 +601,7 @@
   <div class="v-stage">
     <button type="button" class="v-nav v-prev" id="vPrev" aria-label="Previous piece"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
     <img id="vImg" src="" alt="">
+    <video id="vVid" controls playsinline preload="none" hidden></video>
     <button type="button" class="v-nav v-next" id="vNext" aria-label="Next piece"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
   <div class="v-cap">
@@ -478,11 +666,15 @@
   (function () {
     var v = document.getElementById('viewer'); if (!v) return;
     var img = document.getElementById('vImg'), title = document.getElementById('vTitle'), note = document.getElementById('vNote'),
-        meta = document.getElementById('vMeta'), wall = document.getElementById('vWall');
+        meta = document.getElementById('vMeta'), wall = document.getElementById('vWall'), vEl = document.getElementById('vVid');
     var all = Array.prototype.slice.call(document.querySelectorAll('[data-view]')), list = [], idx = 0, opener = null, onWall = false;
     function show() {
       var el = list[idx], room = el.getAttribute('data-room');
       if (!room) onWall = false;
+      var vid = el.getAttribute('data-video');
+      vEl.pause(); vEl.hidden = !vid; img.hidden = !!vid;
+      if (vid) { vEl.poster = el.getAttribute('data-src'); vEl.src = vid; vEl.play().catch(function () {}); }
+      else { vEl.removeAttribute('src'); vEl.load(); }
       img.src = onWall ? room : el.getAttribute('data-src');
       img.alt = el.getAttribute('data-title') + (onWall ? ', shown hanging in a room' : '');
       title.innerHTML = el.getAttribute('data-title');
@@ -502,7 +694,7 @@
       document.getElementById('vClose').focus();
     }
     function close() {
-      v.classList.remove('on'); v.hidden = true; document.body.classList.remove('viewing');
+      vEl.pause(); v.classList.remove('on'); v.hidden = true; document.body.classList.remove('viewing');
       if (opener) opener.focus({ preventScroll: true });
     }
     function step(n) { idx = (idx + n + list.length) % list.length; onWall = false; show(); }
@@ -514,11 +706,11 @@
     v.addEventListener('click', function (e) { if (e.target === v || e.target.classList.contains('v-stage')) close(); });
     document.addEventListener('keydown', function (e) {
       if (v.hidden) return;
-      if (e.key === 'Escape') close();
-      else if (e.key === 'ArrowRight') step(1);
-      else if (e.key === 'ArrowLeft') step(-1);
+      if (e.key === 'Escape') { e.preventDefault(); close(); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
       else if (e.key === 'Tab') {
-        var f = Array.prototype.slice.call(v.querySelectorAll('button:not([hidden])'));
+        var f = Array.prototype.slice.call(v.querySelectorAll('button:not([hidden]), video:not([hidden])'));
         var i = f.indexOf(document.activeElement);
         if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
         else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
@@ -526,6 +718,92 @@
     });
   })();
 
+
+  // Walk-in gallery: a 3D room you step into and turn around in
+  (function () {
+    var w = document.getElementById('walkin'); if (!w) return;
+    var scene = document.getElementById('wScene'), room = document.getElementById('wRoom'), doors = document.getElementById('wDoors');
+    var walls = Array.prototype.slice.call(room.querySelectorAll('.w-wall'));
+    var where = document.getElementById('wWhere'), hint = document.getElementById('wHint');
+    var map = Array.prototype.slice.call(document.querySelectorAll('#wMap [data-go]'));
+    var viewer = document.getElementById('viewer');
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var W = 0, H = 0, P = 0, turn = 0, back = 0, yaw = 0, pitch = 0, opener = null, hidden = [];
+    function size() {
+      W = scene.clientWidth; H = scene.clientHeight;
+      var portrait = W < H;
+      P = Math.round(W * (portrait ? 0.43 : 0.40));
+      scene.style.perspective = P + 'px';
+      room.style.setProperty('--W', W + 'px'); room.style.setProperty('--H', H + 'px');
+      walls.forEach(function (el, i) { el.style.transform = 'rotateY(' + (-90 * i) + 'deg) translateZ(' + (-W / 2) + 'px)'; });
+      room.querySelector('.w-floor').style.transform = 'translateY(' + (H / 2) + 'px) rotateX(90deg)';
+      room.querySelector('.w-ceil').style.transform = 'translateY(' + (-H / 2) + 'px) rotateX(-90deg)';
+      apply();
+    }
+    function apply() { room.style.transform = 'translateZ(' + (P - back) + 'px) rotateX(' + pitch + 'deg) rotateY(' + (turn * 90 + yaw) + 'deg)'; }
+    function idx() { return ((turn % 4) + 4) % 4; }
+    function update() {
+      var i = idx();
+      where.textContent = walls[i].getAttribute('data-name');
+      map.forEach(function (b, j) { b.setAttribute('aria-current', j === i ? 'true' : 'false'); });
+      walls.forEach(function (el, j) { if (j === i) el.removeAttribute('inert'); else el.setAttribute('inert', ''); });
+    }
+    function go(n) { turn += n; yaw = 0; apply(); update(); hint.classList.add('gone'); }
+    function goTo(i) { var d = ((i - idx()) % 4 + 4) % 4; if (d === 3) d = -1; go(d); }
+    function enter(e) {
+      if (e) e.preventDefault();
+      opener = document.activeElement;
+      w.hidden = false; document.body.classList.add('in-gallery');
+      hidden = Array.prototype.slice.call(document.body.children).filter(function (el) { return el !== w && el !== viewer && !el.classList.contains('cursor') && !el.classList.contains('cursor-ring') && el.tagName !== 'SCRIPT' && !el.hasAttribute('inert'); });
+      hidden.forEach(function (el) { el.setAttribute('inert', ''); });
+      turn = 0; yaw = 0; pitch = 0; back = reduce ? 0 : 0; size();
+      back = reduce ? 0 : W * 0.42; w.classList.add('entering'); room.style.transition = 'none'; apply(); update();
+      doors.classList.remove('open'); doors.hidden = reduce; hint.classList.remove('gone');
+      room.getBoundingClientRect();
+      room.style.transition = '';
+      requestAnimationFrame(function () { requestAnimationFrame(function () {
+        doors.classList.add('open'); back = 0; apply();
+        setTimeout(function () { w.classList.remove('entering'); doors.hidden = true; }, 1700);
+      }); });
+      setTimeout(function () { hint.classList.add('gone'); }, 6000);
+      document.getElementById('wExit').focus({ preventScroll: true });
+    }
+    function leave() {
+      w.hidden = true; document.body.classList.remove('in-gallery');
+      hidden.forEach(function (el) { el.removeAttribute('inert'); }); hidden = [];
+      if (opener && opener.focus) opener.focus({ preventScroll: true });
+    }
+    document.querySelectorAll('[data-enter]').forEach(function (b) { b.addEventListener('click', enter); });
+    document.getElementById('wExit').addEventListener('click', leave);
+    document.getElementById('wLeft').addEventListener('click', function () { go(-1); });
+    document.getElementById('wRight').addEventListener('click', function () { go(1); });
+    map.forEach(function (b) { b.addEventListener('click', function () { goTo(+b.getAttribute('data-go')); }); });
+    window.addEventListener('resize', function () { if (!w.hidden) size(); });
+    document.addEventListener('keydown', function (e) {
+      if (w.hidden || e.defaultPrevented || (viewer && !viewer.hidden)) return;
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+      else if (e.key === 'Escape') { e.preventDefault(); leave(); }
+    });
+    // Look around with the mouse, turn by dragging or swiping
+    var sx = null, sy = 0, dragged = false;
+    scene.addEventListener('pointerdown', function (e) { sx = e.clientX; sy = e.clientY; dragged = false; });
+    scene.addEventListener('pointermove', function (e) {
+      if (sx !== null) {
+        var dx = e.clientX - sx;
+        if (Math.abs(dx) > 12) { dragged = true; yaw = Math.max(-35, Math.min(35, dx / W * 70)); apply(); }
+      } else if (e.pointerType === 'mouse' && !reduce) {
+        yaw = (e.clientX / W - .5) * 8; pitch = -(e.clientY / H - .5) * 5; apply();
+      }
+    });
+    function end(e) {
+      if (sx === null) return;
+      var dx = e.clientX - sx; sx = null;
+      if (dragged && Math.abs(dx) > 50) go(dx < 0 ? 1 : -1); else if (dragged) { yaw = 0; apply(); }
+    }
+    scene.addEventListener('pointerup', end); scene.addEventListener('pointercancel', end);
+    scene.addEventListener('click', function (e) { if (dragged) { e.stopPropagation(); e.preventDefault(); dragged = false; } }, true);
+  })();
 
   // Scroll reveal
   document.body.classList.add('js-ready');
