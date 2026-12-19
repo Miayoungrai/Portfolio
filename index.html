@@ -749,12 +749,14 @@
 <section id="case-studies">
   <div class="section-label reveal">Selected Work</div>
   <h2 class="section-title reveal">Case Studies</h2>
-  <div class="work-jump reveal" aria-label="Jump to a group">
-    <a href="#work-salesforce">Salesforce &amp; AI <span>1</span></a>
-    <a href="#work-ux">UX &amp; Product Design <span>3</span></a>
+  <div class="work-tabs reveal" role="group" aria-label="Show case studies">
+    <button type="button" data-show="all" aria-pressed="true">All work <span>4</span></button>
+    <button type="button" data-show="sf" aria-pressed="false" aria-controls="work-salesforce">Salesforce &amp; AI <span>1</span></button>
+    <button type="button" data-show="ux" aria-pressed="false" aria-controls="work-ux">UX &amp; Product Design <span>3</span></button>
   </div>
 
-  <div class="case-group" id="work-salesforce">
+  <div class="work-split" id="workSplit" data-show="all">
+  <div class="case-group work-col" id="work-salesforce" data-col="sf">
     <div class="case-group-head reveal">
       <h3>Salesforce &amp; AI</h3>
       <p>Enterprise work inside Salesforce: AI assistants, security, Flow and UAT.</p>
@@ -780,7 +782,7 @@
     </div>
   </div>
 
-  <div class="case-group case-group-ux" id="work-ux">
+  <div class="case-group case-group-ux work-col" id="work-ux" data-col="ux">
     <div class="case-group-head reveal">
       <h3>UX &amp; Product Design</h3>
       <p>Research led redesigns for mobile apps and ecommerce.</p>
@@ -836,6 +838,7 @@
     </div>
 
     </div>
+  </div>
   </div>
 </section>
 
@@ -920,6 +923,27 @@
       document.getElementById('cursorRing').style.borderColor = 'var(--accent)';
     });
   });
+
+  // Case studies: tabs focus one group; on wide screens hovering a column also widens it
+  (function () {
+    var split = document.getElementById('workSplit');
+    if (!split) return;
+    var tabs = document.querySelectorAll('.work-tabs button');
+    tabs.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var v = b.dataset.show;
+        split.dataset.show = v;
+        tabs.forEach(function (t) { t.setAttribute('aria-pressed', String(t === b)); });
+      });
+    });
+    split.querySelectorAll('.case-group-head').forEach(function (h) {
+      h.setAttribute('tabindex', '0'); h.setAttribute('role', 'button');
+      var col = h.parentElement.dataset.col;
+      function pick() { var t = document.querySelector('.work-tabs button[data-show="' + (split.dataset.show === col ? 'all' : col) + '"]'); if (t) t.click(); }
+      h.addEventListener('click', pick);
+      h.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+    });
+  })();
 
   // Mark body as JS-ready so reveal animations activate
   document.body.classList.add("js-ready");
