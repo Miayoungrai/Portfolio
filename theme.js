@@ -17,10 +17,17 @@
     var light = root.getAttribute('data-theme') === 'light';
     btn.setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode');
     btn.setAttribute('title', light ? 'Switch to dark mode' : 'Switch to light mode');
-    btn.setAttribute('aria-pressed', light ? 'true' : 'false');
   }
 
   document.addEventListener('DOMContentLoaded', function () {
+    /* Skip link: lets keyboard and screen reader users jump past the nav. */
+    var main = document.getElementById('main');
+    if (main && !root.classList.contains('embed')) {
+      if (!main.hasAttribute('tabindex')) main.setAttribute('tabindex', '-1');
+      var skip = document.createElement('a');
+      skip.className = 'skip-link'; skip.href = '#main'; skip.textContent = 'Skip to content';
+      document.body.insertBefore(skip, document.body.firstChild);
+    }
     var nav = document.querySelector('nav');
     if (!nav || nav.querySelector('.theme-toggle')) return;
     var btn = document.createElement('button');

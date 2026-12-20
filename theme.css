@@ -9,8 +9,8 @@ html[data-theme="light"] {
   --mid: #ebe7df;
   --muted: #62605c;
   --border: #d9d4ca;
-  --accent: #d93a0b;
-  --accent2: #a06f08;
+  --accent: #b8300a;   /* was #d93a0b; darkened to pass WCAG AA (4.5:1) on cream */
+  --accent2: #8a5f06;  /* was #a06f08; darkened for AA */
   --fg: 20,20,20;
   --teal: #007a6a; --teal-soft: rgba(0,122,106,.10); --teal-dim: rgba(0,122,106,.25);
   --blue: #1565c0; --blue-soft: rgba(21,101,192,.10); --blue-dim: rgba(21,101,192,.25);
@@ -63,7 +63,8 @@ html[data-theme="light"] .btn-outline { color: var(--white); border-color: rgba(
 html[data-theme="light"] .btn-outline:hover { border-color: var(--white); }
 html[data-theme="light"] .cs-result:hover { border-color: var(--accent2); }
 html[data-theme="light"] footer .footer-copy,
-html[data-theme="light"] footer .footer-logo { color: #8d8a84; }
+html[data-theme="light"] footer .footer-logo,
+html[data-theme="light"] footer .footer-link { color: #6f6c67; }
 html[data-theme="light"] .cs-card,
 html[data-theme="light"] .cs-result,
 html[data-theme="light"] .cs-step,
@@ -101,3 +102,120 @@ html[data-theme="light"] .cmp,
 html[data-theme="light"] .pipe,
 html[data-theme="light"] .gauge,
 html[data-theme="light"] .wf { background: #1c1c1c; }
+
+/* ---------- Accessibility (WCAG 2.1 AA) ---------- */
+/* Skip link: hidden until a keyboard user tabs to it. */
+.skip-link {
+  position: fixed; top: 12px; left: 12px; z-index: 100000;
+  padding: 12px 20px;
+  background: var(--accent); color: var(--black);
+  font-family: 'Syne', sans-serif; font-weight: 700; font-size: .8rem;
+  letter-spacing: 2px; text-transform: uppercase; text-decoration: none;
+  transform: translateY(-160%); transition: transform .2s;
+}
+.skip-link:focus { transform: none; outline: 2px solid var(--white); outline-offset: 2px; }
+main:focus { outline: none; }
+
+/* Footer text readable in both themes. */
+html[data-theme="dark"] footer .footer-copy,
+html[data-theme="dark"] footer .footer-logo,
+html[data-theme="dark"] footer .footer-link { color: #8f8a84; }
+
+/* Big step numbers ("01", "02"): still soft, but now meet 3:1 for large text. */
+html[data-theme="light"] .cs-step-num { color: #827d75; }
+html[data-theme="dark"] .cs-step-num { color: #7a756f; }
+
+/* Card body copy that was 50% opacity. */
+.rc-body { color: rgba(var(--fg), .72) !important; }
+
+/* Respect "reduce motion" system settings. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  .reveal { opacity: 1 !important; transform: none !important; }
+}
+.sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+/* ---------- Contrast fixes inside demos, mockups and galleries ---------- */
+/* Two demo panels that were meant to be dark but showed light in light mode
+   (their text was nearly invisible). */
+html[data-theme="light"] .ai-callout { background: #0d1a18; }
+html[data-theme="light"] .jb-proto-wrap { background: #1c1c1c; }
+
+/* Dimmed-but-clickable items: dim less so their text stays readable. */
+.gauge-seg:not(.on) { opacity: .82 !important; }
+.cp-msg.bot { opacity: .85 !important; }
+.placard small { opacity: .8 !important; }
+.sa-ai-pct, .jb-ai-tap-hint { opacity: 1 !important; }
+.principle-num { opacity: .75 !important; }
+
+/* White labels on bright blue / orange chips. */
+.cv-tag, .cv-size { background: #1f66d1 !important; }
+.cv-cur span { color: #0a0a0a !important; }
+html[data-theme="light"] .cv-cur span { color: #fff !important; }
+.jb-step:not(.active), .proto-step:not(.active) { opacity: .72 !important; }
+.jb-step:not(.active) .jb-step-num, .proto-step:not(.active) .proto-step-num { color: #8f8a84 !important; }
+.gauge-seg:not(.on) { opacity: .9 !important; }
+.principle-num { opacity: 1 !important; }
+.mp-blk.dim { opacity: .6 !important; }
+
+/* Mockup text colors, per page (computed to just pass 4.5:1). */
+/* about.html */
+html[data-theme="dark"] .shop-item .tag { color: #0a0a0a; }
+/* ai-copilot-case-study.html */
+html[data-theme="dark"] .cs-table td.bad { color: #df5c5c; }
+html[data-theme="dark"] #cpComposer.empty { color: #808080; }
+html[data-theme="light"] #cpComposer.empty { color: #808080; }
+html[data-theme="light"] .cs-table td.good { color: #187248; }
+html[data-theme="light"] .cs-table .sev.md { color: #945800; }
+html[data-theme="light"] .cs-table .sev.ok { color: #187248; }
+/* index.html */
+html[data-theme="dark"] .ribbon-track > span { color: #7c7a7a; }
+html[data-theme="light"] .ribbon-track > span { color: #6d6d6b; }
+/* jobtracker-case-study.html */
+html[data-theme="dark"] .jb-ai-badge:not(.jb-badge-hot):not(.jb-badge-warm) { color: #858585; }
+html[data-theme="dark"] .jb-tab:not(.jb-tab-active) { color: #7c7c7c; }
+html[data-theme="dark"] .sb-note-label { color: #858585; }
+html[data-theme="dark"] .sc-tl-tag.done { color: #2a8d81; }
+html[data-theme="dark"] .sc-tl-tag.pending { color: #7f7f7f; }
+html[data-theme="light"] .jb-ai-badge:not(.jb-badge-hot):not(.jb-badge-warm) { color: #858585; }
+html[data-theme="light"] .jb-tab:not(.jb-tab-active) { color: #7c7c7c; }
+html[data-theme="light"] .rc-label { color: #007364; }
+html[data-theme="light"] .sb-note-label { color: #858585; }
+html[data-theme="light"] .sc-tl-tag.done { color: #2a8d81; }
+html[data-theme="light"] .sc-tl-tag.pending { color: #7f7f7f; }
+/* luxury-furnishings-case-study.html */
+html[data-theme="dark"] .an-date-label { color: #818181; }
+html[data-theme="dark"] .an-kpi-label { color: #818181; }
+html[data-theme="dark"] .an-kpi-prev { color: #848484; }
+html[data-theme="dark"] .an-leg-item > span { color: #888888; }
+html[data-theme="dark"] .an-property { color: #818181; }
+html[data-theme="dark"] .an-section-title { color: #888888; }
+html[data-theme="dark"] .an-y-axis > span { color: #878787; }
+html[data-theme="dark"] .cp-callout.cp-callout-bad { color: #d65e40; }
+html[data-theme="light"] .an-date-label { color: #818181; }
+html[data-theme="light"] .an-kpi-label { color: #818181; }
+html[data-theme="light"] .an-kpi-prev { color: #848484; }
+html[data-theme="light"] .an-leg-item > span { color: #888888; }
+html[data-theme="light"] .an-property { color: #818181; }
+html[data-theme="light"] .an-section-title { color: #888888; }
+html[data-theme="light"] .an-y-axis > span { color: #878787; }
+html[data-theme="light"] .cp-callout.cp-callout-bad { color: #d65e40; }
+html[data-theme="light"] .cs-section-label { color: #84692d; }
+html[data-theme="light"] .principle-desc { color: #666562; }
+/* roomcraft-case-study.html */
+html[data-theme="dark"] .hm-stat-desc { color: #7f7e7c; }
+html[data-theme="dark"] .ps-sub { color: #818181; }
+html[data-theme="dark"] .sa2-hint { color: #7f7f7f; }
+html[data-theme="dark"] .sa3-chip.on { color: #d45331; }
+html[data-theme="dark"] .sb-cta > span { color: #ad8073; }
+html[data-theme="dark"] .sb-h { color: #818181; }
+html[data-theme="light"] .hm-stat-desc { color: #7f7e7c; }
+html[data-theme="light"] .ps-sub { color: #818181; }
+html[data-theme="light"] .sa2-hint { color: #7f7f7f; }
+html[data-theme="light"] .sa3-chip.on { color: #d45331; }
+html[data-theme="light"] .sb-cta > span { color: #ad8073; }
+html[data-theme="light"] .sb-h { color: #818181; }
+/* hand-tuned */
+html[data-theme="light"] .seg button.on { background: #1f66d1 !important; color: #fff !important; }
+.jb-step-desc, .proto-step-desc { color: #b5b0aa !important; }
+.mp-blk.dim { opacity: .9 !important; }
