@@ -412,6 +412,7 @@
     <li><a href="index.html#contact">Contact</a></li>
   </ul>
 </nav>
+<main id="main">
 
 <!-- HERO -->
 <section class="ab-hero">
@@ -457,11 +458,11 @@
       <p class="section-intro reveal">Four rooms of paintings, cake and screen time. Step through the doors, turn to look around, and get up close with anything that catches your eye.</p>
       <button type="button" class="g-arrow reveal" data-enter aria-label="Step inside the gallery"><svg viewBox="0 0 120 24" aria-hidden="true"><path d="M2 12h112M100 2l14 10-14 10"/></svg></button>
     </div>
-    <button type="button" class="g-door reveal" data-enter aria-label="Open the gallery doors and step inside">
+    <button type="button" class="g-door reveal" data-enter>
       <span class="g-sign">The Mia Young Gallery</span>
       <span class="g-frame"><span class="g-glow"></span><span class="g-leaf l"><i></i></span><span class="g-leaf r"><i></i></span></span>
       <span class="g-mat">Welcome</span>
-    </button>
+    <span class="sr-only">: open the doors and step inside</span></button>
   </div>
 </section>
 
@@ -471,41 +472,41 @@
   <h2 class="section-title reveal">Paintings</h2>
   <p class="section-intro reveal">Prefer to browse? Click any piece for a closer look, then hit "See it on a wall" to picture it at home.</p>
   <div class="pastry paint-grid reveal">
-    <button type="button" class="dish art" data-view data-group="paintings" data-src="img/gallery/p-pink-portrait.jpg" data-room="img/gallery/room-pink-portrait.jpg" data-title="Main Character Energy" data-note="Sunglasses on, plot armor up. Fairy wings optional." data-meta="No. 01 · Painting · Mia Young" aria-label="Main Character Energy: open in the viewing room">
+    <button type="button" class="dish art" data-view data-group="paintings" data-src="img/gallery/p-pink-portrait.jpg" data-room="img/gallery/room-pink-portrait.jpg" data-title="Main Character Energy" data-note="Sunglasses on, plot armor up. Fairy wings optional." data-meta="No. 01 · Painting · Mia Young">
       <span class="case"><img src="img/gallery/p-pink-portrait.jpg" alt="" loading="lazy"></span>
       <span class="pedestal" aria-hidden="true"></span>
       <span class="placard"><small>No. 01 · Mia Young</small><b>Main Character Energy</b><span>Sunglasses on, plot armor up. Fairy wings optional.</span></span>
-    </button>
-    <button type="button" class="dish art" data-view data-group="paintings" data-src="img/gallery/p-tiger-glasses.jpg" data-room="img/gallery/room-tiger-glasses.jpg" data-title="Professor Stripes" data-note="Tenured. Strict about deadlines. Gives extra credit for snacks." data-meta="No. 02 · Painting · Mia Young" aria-label="Professor Stripes: open in the viewing room">
+    <span class="sr-only"> (opens a larger view)</span></button>
+    <button type="button" class="dish art" data-view data-group="paintings" data-src="img/gallery/p-tiger-glasses.jpg" data-room="img/gallery/room-tiger-glasses.jpg" data-title="Professor Stripes" data-note="Tenured. Strict about deadlines. Gives extra credit for snacks." data-meta="No. 02 · Painting · Mia Young">
       <span class="case"><img src="img/gallery/p-tiger-glasses.jpg" alt="" loading="lazy"></span>
       <span class="pedestal" aria-hidden="true"></span>
       <span class="placard"><small>No. 02 · Mia Young</small><b>Professor Stripes</b><span>Tenured. Strict about deadlines. Gives extra credit for snacks.</span></span>
-    </button>
-    <button type="button" class="dish art" data-view data-group="paintings" data-src="img/gallery/p-savanna-sunset.jpg" data-room="img/gallery/room-savanna-sunset.jpg" data-title="Giraffes Don't Do Mornings" data-note="Three giraffes, one moon, zero interest in sunrise." data-meta="No. 03 · Painting · Mia Young" aria-label="Giraffes Don't Do Mornings: open in the viewing room">
+    <span class="sr-only"> (opens a larger view)</span></button>
+    <button type="button" class="dish art" data-view data-group="paintings" data-src="img/gallery/p-savanna-sunset.jpg" data-room="img/gallery/room-savanna-sunset.jpg" data-title="Giraffes Don't Do Mornings" data-note="Three giraffes, one moon, zero interest in sunrise." data-meta="No. 03 · Painting · Mia Young">
       <span class="case"><img src="img/gallery/p-savanna-sunset.jpg" alt="" loading="lazy"></span>
       <span class="pedestal" aria-hidden="true"></span>
       <span class="placard"><small>No. 03 · Mia Young</small><b>Giraffes Don't Do Mornings</b><span>Three giraffes, one moon, zero interest in sunrise.</span></span>
-    </button>
-    <button type="button" class="dish art" data-view data-group="paintings" data-src="img/gallery/p-abstract-brown-blue.jpg" data-room="img/gallery/room-abstract-brown-blue.jpg" data-title="Coffee, No Sugar, Extra Swirl" data-note="What my brain looks like before the first cup." data-meta="No. 04 · Painting · Mia Young" aria-label="Coffee, No Sugar, Extra Swirl: open in the viewing room">
+    <span class="sr-only"> (opens a larger view)</span></button>
+    <button type="button" class="dish art" data-view data-group="paintings" data-src="img/gallery/p-abstract-brown-blue.jpg" data-room="img/gallery/room-abstract-brown-blue.jpg" data-title="Coffee, No Sugar, Extra Swirl" data-note="What my brain looks like before the first cup." data-meta="No. 04 · Painting · Mia Young">
       <span class="case"><img src="img/gallery/p-abstract-brown-blue.jpg" alt="" loading="lazy"></span>
       <span class="pedestal" aria-hidden="true"></span>
       <span class="placard"><small>No. 04 · Mia Young</small><b>Coffee, No Sugar, Extra Swirl</b><span>What my brain looks like before the first cup.</span></span>
-    </button>
-    <button type="button" class="dish art" data-view data-group="paintings" data-src="img/gallery/p-pink-moon-lake.jpg" data-room="img/gallery/room-pink-moon-lake.jpg" data-title="Moonlight in Bubblegum" data-note="Night shift, but make it pink." data-meta="No. 05 · Painting · Mia Young" aria-label="Moonlight in Bubblegum: open in the viewing room">
+    <span class="sr-only"> (opens a larger view)</span></button>
+    <button type="button" class="dish art" data-view data-group="paintings" data-src="img/gallery/p-pink-moon-lake.jpg" data-room="img/gallery/room-pink-moon-lake.jpg" data-title="Moonlight in Bubblegum" data-note="Night shift, but make it pink." data-meta="No. 05 · Painting · Mia Young">
       <span class="case"><img src="img/gallery/p-pink-moon-lake.jpg" alt="" loading="lazy"></span>
       <span class="pedestal" aria-hidden="true"></span>
       <span class="placard"><small>No. 05 · Mia Young</small><b>Moonlight in Bubblegum</b><span>Night shift, but make it pink.</span></span>
-    </button>
-    <button type="button" class="dish art" data-view data-group="paintings" data-src="img/gallery/p-rainbow-heart.jpg" data-room="img/gallery/room-rainbow-heart.jpg" data-title="Heart on My Canvas" data-note="Wore it on my sleeve first. Ran out of sleeve." data-meta="No. 06 · Painting · Mia Young" aria-label="Heart on My Canvas: open in the viewing room">
+    <span class="sr-only"> (opens a larger view)</span></button>
+    <button type="button" class="dish art" data-view data-group="paintings" data-src="img/gallery/p-rainbow-heart.jpg" data-room="img/gallery/room-rainbow-heart.jpg" data-title="Heart on My Canvas" data-note="Wore it on my sleeve first. Ran out of sleeve." data-meta="No. 06 · Painting · Mia Young">
       <span class="case"><img src="img/gallery/p-rainbow-heart.jpg" alt="" loading="lazy"></span>
       <span class="pedestal" aria-hidden="true"></span>
       <span class="placard"><small>No. 06 · Mia Young</small><b>Heart on My Canvas</b><span>Wore it on my sleeve first. Ran out of sleeve.</span></span>
-    </button>
-    <button type="button" class="dish art" data-view data-group="paintings" data-src="img/gallery/p-golden-sunset-sea.jpg" data-room="img/gallery/room-golden-sunset-sea.jpg" data-title="Sunset With Extra Glitter" data-note="The sky asked for more sparkle. I said yes." data-meta="No. 07 · Painting · Mia Young" aria-label="Sunset With Extra Glitter: open in the viewing room">
+    <span class="sr-only"> (opens a larger view)</span></button>
+    <button type="button" class="dish art" data-view data-group="paintings" data-src="img/gallery/p-golden-sunset-sea.jpg" data-room="img/gallery/room-golden-sunset-sea.jpg" data-title="Sunset With Extra Glitter" data-note="The sky asked for more sparkle. I said yes." data-meta="No. 07 · Painting · Mia Young">
       <span class="case"><img src="img/gallery/p-golden-sunset-sea.jpg" alt="" loading="lazy"></span>
       <span class="pedestal" aria-hidden="true"></span>
       <span class="placard"><small>No. 07 · Mia Young</small><b>Sunset With Extra Glitter</b><span>The sky asked for more sparkle. I said yes.</span></span>
-    </button>
+    <span class="sr-only"> (opens a larger view)</span></button>
   </div>
 </section>
 
@@ -515,56 +516,56 @@
   <h2 class="section-title reveal">Edible Art</h2>
   <p class="section-intro reveal">The only exhibit where touching the art is encouraged. Cakes I've designed and made by hand for birthdays, holidays, weddings and just because.</p>
   <div class="pastry reveal">
-    <button type="button" class="dish" data-view data-group="cakes" data-src="img/gallery/c-jurassic-bake.jpg" data-title="Jurassic Bake" data-note="Roar-some on the outside, sponge on the inside." data-meta="Edible art · 2024" aria-label="Jurassic Bake: open in the viewing room">
+    <button type="button" class="dish" data-view data-group="cakes" data-src="img/gallery/c-jurassic-bake.jpg" data-title="Jurassic Bake" data-note="Roar-some on the outside, sponge on the inside." data-meta="Edible art · 2024">
       <span class="case"><img src="img/gallery/c-jurassic-bake.jpg" alt="" loading="lazy"></span>
       <span class="pedestal" aria-hidden="true"></span>
       <span class="placard"><small>Edible art · 2024</small><b>Jurassic Bake</b><span>Roar-some on the outside, sponge on the inside.</span></span>
-    </button>
-    <button type="button" class="dish" data-view data-group="cakes" data-src="img/gallery/c-wedding.jpg" data-title="Mr. &amp; Mrs. Winter Wonderland" data-note="Said yes to the dress and the buttercream." data-meta="Edible art · 2019" aria-label="Mr. &amp; Mrs. Winter Wonderland: open in the viewing room">
+    <span class="sr-only"> (opens a larger view)</span></button>
+    <button type="button" class="dish" data-view data-group="cakes" data-src="img/gallery/c-wedding.jpg" data-title="Mr. &amp; Mrs. Winter Wonderland" data-note="Said yes to the dress and the buttercream." data-meta="Edible art · 2019">
       <span class="case"><img src="img/gallery/c-wedding.jpg" alt="" loading="lazy"></span>
       <span class="pedestal" aria-hidden="true"></span>
       <span class="placard"><small>Edible art · 2019</small><b>Mr. &amp; Mrs. Winter Wonderland</b><span>Said yes to the dress and the buttercream.</span></span>
-    </button>
-    <button type="button" class="dish" data-view data-group="cakes" data-src="img/gallery/c-field-goal.jpg" data-title="Sweet Field Goal" data-note="Three points, zero calories. (Not true.)" data-meta="Edible art · 2016" aria-label="Sweet Field Goal: open in the viewing room">
+    <span class="sr-only"> (opens a larger view)</span></button>
+    <button type="button" class="dish" data-view data-group="cakes" data-src="img/gallery/c-field-goal.jpg" data-title="Sweet Field Goal" data-note="Three points, zero calories. (Not true.)" data-meta="Edible art · 2016">
       <span class="case"><img src="img/gallery/c-field-goal.jpg" alt="" loading="lazy"></span>
       <span class="pedestal" aria-hidden="true"></span>
       <span class="placard"><small>Edible art · 2016</small><b>Sweet Field Goal</b><span>Three points, zero calories. (Not true.)</span></span>
-    </button>
-    <button type="button" class="dish" data-view data-group="cakes" data-src="img/gallery/c-woodland.jpg" data-title="Forest Friends, Buttercream Edition" data-note="No woodland creatures were harmed. Some were eaten." data-meta="Edible art · 2023" aria-label="Forest Friends, Buttercream Edition: open in the viewing room">
+    <span class="sr-only"> (opens a larger view)</span></button>
+    <button type="button" class="dish" data-view data-group="cakes" data-src="img/gallery/c-woodland.jpg" data-title="Forest Friends, Buttercream Edition" data-note="No woodland creatures were harmed. Some were eaten." data-meta="Edible art · 2023">
       <span class="case"><img src="img/gallery/c-woodland.jpg" alt="" loading="lazy"></span>
       <span class="pedestal" aria-hidden="true"></span>
       <span class="placard"><small>Edible art · 2023</small><b>Forest Friends, Buttercream Edition</b><span>No woodland creatures were harmed. Some were eaten.</span></span>
-    </button>
-    <button type="button" class="dish" data-view data-group="cakes" data-src="img/gallery/c-turkey.jpg" data-title="The Turkey That's Actually Cake" data-note="Thanksgiving's greatest plot twist." data-meta="Edible art · 2019" aria-label="The Turkey That's Actually Cake: open in the viewing room">
+    <span class="sr-only"> (opens a larger view)</span></button>
+    <button type="button" class="dish" data-view data-group="cakes" data-src="img/gallery/c-turkey.jpg" data-title="The Turkey That's Actually Cake" data-note="Thanksgiving's greatest plot twist." data-meta="Edible art · 2019">
       <span class="case"><img src="img/gallery/c-turkey.jpg" alt="" loading="lazy"></span>
       <span class="pedestal" aria-hidden="true"></span>
       <span class="placard"><small>Edible art · 2019</small><b>The Turkey That's Actually Cake</b><span>Thanksgiving's greatest plot twist.</span></span>
-    </button>
-    <button type="button" class="dish" data-view data-group="cakes" data-src="img/gallery/c-marble.jpg" data-title="Marble-ous" data-note="Every swirl is one of a kind." data-meta="Edible art · 2018" aria-label="Marble-ous: open in the viewing room">
+    <span class="sr-only"> (opens a larger view)</span></button>
+    <button type="button" class="dish" data-view data-group="cakes" data-src="img/gallery/c-marble.jpg" data-title="Marble-ous" data-note="Every swirl is one of a kind." data-meta="Edible art · 2018">
       <span class="case"><img src="img/gallery/c-marble.jpg" alt="" loading="lazy"></span>
       <span class="pedestal" aria-hidden="true"></span>
       <span class="placard"><small>Edible art · 2018</small><b>Marble-ous</b><span>Every swirl is one of a kind.</span></span>
-    </button>
-    <button type="button" class="dish" data-view data-group="cakes" data-src="img/gallery/c-christmas-tree.jpg" data-title="Oh Christmas Treat" data-note="No needles to vacuum afterward." data-meta="Edible art · 2019" aria-label="Oh Christmas Treat: open in the viewing room">
+    <span class="sr-only"> (opens a larger view)</span></button>
+    <button type="button" class="dish" data-view data-group="cakes" data-src="img/gallery/c-christmas-tree.jpg" data-title="Oh Christmas Treat" data-note="No needles to vacuum afterward." data-meta="Edible art · 2019">
       <span class="case"><img src="img/gallery/c-christmas-tree.jpg" alt="" loading="lazy"></span>
       <span class="pedestal" aria-hidden="true"></span>
       <span class="placard"><small>Edible art · 2019</small><b>Oh Christmas Treat</b><span>No needles to vacuum afterward.</span></span>
-    </button>
-    <button type="button" class="dish" data-view data-group="cakes" data-src="img/gallery/c-ladyfingers.jpg" data-title="Ladyfingers in Lace" data-note="Dressed up and ready for the party." data-meta="Edible art · 2018" aria-label="Ladyfingers in Lace: open in the viewing room">
+    <span class="sr-only"> (opens a larger view)</span></button>
+    <button type="button" class="dish" data-view data-group="cakes" data-src="img/gallery/c-ladyfingers.jpg" data-title="Ladyfingers in Lace" data-note="Dressed up and ready for the party." data-meta="Edible art · 2018">
       <span class="case"><img src="img/gallery/c-ladyfingers.jpg" alt="" loading="lazy"></span>
       <span class="pedestal" aria-hidden="true"></span>
       <span class="placard"><small>Edible art · 2018</small><b>Ladyfingers in Lace</b><span>Dressed up and ready for the party.</span></span>
-    </button>
-    <button type="button" class="dish" data-view data-group="cakes" data-src="img/gallery/c-slice.jpg" data-title="Slice, Slice, Baby" data-note="Stop. Collaborate and pass a fork." data-meta="Edible art · 2023" aria-label="Slice, Slice, Baby: open in the viewing room">
+    <span class="sr-only"> (opens a larger view)</span></button>
+    <button type="button" class="dish" data-view data-group="cakes" data-src="img/gallery/c-slice.jpg" data-title="Slice, Slice, Baby" data-note="Stop. Collaborate and pass a fork." data-meta="Edible art · 2023">
       <span class="case"><img src="img/gallery/c-slice.jpg" alt="" loading="lazy"></span>
       <span class="pedestal" aria-hidden="true"></span>
       <span class="placard"><small>Edible art · 2023</small><b>Slice, Slice, Baby</b><span>Stop. Collaborate and pass a fork.</span></span>
-    </button>
-    <button type="button" class="dish" data-view data-group="cakes" data-src="img/gallery/c-santa-boots.jpg" data-title="Santa Left His Boots" data-note="Found by the fireplace. Fully edible." data-meta="Edible art · 2018" aria-label="Santa Left His Boots: open in the viewing room">
+    <span class="sr-only"> (opens a larger view)</span></button>
+    <button type="button" class="dish" data-view data-group="cakes" data-src="img/gallery/c-santa-boots.jpg" data-title="Santa Left His Boots" data-note="Found by the fireplace. Fully edible." data-meta="Edible art · 2018">
       <span class="case"><img src="img/gallery/c-santa-boots.jpg" alt="" loading="lazy"></span>
       <span class="pedestal" aria-hidden="true"></span>
       <span class="placard"><small>Edible art · 2018</small><b>Santa Left His Boots</b><span>Found by the fireplace. Fully edible.</span></span>
-    </button>
+    <span class="sr-only"> (opens a larger view)</span></button>
   </div>
 </section>
 
@@ -588,10 +589,10 @@
 <!-- SAY HI: exit through the gift shop -->
 <section id="say-hi">
   <div class="shop">
-    <button type="button" class="shop-item reveal" data-view data-group="shop" data-src="img/gallery/human-addon.jpg" data-title="Human: the premium add-on" data-note="Battery lasts until about 3 PM. Recharges with snacks." data-meta="Gift shop · Limited edition, one per person" aria-label="Human, the premium add-on: open in the viewing room">
+    <button type="button" class="shop-item reveal" data-view data-group="shop" data-src="img/gallery/human-addon.jpg" data-title="Human: the premium add-on" data-note="Battery lasts until about 3 PM. Recharges with snacks." data-meta="Gift shop · Limited edition, one per person">
       <img src="img/gallery/human-addon.jpg" width="880" height="1100" alt="" loading="lazy">
       <span class="tag">Limited edition</span>
-    </button>
+    <span class="sr-only"> (opens a larger view)</span></button>
     <div class="shop-copy">
       <div class="section-label reveal">Exit through the gift shop</div>
       <h2 class="section-title reveal">Want to work together?</h2>
@@ -670,6 +671,7 @@
 </div>
 
 <!-- FOOTER -->
+</main>
 <footer>
   <span class="footer-copy">© 2026 Mia Designer</span>
   <a href="index.html" class="footer-logo">MIA<span>.</span></a>
