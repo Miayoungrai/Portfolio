@@ -1,6 +1,6 @@
 /* Mia runner: a little 3D caricature of Mia that runs along the bottom of the nav bar,
-   dragging her tools behind her on a rope (funnel, CRM cloud, dashboard widget, palette,
-   tablet, pencil, cloud, code block).
+   dragging her tools behind her on a rope (funnel, Salesforce, Figma, Photoshop, Illustrator,
+   paintbrush, gear, cloud, code block).
    She runs once shortly after the page loads, then again every so often.
    The coffee cup button in the nav gives her a coffee break: she sits in place and sips.
    The choice is remembered. When a page loads, a callout under the button says how to stop her.
@@ -11,6 +11,7 @@
    and add  <script src="mia-runner.js" defer></script>  after theme.js on each page. */
 (function () {
   var KEY = 'mia-coffee-break', TIP_KEY = 'mia-coffee-tip';
+  var ART = '?v=f102d56c';          /* change this whenever the pictures of her change */
   var RUN_FRAMES = 16, SIT_FRAMES = 48;
   var SPEED = 115;              /* px per second */
   var FIRST_DELAY = 1200;       /* ms after load */
@@ -22,16 +23,16 @@
 
   var css = '' +
     '.mia-runner{position:absolute;left:0;bottom:0;z-index:-1;pointer-events:none;' +
-    '--mw:294px;--sw:56px;width:var(--mw);height:84px;background-repeat:no-repeat;background-size:auto 100%;' +
+    '--mw:301px;--sw:56px;width:var(--mw);height:84px;background-repeat:no-repeat;background-size:auto 100%;' +
     'opacity:0;transition:opacity .35s ease;will-change:transform}' +
     '.mia-runner.is-shown{opacity:1}' +
-    '.mia-runner.is-running{background-image:url(' + base + 'img/mia-run.webp);animation:mia-run .62s steps(' + RUN_FRAMES + ') infinite}' +
-    '.mia-runner.is-sitting{background-image:url(' + base + 'img/mia-train.webp)}' +
+    '.mia-runner.is-running{background-image:url(' + base + 'img/mia-run.webp' + ART + ');animation:mia-run .62s steps(' + RUN_FRAMES + ') infinite}' +
+    '.mia-runner.is-sitting{background-image:url(' + base + 'img/mia-train.webp' + ART + ')}' +
     '.mia-runner.is-sitting::after{content:"";position:absolute;right:0;top:0;width:var(--sw);height:100%;' +
-    'background:url(' + base + 'img/mia-sit.webp) 0 0/auto 100% no-repeat;animation:mia-sit 3.2s steps(' + SIT_FRAMES + ') infinite}' +
+    'background:url(' + base + 'img/mia-sit.webp' + ART + ') 0 0/auto 100% no-repeat;animation:mia-sit 3.2s steps(' + SIT_FRAMES + ') infinite}' +
     '@keyframes mia-run{from{background-position:0 0}to{background-position:calc(var(--mw) * -' + RUN_FRAMES + ') 0}}' +
     '@keyframes mia-sit{from{background-position:0 0}to{background-position:calc(var(--sw) * -' + SIT_FRAMES + ') 0}}' +
-    '@media (max-width:900px){.mia-runner{--mw:168px;--sw:32px;height:48px}}' +
+    '@media (max-width:900px){.mia-runner{--mw:172px;--sw:32px;height:48px}}' +
     '@media (prefers-reduced-motion:reduce){.mia-runner.is-sitting::after{animation:none}}' +
     '.mia-coffee{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--border);background:transparent;' +
     'color:var(--white);display:inline-flex;align-items:center;justify-content:center;padding:0;margin-left:12px;' +
@@ -114,13 +115,13 @@
     if (menu) menu.addEventListener('click', function () { tip.classList.remove('on'); btn.classList.remove('is-tipped'); });
 
     /* preload both sprite sheets */
-    [base + 'img/mia-run.webp', base + 'img/mia-sit.webp', base + 'img/mia-train.webp'].forEach(function (u) { var i = new Image(); i.src = u; });
+    [base + 'img/mia-run.webp' + ART, base + 'img/mia-sit.webp' + ART, base + 'img/mia-train.webp' + ART].forEach(function (u) { var i = new Image(); i.src = u; });
 
     var pref = saved(KEY);
     var sitting = pref ? pref === 'sit' : calm.matches;
     var x = 0, running = false, last = 0, timer = 0;
 
-    function w() { return mia.offsetWidth || 294; }
+    function w() { return mia.offsetWidth || 301; }
     function navW() { return nav.clientWidth; }
     function place() { mia.style.transform = 'translateX(' + Math.round(x) + 'px)'; }
     function label() {
