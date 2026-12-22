@@ -3,12 +3,14 @@
    tablet, pencil, cloud, code block).
    She runs once shortly after the page loads, then again every so often.
    The coffee cup button in the nav gives her a coffee break: she sits in place and sips.
-   The choice is remembered. Visitors who prefer reduced motion get the coffee break by default.
+   The choice is remembered. On her first run a callout under the button says how to stop her;
+   it goes away when the run ends, and for good once the visitor closes it or uses the button.
+   Visitors who prefer reduced motion get the coffee break by default.
 
    Setup: put this file next to theme.js, put mia-run.webp, mia-sit.webp and mia-train.webp in img/,
    and add  <script src="mia-runner.js" defer></script>  after theme.js on each page. */
 (function () {
-  var KEY = 'mia-coffee-break';
+  var KEY = 'mia-coffee-break', TIP_KEY = 'mia-coffee-tip';
   var RUN_FRAMES = 16, SIT_FRAMES = 48;
   var SPEED = 115;              /* px per second */
   var FIRST_DELAY = 1200;       /* ms after load */
@@ -38,13 +40,26 @@
     '.mia-coffee[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}' +
     '.mia-coffee:focus-visible{outline:2px solid var(--accent);outline-offset:3px}' +
     '.mia-coffee svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}' +
-    '@media (max-width:900px){.mia-coffee{width:36px;height:36px;margin-left:10px}}';
+    '@media (max-width:900px){.mia-coffee{width:36px;height:36px;margin-left:10px}}' +
+    '.mia-tip{position:absolute;top:calc(100% + 12px);width:252px;display:flex;align-items:flex-start;gap:6px;padding:14px 8px 14px 18px;' +
+    'border-radius:16px;background:var(--white);color:var(--black);font-size:.92rem;line-height:1.4;box-shadow:0 18px 40px -14px rgba(0,0,0,.5);' +
+    'opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .3s,transform .3s,visibility .3s}' +
+    '.mia-tip.on{opacity:1;visibility:visible;transform:none}' +
+    '.mia-tip::before{content:"";position:absolute;top:-6px;right:var(--tip,20px);width:14px;height:14px;margin-right:-7px;border-radius:3px;background:inherit;transform:rotate(45deg)}' +
+    '.mia-tip p{margin:0;flex:1}.mia-tip b{display:block;font-weight:700}' +
+    '.mia-tip button{flex:none;width:32px;height:32px;margin-top:-5px;border:0;border-radius:50%;background:none;color:inherit;font:inherit;font-size:1.25rem;line-height:1}' +
+    '.mia-tip button:focus-visible{outline:2px solid currentColor;outline-offset:-2px}' +
+    '.mia-coffee.is-tipped{border-color:var(--accent);color:var(--accent);animation:mia-ring 1.6s ease-out infinite}' +
+    '@keyframes mia-ring{from{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 55%,transparent)}to{box-shadow:0 0 0 14px transparent}}' +
+    '@media (hover:none),(pointer:coarse){.mia-tip button{cursor:pointer}}' +
+    '@media (max-width:640px){.mia-tip{display:none}}' +
+    '@media (prefers-reduced-motion:reduce){.mia-tip{transition:none}.mia-coffee.is-tipped{animation:none}}';
 
   var CUP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h12v5a5 5 0 01-5 5H9a5 5 0 01-5-5z"/>' +
     '<path d="M16 10h1.5a2.5 2.5 0 010 5H16"/><path d="M8 3c-.6.8-.6 1.7 0 2.5M12 3c-.6.8-.6 1.7 0 2.5"/></svg>';
 
-  function saved() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
-  function save(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+  function saved(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function save(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 
   document.addEventListener('DOMContentLoaded', function () {
     var nav = document.querySelector('nav');
@@ -66,10 +81,40 @@
     var toggle = nav.querySelector('.theme-toggle');
     if (toggle) nav.insertBefore(btn, toggle); else nav.appendChild(btn);
 
+    /* the callout that points at the cup */
+    var tip = document.createElement('div');
+    tip.className = 'mia-tip';
+    tip.innerHTML = '<p><b>Want her to stop running?</b>Click the coffee cup and she\'ll take a break.</p><button type="button" aria-label="Close this tip">&times;</button>';
+    btn.insertAdjacentElement('afterend', tip);
+    var tipDone = saved(TIP_KEY) === 'done' || saved(KEY) !== null;
+    function aimTip() {
+      var n = nav.getBoundingClientRect(), c = btn.getBoundingClientRect();
+      var mid = n.right - (c.left + c.width / 2), right = Math.max(12, mid - 126);
+      tip.style.right = right + 'px';
+      tip.style.setProperty('--tip', (mid - right) + 'px');
+    }
+    function showTip() {
+      if (tipDone || !btn.offsetWidth) return;
+      aimTip(); tip.classList.add('on'); btn.classList.add('is-tipped');
+    }
+    /* keep it open while someone is reading it or has the focus on it */
+    function hideTip() {
+      if (tip.matches(':hover') || tip.contains(document.activeElement)) { setTimeout(hideTip, 1000); return; }
+      tip.classList.remove('on'); btn.classList.remove('is-tipped');
+    }
+    function endTip() {
+      tipDone = true; save(TIP_KEY, 'done');
+      tip.classList.remove('on'); btn.classList.remove('is-tipped');
+    }
+    tip.querySelector('button').addEventListener('click', function () { btn.focus({ preventScroll: true }); endTip(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && tip.classList.contains('on')) endTip(); });
+    var menu = nav.querySelector('.nav-menu');
+    if (menu) menu.addEventListener('click', function () { tip.classList.remove('on'); btn.classList.remove('is-tipped'); });
+
     /* preload both sprite sheets */
     [base + 'img/mia-run.webp', base + 'img/mia-sit.webp', base + 'img/mia-train.webp'].forEach(function (u) { var i = new Image(); i.src = u; });
 
-    var pref = saved();
+    var pref = saved(KEY);
     var sitting = pref ? pref === 'sit' : calm.matches;
     var x = 0, running = false, last = 0, timer = 0;
 
@@ -88,7 +133,7 @@
       last = now;
       x += SPEED * (mia.offsetHeight / 84) * dt; /* same pace relative to her size on every screen */
       place();
-      if (x > navW() + 4) { stopRun(); schedule(GAP_MIN + Math.random() * (GAP_MAX - GAP_MIN)); return; }
+      if (x > navW() + 4) { stopRun(); tipDone = true; hideTip(); schedule(GAP_MIN + Math.random() * (GAP_MAX - GAP_MIN)); return; }
       requestAnimationFrame(tick);
     }
     function startRun(fromX) {
@@ -109,6 +154,7 @@
         if (sitting) return;
         if (document.hidden) { schedule(3000); return; }
         startRun(-w() - 4);
+        showTip();
       }, ms);
     }
     /* the middle of the open space between the logo and the first control on the right */
@@ -117,7 +163,7 @@
       var logo = nav.querySelector('.nav-logo');
       if (logo) left = logo.getBoundingClientRect().right - nr.left;
       Array.prototype.forEach.call(nav.children, function (el) {
-        if (el === logo || el === mia) return;
+        if (el === logo || el === mia || el === tip) return;
         var r = el.getBoundingClientRect();
         if (r.width && r.left - nr.left > left) right = Math.min(right, r.left - nr.left);
       });
@@ -137,12 +183,14 @@
 
     btn.addEventListener('click', function () {
       sitting = !sitting;
-      save(sitting ? 'sit' : 'run');
+      save(KEY, sitting ? 'sit' : 'run');
+      endTip();
       label();
       if (sitting) sit(); else startRun(x);
     });
     window.addEventListener('resize', function () {
       if (sitting) { x = Math.max(8, Math.min(x, navW() - w() - 8)); place(); }
+      aimTip();
     });
 
     label();
