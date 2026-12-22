@@ -237,20 +237,11 @@
   @media (prefers-reduced-motion: reduce) { .g-arrow svg { animation: none; } }
   .g-door { display: flex; flex-direction: column; align-items: center; background: none; border: 0; padding: 0; color: inherit; font: inherit; justify-self: center; width: min(100%, 420px); }
   .g-sign { font-family: 'Gloock', Georgia, serif; font-size: 1.15rem; letter-spacing: 3px; text-transform: uppercase; padding: 10px 22px; border: 1px solid rgba(var(--fg), .2); margin-bottom: 18px; background: var(--mid); }
-  .g-frame { position: relative; display: block; width: 100%; aspect-ratio: 3 / 4; padding: 14px 14px 0; background: linear-gradient(145deg, var(--wood-hi), var(--wood)); border-radius: 160px 160px 0 0; perspective: 1200px; box-shadow: 0 40px 60px -30px rgba(0,0,0,.55); }
-  .g-glow { position: absolute; inset: 14px 14px 0; border-radius: 146px 146px 0 0; background: radial-gradient(ellipse 60% 50% at 50% 40%, #fff3d6, #e8c98f 55%, #b98a4a); overflow: hidden; }
-  html[data-theme="dark"] .g-glow { background: radial-gradient(ellipse 60% 50% at 50% 40%, #ffe7b5, #c99a55 55%, #6d4a22); }
-  .g-leaf { position: absolute; top: 14px; bottom: 0; width: calc(50% - 14px); background: linear-gradient(160deg, #6b4c33, #3b291b); transition: transform .9s cubic-bezier(.22,1,.36,1); box-shadow: inset 0 0 0 1px rgba(0,0,0,.25); }
-  .g-leaf.l { left: 14px; border-radius: 146px 0 0 0; transform-origin: left center; }
-  .g-leaf.r { right: 14px; border-radius: 0 146px 0 0; transform-origin: right center; }
-  .g-leaf::before { content: ''; position: absolute; inset: 18% 16% 42%; border-radius: inherit; background: linear-gradient(160deg, rgba(255,240,210,.55), rgba(255,240,210,.12)); box-shadow: inset 0 0 0 3px rgba(0,0,0,.25); }
-  .g-leaf::after { content: ''; position: absolute; left: 16%; right: 16%; top: 64%; bottom: 10%; box-shadow: inset 0 0 0 3px rgba(0,0,0,.22); }
-  .g-leaf i { position: absolute; top: 56%; width: 8px; height: 46px; border-radius: 4px; background: linear-gradient(90deg, #f4d27a, #b8892e); }
-  .g-leaf.l i { right: 12px; } .g-leaf.r i { left: 12px; }
-  .g-door:hover .g-leaf.l, .g-door:focus-visible .g-leaf.l { transform: rotateY(-28deg); }
-  .g-door:hover .g-leaf.r, .g-door:focus-visible .g-leaf.r { transform: rotateY(28deg); }
-  .g-door:focus-visible { outline: none; } .g-door:focus-visible .g-frame { outline: 2px solid var(--accent); outline-offset: 6px; }
-  .g-mat { display: block; width: 76%; padding: 8px 0; text-align: center; font-family: 'Syne', sans-serif; font-weight: 700; font-size: .66rem; letter-spacing: 4px; text-transform: uppercase; color: #f5f2ee; background: #7a2a14; border-radius: 0 0 8px 8px; }
+  /* The door itself is the same one the case studies use: see .cg-door in case-gallery.css */
+  .g-door.cg-door { display: flex; }
+  .g-door .cg-frame { width: 100%; }
+  .g-door .cg-leaf::after { width: 7px; }
+  .g-mat { display: block; width: 76%; padding: 8px 0; text-align: center; font-family: 'Syne', sans-serif; font-weight: 700; font-size: .66rem; letter-spacing: 4px; text-transform: uppercase; color: #f5f2ee; background: var(--room2); border-radius: 0 0 8px 8px; }
 
   /* ===== WALK-IN ROOM ===== */
   .walkin {
@@ -318,14 +309,6 @@
   }
 
   /* Doors you walk through */
-  .w-doors { position: absolute; inset: 0; z-index: 3; perspective: 1400px; pointer-events: none; display: flex; }
-  .w-door { flex: 1; position: relative; background: linear-gradient(160deg, #6b4c33, #2e2015); transition: transform 1.3s cubic-bezier(.6,.05,.25,1) .15s, opacity .5s 1s; box-shadow: inset 0 0 0 2px rgba(0,0,0,.3); }
-  .w-door::before { content: ''; position: absolute; inset: 12% 18% 46%; background: linear-gradient(160deg, rgba(255,240,210,.5), rgba(255,240,210,.1)); box-shadow: inset 0 0 0 4px rgba(0,0,0,.25); }
-  .w-door i { position: absolute; top: 55%; width: 10px; height: 70px; border-radius: 5px; background: linear-gradient(90deg, #f4d27a, #b8892e); }
-  .w-door.l { transform-origin: left center; } .w-door.l i { right: 20px; }
-  .w-door.r { transform-origin: right center; } .w-door.r i { left: 20px; }
-  .w-doors.open .w-door.l { transform: rotateY(-100deg); opacity: 0; }
-  .w-doors.open .w-door.r { transform: rotateY(100deg); opacity: 0; }
 
   /* HUD */
   .w-hud { position: absolute; left: 0; right: 0; z-index: 2; display: flex; align-items: center; padding: 18px 24px; pointer-events: none; }
@@ -357,7 +340,7 @@
     .w-map button::before { content: ''; display: block; width: 8px; height: 8px; margin: auto; border-radius: 50%; background: currentColor; }
     .w-hint { white-space: normal; width: 86%; text-align: center; bottom: 92px; font-size: .78rem; }
   }
-  @media (prefers-reduced-motion: reduce) { .w-room, .w-door, .g-leaf { transition-duration: .01s !important; } }
+  @media (prefers-reduced-motion: reduce) { .w-room { transition-duration: .01s !important; } }
 
   /* FOOTER */
   footer { padding: 32px 48px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; background: var(--black); }
@@ -393,6 +376,7 @@
 </style>
 <link rel="stylesheet" href="theme.css">
 <link rel="stylesheet" href="flow.css">
+<link rel="stylesheet" href="case-gallery.css">
 <script src="theme.js"></script>
 <script src="mia-runner.js" defer></script>
 <script src="flow.js" defer></script>
@@ -458,9 +442,9 @@
       <p class="section-intro reveal">Four rooms of paintings, cake and screen time. Step through the doors, turn to look around, and get up close with anything that catches your eye.</p>
       <button type="button" class="g-arrow reveal" data-enter aria-label="Step inside the gallery"><svg viewBox="0 0 120 24" aria-hidden="true"><path d="M2 12h112M100 2l14 10-14 10"/></svg></button>
     </div>
-    <button type="button" class="g-door reveal" data-enter>
+    <button type="button" class="g-door cg-door reveal" data-cg="about" data-enter>
       <span class="g-sign">The Mia Young Gallery</span>
-      <span class="g-frame"><span class="g-glow"></span><span class="g-leaf l"><i></i></span><span class="g-leaf r"><i></i></span></span>
+      <span class="cg-frame"><span class="cg-peek" style="background-image:url('img/gallery/p-abstract-brown-blue.jpg')"></span><span class="cg-leaf l"></span><span class="cg-leaf r"></span></span>
       <span class="g-mat">Welcome</span>
     <span class="sr-only">: open the doors and step inside</span></button>
   </div>
@@ -634,7 +618,7 @@
       <div class="w-ceil"></div>
     </div>
   </div>
-  <div class="w-doors" id="wDoors" aria-hidden="true"><div class="w-door l"><i></i></div><div class="w-door r"><i></i></div></div>
+  <div class="cg-entry" id="wDoors" data-cg="about" aria-hidden="true"><i></i><i></i></div>
   <div class="w-hud w-top">
     <div class="w-where"><small>You are in</small><b id="wWhere">Main Hall</b></div>
     <button type="button" class="w-exit" id="wExit">Leave gallery <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
