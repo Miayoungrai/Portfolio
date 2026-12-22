@@ -3,8 +3,8 @@
    tablet, pencil, cloud, code block).
    She runs once shortly after the page loads, then again every so often.
    The coffee cup button in the nav gives her a coffee break: she sits in place and sips.
-   The choice is remembered. On her first run a callout under the button says how to stop her;
-   it goes away when the run ends, and for good once the visitor closes it or uses the button.
+   The choice is remembered. When a page loads, a callout under the button says how to stop her.
+   It goes away when that run ends. Closing it, or using the button, hides it for the rest of the visit.
    Visitors who prefer reduced motion get the coffee break by default.
 
    Setup: put this file next to theme.js, put mia-run.webp, mia-sit.webp and mia-train.webp in img/,
@@ -60,6 +60,8 @@
 
   function saved(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function save(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function tipClosed() { try { return sessionStorage.getItem(TIP_KEY) === 'done'; } catch (e) { return false; } }
+  function closeTip() { try { sessionStorage.setItem(TIP_KEY, 'done'); } catch (e) {} }
 
   document.addEventListener('DOMContentLoaded', function () {
     var nav = document.querySelector('nav');
@@ -86,7 +88,7 @@
     tip.className = 'mia-tip';
     tip.innerHTML = '<p><b>Want her to stop running?</b>Click the coffee cup and she\'ll take a break.</p><button type="button" aria-label="Close this tip">&times;</button>';
     btn.insertAdjacentElement('afterend', tip);
-    var tipDone = saved(TIP_KEY) === 'done' || saved(KEY) !== null;
+    var tipDone = tipClosed();
     function aimTip() {
       var n = nav.getBoundingClientRect(), c = btn.getBoundingClientRect();
       var mid = n.right - (c.left + c.width / 2), right = Math.max(12, mid - 126);
@@ -103,7 +105,7 @@
       tip.classList.remove('on'); btn.classList.remove('is-tipped');
     }
     function endTip() {
-      tipDone = true; save(TIP_KEY, 'done');
+      tipDone = true; closeTip();
       tip.classList.remove('on'); btn.classList.remove('is-tipped');
     }
     tip.querySelector('button').addEventListener('click', function () { btn.focus({ preventScroll: true }); endTip(); });
