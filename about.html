@@ -605,6 +605,8 @@
   </div>
 </section>
 
+</main>
+
 <!-- WALK-IN GALLERY (3D room) -->
 <div class="walkin" id="walkin" role="dialog" aria-modal="true" aria-label="The Mia Young Gallery, walk-in view" hidden>
   <div class="w-scene" id="wScene">
@@ -671,7 +673,6 @@
 </div>
 
 <!-- FOOTER -->
-</main>
 <footer>
   <span class="footer-copy">© 2026 Mia Designer</span>
   <a href="index.html" class="footer-logo">MIA<span>.</span></a>
@@ -818,7 +819,8 @@
       if (e) e.preventDefault();
       opener = document.activeElement;
       w.hidden = false; document.body.classList.add('in-gallery');
-      hidden = Array.prototype.slice.call(document.body.children).filter(function (el) { return el !== w && el !== viewer && !el.classList.contains('cursor') && !el.classList.contains('cursor-ring') && el.tagName !== 'SCRIPT' && !el.hasAttribute('inert'); });
+      // Make the page behind the gallery inert, but never an element that holds the gallery or viewer
+      hidden = Array.prototype.slice.call(document.body.children).filter(function (el) { return !el.contains(w) && !(viewer && el.contains(viewer)) && !el.classList.contains('cursor') && !el.classList.contains('cursor-ring') && el.tagName !== 'SCRIPT' && !el.hasAttribute('inert'); });
       hidden.forEach(function (el) { el.setAttribute('inert', ''); });
       turn = 0; yaw = 0; pitch = 0; back = reduce ? 0 : 0; size();
       back = reduce ? 0 : W * 0.9; w.classList.add('entering'); room.style.transition = 'none'; apply(); update();
