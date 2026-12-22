@@ -13,7 +13,7 @@
     },
     {
       id: 'roomcraft', name: 'RoomCraft', kind: 'An app for planning your room', page: 'roomcraft-case-study.html',
-      problem: { img: 'roomcraft-problem.jpg', title: '11 boxes before any fun', text: 'New users met a long form first, and 38% gave up right there.' },
+      problem: { img: 'roomcraft-problem.jpg', title: '11 boxes before any fun', text: 'New users met a long form first, and 52% gave up right there.' },
       idea: { img: 'roomcraft-idea.jpg', title: 'Start with a style, not a tape measure', text: '18 interviews agreed: people begin with inspiration, not dimensions.' },
       design: { a: 'roomcraft-before.jpg', b: 'roomcraft-after.jpg', la: 'Wireframe', lb: 'Final', title: 'Pick a style, see your room', text: 'Drag to watch the wireframes become the finished app.' },
       result: { hero: '4.6★', size: 5.2, title: 'From 2.1 stars to 4.6', text: 'Six weeks after launch.', stats: [['4.6★', 'app store rating'], ['89%', 'finished the task'], ['15%', 'drop off'], ['+28%', '7 day retention']] }
@@ -155,7 +155,12 @@
     if (!fromHistory) { if (pushed) history.back(); else setHash(''); }
     pushed = false;
     if (opener && opener !== document.body && opener.focus) opener.focus({ preventScroll: true });
-    else doors[at()].focus({ preventScroll: true });
+    else {
+      // The door of this room may be filtered out: fall back to one that is showing
+      var d = doors[at()];
+      if (d.parentNode.hidden) d = document.querySelector('.cg-doors li:not([hidden]) .cg-door') || d;
+      d.focus({ preventScroll: true });
+    }
   }
 
   /* ---------- Viewer ---------- */

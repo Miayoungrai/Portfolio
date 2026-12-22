@@ -3,8 +3,11 @@
    told in four pictures: Problem, Idea, Design, Result. Built by case-gallery.js. */
 
 /* ---------- The four doors ---------- */
-.cg-doors { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; margin: -16px 0 72px; padding: 0; list-style: none; }
-.cg-doors li { display: block; }
+.cg-doors { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; margin: 0; padding: 0; list-style: none; }
+.cg-doors li { display: block; animation: cgDoorIn .5s cubic-bezier(.22,1,.36,1); }
+.cg-doors li[hidden] { display: none; }
+@keyframes cgDoorIn { from { opacity: 0; transform: translateY(14px); } }
+@media (prefers-reduced-motion: reduce) { .cg-doors li { animation: none; } }
 .cg-door { display: block; color: var(--white); text-decoration: none; text-align: center; }
 /* Modern arches: slim steel frame, tinted fluted glass, one long bar handle per leaf.
    The project shows softly through the glass until the doors open. */
@@ -25,8 +28,8 @@ html[data-theme="dark"] .cg-frame { background: #8d9096; }
 .cg-door:focus-visible .cg-frame { outline: 3px solid var(--accent); outline-offset: 5px; }
 .cg-name { display: block; margin-top: 16px; font-family: 'Gloock', Georgia, serif; font-size: clamp(1.15rem, 1.7vw, 1.5rem); line-height: 1.2; }
 .cg-kind { display: block; margin-top: 2px; font-size: .9rem; color: var(--muted); }
-@media (max-width: 900px) { .cg-doors { gap: 18px; margin: 0 0 56px; } }
-@media (max-width: 600px) { .cg-doors { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 20px; margin: 0 0 56px; } }
+@media (max-width: 900px) { .cg-doors { gap: 18px; } }
+@media (max-width: 600px) { .cg-doors { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 20px; } }
 
 /* One colour per room, shared by its door, wall and viewer */
 [data-cg="copilot"]   { --room: #2f4f86; --room2: #1c3159; }
