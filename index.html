@@ -275,79 +275,8 @@
 
   /* CASE STUDIES */
   #case-studies { background: var(--black); }
-  .case-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
-  .case-card {
-    position: relative;
-    overflow: hidden;
-    background: var(--mid);
-    aspect-ratio: 4/3;
-    cursor: none;
-  }
-  .case-card:first-child { grid-column: 1 / -1; aspect-ratio: 16/7; }
-  .case-bg {
-    position: absolute; inset: 0;
-    transition: transform 0.6s cubic-bezier(0.25,0.46,0.45,0.94);
-  }
-  .case-card:hover .case-bg { transform: scale(1.05); }
-  .case-bg-1 { background: linear-gradient(135deg, #1a0a2e 0%, #3d1a6e 50%, #1a0a2e 100%); }
-  .case-bg-2 { background: linear-gradient(135deg, #0a1a2e 0%, #1a3d6e 50%, #0a1a2e 100%); }
-  .case-bg-3 { background: linear-gradient(135deg, #0a2e1a 0%, #1a6e3d 50%, #0a2e1a 100%); }
-  .case-bg-4 { background: linear-gradient(135deg, #050b14 0%, #0f3a6e 50%, #050b14 100%); }
-  .case-shapes {
-    position: absolute; inset: 0;
-    overflow: hidden;
-    opacity: 0.3;
-  }
-  .shape {
-    position: absolute;
-    border-radius: 50%;
-  }
   .s1 { width: 300px; height: 300px; background: var(--accent); top: -80px; right: -80px; opacity: 0.15; filter: blur(60px); }
   .s2 { width: 200px; height: 200px; background: var(--accent2); bottom: 20px; left: 20px; opacity: 0.1; filter: blur(40px); }
-  .case-content {
-    position: absolute; inset: 0;
-    display: flex; flex-direction: column; justify-content: flex-end;
-    padding: 40px;
-    background: linear-gradient(to top, rgba(10,10,10,0.94) 0%, rgba(10,10,10,0.78) 42%, rgba(10,10,10,0.3) 100%);
-  }
-  .case-tag {
-    font-family: 'Syne', sans-serif;
-    font-size: 0.65rem;
-    font-weight: 700;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 10px;
-  }
-  .case-title {
-    font-family: 'Gloock', Georgia, serif;
-    font-size: clamp(28px, 3.5vw, 48px);
-    line-height: 1;
-    margin-bottom: 12px;
-  }
-  .case-desc {
-    font-size: 0.9rem;
-    color: rgba(var(--fg),0.6);
-    max-width: 500px;
-    margin-bottom: 24px;
-    font-weight: 300;
-  }
-  .case-link {
-    display: inline-flex; align-items: center; gap: 10px;
-    font-family: 'Syne', sans-serif;
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--white);
-    text-decoration: none;
-    border-bottom: 1px solid var(--accent);
-    padding-bottom: 2px;
-    transition: color 0.2s;
-  }
-  .case-link::after { content: '→'; transition: transform 0.2s; }
-  .case-link:hover { color: var(--accent); }
-  .case-link:hover::after { transform: translateX(4px); }
 
   /* SKILLS */
   #skills { background: var(--mid); }
@@ -551,8 +480,6 @@
     #hero { padding: 120px 24px 60px; }
     section { padding: 80px 24px; }
     #about, #contact { grid-template-columns: 1fr; gap: 40px; }
-    .case-grid { grid-template-columns: 1fr; }
-    .case-card:first-child { grid-column: 1; aspect-ratio: 4/3; }
     .skills-grid { grid-template-columns: 1fr 1fr; }
     footer { flex-direction: column; gap: 16px; padding: 24px; }
     .nav-links { display: none; }
@@ -609,17 +536,6 @@
   .focus-item svg { width:26px; height:26px; stroke:var(--accent); fill:none; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; margin-bottom:10px; }
   .focus-item b { display:block; font-family:'Syne',sans-serif; font-size:.68rem; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:4px; }
   .focus-item span { font-size:.8rem; color:var(--muted); line-height:1.5; display:block; }
-
-  .case-img { position:absolute; inset:0; background-size:cover; background-position:center; opacity:.34; mix-blend-mode:luminosity; transition:opacity .5s, transform .6s cubic-bezier(0.25,0.46,0.45,0.94); }
-  .case-card:hover .case-img { opacity:.7; transform:scale(1.05); }
-  .case-card:first-child .case-img { background-size:auto 76%; background-repeat:no-repeat; background-position:right 5% center; mix-blend-mode:normal; opacity:.95; }
-  .case-card:first-child .case-content { background: linear-gradient(to right, rgba(10,10,10,0.9) 0%, rgba(10,10,10,0.55) 45%, transparent 70%); }
-  .case-card:first-child:hover .case-img { opacity:1; }
-  .plat { position:absolute; top:22px; right:22px; z-index:3; display:inline-flex; align-items:center; gap:8px; padding:7px 14px 7px 10px; border-radius:999px; background:rgba(10,10,10,.62); backdrop-filter:blur(8px); border:1px solid rgba(255,255,255,.16); font-family:'Syne',sans-serif; font-size:.58rem; font-weight:700; letter-spacing:1.6px; text-transform:uppercase; color:#f5f2ee; }
-  .plat svg { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
-  .plat.sf svg { stroke:#35c3f0; }
-  .case-chips { display:flex; flex-wrap:wrap; gap:6px; margin:-8px 0 20px; }
-  .case-chips span { font-family:'Syne',sans-serif; font-size:.58rem; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; padding:4px 10px; border:1px solid rgba(var(--fg),.22); border-radius:20px; color:rgba(var(--fg),.75); background:rgba(10,10,10,.4); }
 
   .skill-filters { display:flex; flex-wrap:wrap; gap:10px; margin:-24px 0 40px; }
   .sf-btn { font-family:'Syne',sans-serif; font-size:.7rem; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:10px 20px; border:1px solid var(--border); background:transparent; color:var(--muted); transition:all .2s; }
@@ -729,116 +645,31 @@
   <div class="section-label reveal">Selected Work</div>
   <h2 class="section-title reveal">Case Studies</h2>
 
+  <div class="work-tabs reveal" role="group" aria-label="Show case studies">
+    <button type="button" data-show="all" aria-pressed="true" aria-controls="caseDoors">All work <span>4</span></button>
+    <button type="button" data-show="sf" aria-pressed="false" aria-controls="caseDoors">Salesforce &amp; AI <span>1</span></button>
+    <button type="button" data-show="ux" aria-pressed="false" aria-controls="caseDoors">UX &amp; Product<i class="tl"> Design</i> <span>3</span></button>
+  </div>
+
   <!-- Walk-in gallery doors (see case-gallery.js) -->
-  <ul class="cg-doors reveal" aria-label="Case study gallery">
-    <li><a class="cg-door" href="ai-copilot-case-study.html" data-cg="copilot">
+  <ul class="cg-doors reveal" id="caseDoors" aria-label="Case study gallery">
+    <li data-group="sf"><a class="cg-door" href="ai-copilot-case-study.html" data-cg="copilot">
       <span class="cg-frame"><span class="cg-peek" style="background-image:url('img/case-gallery/copilot-after.svg')"></span><span class="cg-leaf l"></span><span class="cg-leaf r"></span></span>
       <span class="cg-name">AI Support Copilot</span><span class="cg-kind">AI product design</span><span class="sr-only">Step inside the gallery room</span>
     </a></li>
-    <li><a class="cg-door" href="roomcraft-case-study.html" data-cg="roomcraft">
+    <li data-group="ux"><a class="cg-door" href="roomcraft-case-study.html" data-cg="roomcraft">
       <span class="cg-frame"><span class="cg-peek" style="background-image:url('img/case-gallery/roomcraft-after.jpg')"></span><span class="cg-leaf l"></span><span class="cg-leaf r"></span></span>
       <span class="cg-name">RoomCraft</span><span class="cg-kind">Mobile app</span><span class="sr-only">Step inside the gallery room</span>
     </a></li>
-    <li><a class="cg-door" href="jobtracker-case-study.html" data-cg="jobbrief">
+    <li data-group="ux"><a class="cg-door" href="jobtracker-case-study.html" data-cg="jobbrief">
       <span class="cg-frame"><span class="cg-peek" style="background-image:url('img/case-gallery/jobbrief-after.jpg')"></span><span class="cg-leaf l"></span><span class="cg-leaf r"></span></span>
       <span class="cg-name">Jobbrief</span><span class="cg-kind">AI mobile app</span><span class="sr-only">Step inside the gallery room</span>
     </a></li>
-    <li><a class="cg-door" href="luxury-furnishings-case-study.html" data-cg="luxury">
+    <li data-group="ux"><a class="cg-door" href="luxury-furnishings-case-study.html" data-cg="luxury">
       <span class="cg-frame"><span class="cg-peek" style="background-image:url('img/case-gallery/luxury-after.jpg')"></span><span class="cg-leaf l"></span><span class="cg-leaf r"></span></span>
       <span class="cg-name">Luxury Furnishings</span><span class="cg-kind">Ecommerce</span><span class="sr-only">Step inside the gallery room</span>
     </a></li>
   </ul>
-  <div class="work-tabs reveal" role="group" aria-label="Show case studies">
-    <button type="button" data-show="all" aria-pressed="true">All work <span>4</span></button>
-    <button type="button" data-show="sf" aria-pressed="false" aria-controls="work-salesforce">Salesforce &amp; AI <span>1</span></button>
-    <button type="button" data-show="ux" aria-pressed="false" aria-controls="work-ux">UX &amp; Product<i class="tl"> Design</i> <span>3</span></button>
-  </div>
-
-  <div class="work-split" id="workSplit" data-show="all">
-  <div class="case-group work-col" id="work-salesforce" data-col="sf">
-    <div class="case-group-head reveal">
-      <h3>Salesforce &amp; AI</h3>
-      <p>Enterprise work inside Salesforce: AI assistants, security, Flow and UAT.</p>
-    </div>
-    <div class="case-grid">
-
-    <div class="case-card reveal">
-      <span class="plat sf"><svg viewBox="0 0 24 24"><path d="M7 18a4 4 0 010-8 5 5 0 019.6-1A4.5 4.5 0 0117 18H7z"/></svg>Salesforce</span>
-      <div class="case-bg case-bg-4"></div>
-      <div class="case-img" style="background-image:url('img/copilot-combined.svg')"></div>
-      <div class="case-bg case-bg-4" style="background:none">
-        <div class="case-shapes"><div class="shape s1"></div><div class="shape s2"></div></div>
-      </div>
-      <div class="case-content">
-        <div class="case-tag">AI Product Design · 2026</div>
-        <h3 class="case-title">AI Support Triage Copilot</h3>
-        <p class="case-desc">Designed a human reviewed AI assistant inside Salesforce that drafts policy grounded replies, scores its own confidence, and escalates anything it cannot verify.</p>
-        <div class="case-chips"><span>Salesforce</span><span>Prompt Design</span><span>Python</span><span>Figma</span></div>
-        <a href="ai-copilot-case-study.html" class="case-link">View Case Study</a>
-      </div>
-    </div>
-
-    </div>
-  </div>
-
-  <div class="case-group case-group-ux work-col" id="work-ux" data-col="ux">
-    <div class="case-group-head reveal">
-      <h3>UX &amp; Product Design</h3>
-      <p>Research led redesigns for mobile apps and ecommerce.</p>
-    </div>
-    <div class="case-grid">
-
-    <div class="case-card reveal">
-      <span class="plat "><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg>Mobile app</span>
-      <div class="case-bg case-bg-1"></div>
-      <div class="case-img" style="background-image:url('img/thumb-roomcraft.jpg')"></div>
-      <div class="case-bg case-bg-1" style="background:none">
-        <div class="case-shapes"><div class="shape s1"></div><div class="shape s2"></div></div>
-      </div>
-      <div class="case-content">
-        <div class="case-tag">Home & Living App · 2024</div>
-        <h3 class="case-title">RoomCraft Redesign</h3>
-        <p class="case-desc">Redesigned an interior planning app's onboarding and room visualization flow, applying firsthand knowledge of how people envision spaces to bring drop off down to 15%.</p>
-        <div class="case-chips"><span>UX Research</span><span>Onboarding</span><span>Prototyping</span></div>
-        <a href="roomcraft-case-study.html" class="case-link">View Case Study</a>
-      </div>
-    </div>
-
-    <div class="case-card reveal">
-      <span class="plat "><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg>Mobile app</span>
-      <div class="case-bg case-bg-2"></div>
-      <div class="case-img" style="background-image:url('img/thumb-jobbrief.jpg')"></div>
-      <div class="case-bg case-bg-2" style="background:none">
-        <div class="case-shapes"><div class="shape s1"></div><div class="shape s2"></div></div>
-      </div>
-      <div class="case-content">
-        <div class="case-tag">Productivity · 2025</div>
-        <h3 class="case-title">Jobbrief Job Tracker</h3>
-        <p class="case-desc">Designed Jobbrief, an AI powered job search hub that connects LinkedIn, Indeed, and more into one smart pipeline that tells you exactly where to focus your energy.</p>
-        <div class="case-chips"><span>AI UX</span><span>Mobile App</span><span>Usability Testing</span></div>
-        <a href="jobtracker-case-study.html" class="case-link">View Case Study</a>
-      </div>
-    </div>
-
-    <div class="case-card reveal">
-      <span class="plat "><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8a3 3 0 016 0"/></svg>Ecommerce</span>
-      <div class="case-bg case-bg-3"></div>
-      <div class="case-img" style="background-image:url('img/thumb-luxury.jpg')"></div>
-      <div class="case-bg case-bg-3" style="background:none">
-        <div class="case-shapes"><div class="shape s1"></div><div class="shape s2"></div></div>
-      </div>
-      <div class="case-content">
-        <div class="case-tag">Ecommerce · 2023</div>
-        <h3 class="case-title">Luxury Furnishings Store</h3>
-        <p class="case-desc">Overhauled a high end furniture brand's checkout and product discovery experience, blending editorial aesthetics with intuitive UX, boosting conversion by 23%.</p>
-        <div class="case-chips"><span>Ecommerce</span><span>Checkout</span><span>Visual Design</span></div>
-        <a href="luxury-furnishings-case-study.html" class="case-link">View Case Study</a>
-      </div>
-    </div>
-
-    </div>
-  </div>
-  </div>
 </section>
 
 <!-- SKILLS -->
@@ -907,7 +738,7 @@
     if (curRing) { curRing.style.left = (e.clientX - 18) + 'px'; curRing.style.top = (e.clientY - 18) + 'px'; }
   });
 
-  document.querySelectorAll('a, button, .case-card, .skill-block').forEach(el => {
+  document.querySelectorAll('a, button, .skill-block').forEach(el => {
     el.addEventListener('mouseenter', () => {
       document.getElementById('cursor').style.width = '20px';
       document.getElementById('cursor').style.height = '20px';
@@ -924,24 +755,16 @@
     });
   });
 
-  // Case studies: tabs focus one group; on wide screens hovering a column also widens it
+  // Case studies: the filter bar shows only the doors in the chosen group
   (function () {
-    var split = document.getElementById('workSplit');
-    if (!split) return;
     var tabs = document.querySelectorAll('.work-tabs button');
+    var items = document.querySelectorAll('#caseDoors li');
     tabs.forEach(function (b) {
       b.addEventListener('click', function () {
         var v = b.dataset.show;
-        split.dataset.show = v;
         tabs.forEach(function (t) { t.setAttribute('aria-pressed', String(t === b)); });
+        items.forEach(function (li) { li.hidden = v !== 'all' && li.dataset.group !== v; });
       });
-    });
-    split.querySelectorAll('.case-group-head').forEach(function (h) {
-      h.setAttribute('tabindex', '0'); h.setAttribute('role', 'button');
-      var col = h.parentElement.dataset.col;
-      function pick() { var t = document.querySelector('.work-tabs button[data-show="' + (split.dataset.show === col ? 'all' : col) + '"]'); if (t) t.click(); }
-      h.addEventListener('click', pick);
-      h.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
     });
   })();
 

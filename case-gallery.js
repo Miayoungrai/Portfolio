@@ -155,7 +155,12 @@
     if (!fromHistory) { if (pushed) history.back(); else setHash(''); }
     pushed = false;
     if (opener && opener !== document.body && opener.focus) opener.focus({ preventScroll: true });
-    else doors[at()].focus({ preventScroll: true });
+    else {
+      // The door of this room may be filtered out: fall back to one that is showing
+      var d = doors[at()];
+      if (d.parentNode.hidden) d = document.querySelector('.cg-doors li:not([hidden]) .cg-door') || d;
+      d.focus({ preventScroll: true });
+    }
   }
 
   /* ---------- Viewer ---------- */
