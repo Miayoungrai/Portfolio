@@ -6,21 +6,19 @@
 .cg-doors { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; margin: -16px 0 72px; padding: 0; list-style: none; }
 .cg-doors li { display: block; }
 .cg-door { display: block; color: var(--white); text-decoration: none; text-align: center; }
-/* Modern arches: slim steel frame, frosted glass with a hint of the room's colour, one long
-   bar handle per leaf. The project is a soft blur behind the glass until the doors open. */
-:root { --frost: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .9 0 0 0 -.32'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"); }
+/* Modern arches: slim steel frame, tinted fluted glass, one long bar handle per leaf.
+   The project shows softly through the glass until the doors open. */
 .cg-frame { position: relative; display: block; aspect-ratio: 5 / 7; padding: 5px 5px 0; border-radius: 999px 999px 0 0; background: #17181a; perspective: 1000px; box-shadow: 0 34px 40px -30px rgba(0,0,0,.55); transition: box-shadow .5s; }
 .cg-peek { position: absolute; inset: 5px 5px 0; border-radius: inherit; overflow: hidden; background: #fff center / cover no-repeat; }
-.cg-peek::before { content: ''; position: absolute; inset: -16px; background: inherit; filter: blur(11px); transition: opacity .5s .1s; }
+.cg-peek::before { content: ''; position: absolute; inset: -16px; background: inherit; filter: blur(14px); transition: opacity .5s .1s; }
 .cg-door:hover .cg-peek::before, .cg-door:focus-visible .cg-peek::before { opacity: 0; }
-.cg-leaf { position: absolute; top: 5px; bottom: 0; width: calc(50% - 5px); overflow: hidden; background: var(--frost), linear-gradient(165deg, rgba(255,255,255,.62), rgba(255,255,255,.34) 55%, rgba(255,255,255,.46)), color-mix(in srgb, var(--room) 52%, transparent); -webkit-backdrop-filter: blur(9px); backdrop-filter: blur(9px); transition: transform .9s cubic-bezier(.22,1,.36,1); }
+.cg-leaf { position: absolute; top: 5px; bottom: 0; width: calc(50% - 5px); overflow: hidden; background: repeating-linear-gradient(90deg, rgba(255,255,255,.1) 0 1px, rgba(255,255,255,.03) 3px, rgba(0,0,0,.07) 7px, rgba(0,0,0,0) 8px), linear-gradient(165deg, color-mix(in srgb, var(--room) 72%, transparent), color-mix(in srgb, var(--room2) 88%, transparent)); transition: transform .9s cubic-bezier(.22,1,.36,1); }
 .cg-leaf.l { left: 5px; border-radius: 999px 0 0 0; transform-origin: left center; }
-.cg-leaf.r { right: 5px; border-left: 1px solid rgba(20,22,24,.7); border-radius: 0 999px 0 0; transform-origin: right center; }
-.cg-leaf::before { content: ''; position: absolute; inset: 0; background: linear-gradient(115deg, rgba(255,255,255,.45), transparent 38%); box-shadow: inset 0 0 14px rgba(255,255,255,.45); border-radius: inherit; }
-.cg-leaf::after { content: ''; position: absolute; top: 40%; bottom: 14%; width: 5px; border-radius: 5px; background: linear-gradient(90deg, #3a3c40, #17181a); box-shadow: 0 3px 7px rgba(0,0,0,.35); }
+.cg-leaf.r { right: 5px; border-left: 1px solid rgba(0,0,0,.6); border-radius: 0 999px 0 0; transform-origin: right center; }
+.cg-leaf::before { content: ''; position: absolute; inset: 0; background: linear-gradient(115deg, rgba(255,255,255,.26), transparent 42%); }
+.cg-leaf::after { content: ''; position: absolute; top: 40%; bottom: 14%; width: 5px; border-radius: 5px; background: linear-gradient(90deg, #fff, #c9ccd1); box-shadow: 0 2px 6px rgba(0,0,0,.4); }
 .cg-leaf.l::after { right: 11px; } .cg-leaf.r::after { left: 11px; }
 html[data-theme="dark"] .cg-frame { background: #8d9096; }
-html[data-theme="dark"] .cg-leaf::before { opacity: .5; }
 .cg-door:hover .l, .cg-door:focus-visible .l { transform: rotateY(-62deg); }
 .cg-door:hover .r, .cg-door:focus-visible .r { transform: rotateY(62deg); }
 .cg-door:focus-visible { outline: none; }
@@ -102,8 +100,8 @@ html[data-theme="dark"] .cg-base { background: linear-gradient(180deg, #4a4037, 
 /* Doors that swing open as you walk in */
 .cg-entry { position: absolute; inset: 0; z-index: 3; display: flex; perspective: 1400px; pointer-events: none; }
 .cg-entry[hidden] { display: none; }
-.cg-entry i { flex: 1; position: relative; box-shadow: inset 0 0 0 1px rgba(20,22,24,.45), inset 0 0 90px rgba(255,255,255,.4); background: var(--frost), linear-gradient(165deg, rgba(255,255,255,.6), rgba(255,255,255,.34) 55%, rgba(255,255,255,.46)), var(--room); transition: transform 1.3s cubic-bezier(.6,.05,.25,1) .1s, opacity .5s .9s; }
-.cg-entry i::after { content: ''; position: absolute; top: 30%; bottom: 20%; width: 10px; border-radius: 10px; background: linear-gradient(90deg, #3a3c40, #17181a); box-shadow: 0 4px 12px rgba(0,0,0,.35); }
+.cg-entry i { flex: 1; position: relative; box-shadow: inset 0 0 0 1px rgba(0,0,0,.4); background: repeating-linear-gradient(90deg, rgba(255,255,255,.08) 0 1px, rgba(255,255,255,.03) 7px, rgba(0,0,0,.07) 20px, rgba(0,0,0,0) 22px), linear-gradient(165deg, var(--room), var(--room2)); transition: transform 1.3s cubic-bezier(.6,.05,.25,1) .1s, opacity .5s .9s; }
+.cg-entry i::after { content: ''; position: absolute; top: 30%; bottom: 20%; width: 10px; border-radius: 10px; background: linear-gradient(90deg, #fff, #c9ccd1); box-shadow: 0 4px 12px rgba(0,0,0,.4); }
 .cg-entry i:first-child { transform-origin: left center; } .cg-entry i:first-child::after { right: 20px; }
 .cg-entry i:last-child { transform-origin: right center; } .cg-entry i:last-child::after { left: 20px; }
 .cg-entry.open i:first-child { transform: rotateY(-100deg); opacity: 0; }
