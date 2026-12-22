@@ -659,10 +659,12 @@
 </style>
 <link rel="stylesheet" href="theme.css">
 <link rel="stylesheet" href="flow.css">
+<link rel="stylesheet" href="case-gallery.css">
 <script src="theme.js"></script>
 <script src="mia-runner.js" defer></script>
 <script src="flow.js" defer></script>
 <script src="hero-canvas.js" defer></script>
+<script src="case-gallery.js" defer></script>
 </head>
 <body onmousemove="var d=document.getElementById('cursor');var r=document.getElementById('cursorRing');if(d){d.style.left=(event.clientX-6)+'px';d.style.top=(event.clientY-6)+'px';}if(r){r.style.left=(event.clientX-18)+'px';r.style.top=(event.clientY-18)+'px';}">
 
@@ -726,6 +728,26 @@
 <section id="case-studies">
   <div class="section-label reveal">Selected Work</div>
   <h2 class="section-title reveal">Case Studies</h2>
+
+  <!-- Walk-in gallery doors (see case-gallery.js) -->
+  <ul class="cg-doors reveal" aria-label="Case study gallery">
+    <li><a class="cg-door" href="ai-copilot-case-study.html" data-cg="copilot">
+      <span class="cg-frame"><span class="cg-peek" style="background-image:url('img/case-gallery/copilot-after.svg')"></span><span class="cg-leaf l"></span><span class="cg-leaf r"></span></span>
+      <span class="cg-name">AI Support Copilot</span><span class="cg-kind">AI product design</span><span class="sr-only">Step inside the gallery room</span>
+    </a></li>
+    <li><a class="cg-door" href="roomcraft-case-study.html" data-cg="roomcraft">
+      <span class="cg-frame"><span class="cg-peek" style="background-image:url('img/case-gallery/roomcraft-after.jpg')"></span><span class="cg-leaf l"></span><span class="cg-leaf r"></span></span>
+      <span class="cg-name">RoomCraft</span><span class="cg-kind">Mobile app</span><span class="sr-only">Step inside the gallery room</span>
+    </a></li>
+    <li><a class="cg-door" href="jobtracker-case-study.html" data-cg="jobbrief">
+      <span class="cg-frame"><span class="cg-peek" style="background-image:url('img/case-gallery/jobbrief-after.jpg')"></span><span class="cg-leaf l"></span><span class="cg-leaf r"></span></span>
+      <span class="cg-name">Jobbrief</span><span class="cg-kind">AI mobile app</span><span class="sr-only">Step inside the gallery room</span>
+    </a></li>
+    <li><a class="cg-door" href="luxury-furnishings-case-study.html" data-cg="luxury">
+      <span class="cg-frame"><span class="cg-peek" style="background-image:url('img/case-gallery/luxury-after.jpg')"></span><span class="cg-leaf l"></span><span class="cg-leaf r"></span></span>
+      <span class="cg-name">Luxury Furnishings</span><span class="cg-kind">Ecommerce</span><span class="sr-only">Step inside the gallery room</span>
+    </a></li>
+  </ul>
   <div class="work-tabs reveal" role="group" aria-label="Show case studies">
     <button type="button" data-show="all" aria-pressed="true">All work <span>4</span></button>
     <button type="button" data-show="sf" aria-pressed="false" aria-controls="work-salesforce">Salesforce &amp; AI <span>1</span></button>
@@ -776,7 +798,7 @@
       <div class="case-content">
         <div class="case-tag">Home & Living App · 2024</div>
         <h3 class="case-title">RoomCraft Redesign</h3>
-        <p class="case-desc">Redesigned an interior planning app's onboarding and room visualization flow, applying firsthand knowledge of how people envision spaces to reduce drop off by 38%.</p>
+        <p class="case-desc">Redesigned an interior planning app's onboarding and room visualization flow, applying firsthand knowledge of how people envision spaces to bring drop off down to 15%.</p>
         <div class="case-chips"><span>UX Research</span><span>Onboarding</span><span>Prototyping</span></div>
         <a href="roomcraft-case-study.html" class="case-link">View Case Study</a>
       </div>

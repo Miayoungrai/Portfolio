@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 675" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" text-anchor="middle" font-weight="700">
+<rect width="900" height="675" fill="#12203a"/>
+<g fill="none" stroke="#7f9ac8" stroke-width="6" stroke-linecap="round"><path d="M450 262v50M450 312C450 370 240 340 240 408M450 312C450 370 660 340 660 408"/></g>
+<rect x="250" y="70" width="400" height="192" rx="24" fill="#f6f1e6"/>
+<path d="M322 118h46l22 22v74h-68z" fill="none" stroke="#12203a" stroke-width="7" stroke-linejoin="round"/><path d="M340 160h32M340 184h32" stroke="#12203a" stroke-width="7" stroke-linecap="round"/>
+<text x="510" y="156" font-size="36" fill="#12203a">In the</text><text x="510" y="200" font-size="36" fill="#12203a">policy?</text>
+<rect x="80" y="412" width="320" height="180" rx="24" fill="#1f8a5b"/><text x="240" y="490" font-size="46" fill="#fff">Yes</text><text x="240" y="542" font-size="32" fill="#fff">Draft it, cite it</text>
+<rect x="500" y="412" width="320" height="180" rx="24" fill="#c23a14"/><text x="660" y="490" font-size="46" fill="#fff">No</text><text x="660" y="542" font-size="32" fill="#fff">Ask a human</text>
+</svg>
