@@ -16,7 +16,7 @@
       problem: { img: 'roomcraft-problem.jpg', title: '11 boxes before any fun', text: 'New users met a long form first, and 38% gave up right there.' },
       idea: { img: 'roomcraft-idea.jpg', title: 'Start with a style, not a tape measure', text: '18 interviews agreed: people begin with inspiration, not dimensions.' },
       design: { a: 'roomcraft-before.jpg', b: 'roomcraft-after.jpg', la: 'Wireframe', lb: 'Final', title: 'Pick a style, see your room', text: 'Drag to watch the wireframes become the finished app.' },
-      result: { hero: '4.6★', size: 5.2, title: 'From 2.1 stars to 4.6', text: 'Six weeks after launch.', stats: [['4.6★', 'app store rating'], ['−38%', 'drop off'], ['+52%', 'session length'], ['+28%', '7 day retention']] }
+      result: { hero: '4.6★', size: 5.2, title: 'From 2.1 stars to 4.6', text: 'Six weeks after launch.', stats: [['4.6★', 'app store rating'], ['89%', 'finished the task'], ['15%', 'drop off'], ['+28%', '7 day retention']] }
     },
     {
       id: 'jobbrief', name: 'Jobbrief', kind: 'An AI job search tracker', page: 'jobtracker-case-study.html',
