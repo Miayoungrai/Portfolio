@@ -3,18 +3,22 @@
    paintbrush, gear, cloud, code block).
    She runs once shortly after the page loads, then again every so often.
    The coffee cup button in the nav gives her a coffee break: she sits in place and sips.
-   The choice is remembered. When a page loads, a callout under the button says how to stop her.
-   It goes away when that run ends. Closing it, or using the button, hides it for the rest of the visit.
+   The choice is remembered. When a page loads, a callout under the button says how to stop her,
+   or how to get her running again if she was left sitting. It goes away by itself after a while.
+   Closing it, or using the button, hides it on the next pages of the visit. A new visit or a reload brings it back,
+   but each visitor sees it at most TIP_MAX times a day.
    Visitors who prefer reduced motion get the coffee break by default.
 
    Setup: put this file next to theme.js, put mia-run.webp, mia-sit.webp and mia-train.webp in img/,
    and add  <script src="mia-runner.js" defer></script>  after theme.js on each page. */
 (function () {
-  var KEY = 'mia-coffee-break', TIP_KEY = 'mia-coffee-tip';
+  var KEY = 'mia-coffee-break', TIP_KEY = 'mia-coffee-tip', DAY_KEY = 'mia-tip-day';
   var ART = '?v=f102d56c';          /* change this whenever the pictures of her change */
   var RUN_FRAMES = 16, SIT_FRAMES = 48;
   var SPEED = 115;              /* px per second */
   var FIRST_DELAY = 1200;       /* ms after load */
+  var TIP_MAX = 2;              /* times a day a visitor sees the callout */
+  var SIT_TIP = 12000;          /* ms the callout stays when she is sitting */
   var GAP_MIN = 16000, GAP_MAX = 26000; /* ms between runs */
 
   var src = (document.currentScript && document.currentScript.src) || '';
@@ -61,7 +65,18 @@
 
   function saved(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function save(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  /* how often the callout was shown today, kept as "date|count" in the visitor's own time */
+  function today() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+  function tipsToday() { var v = (saved(DAY_KEY) || '').split('|'); return v[0] === today() ? +v[1] || 0 : 0; }
   function tipClosed() { try { return sessionStorage.getItem(TIP_KEY) === 'done'; } catch (e) { return false; } }
+  /* arriving from somewhere else, or reloading, starts fresh; moving between pages of the site does not */
+  function freshVisit() {
+    var n = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    if (n && n.type === 'reload') return true;
+    if (n && n.type === 'back_forward') return false;
+    return document.referrer.indexOf(location.origin + '/') !== 0;
+  }
+  function openTip() { try { sessionStorage.removeItem(TIP_KEY); } catch (e) {} }
   function closeTip() { try { sessionStorage.setItem(TIP_KEY, 'done'); } catch (e) {} }
 
   document.addEventListener('DOMContentLoaded', function () {
@@ -87,8 +102,9 @@
     /* the callout that points at the cup */
     var tip = document.createElement('div');
     tip.className = 'mia-tip';
-    tip.innerHTML = '<p><b>Want her to stop running?</b>Click the coffee cup and she\'ll take a break.</p><button type="button" aria-label="Close this tip">&times;</button>';
+    tip.innerHTML = '<p></p><button type="button" aria-label="Close this tip">&times;</button>';
     btn.insertAdjacentElement('afterend', tip);
+    if (freshVisit()) openTip();
     var tipDone = tipClosed();
     function aimTip() {
       var n = nav.getBoundingClientRect(), c = btn.getBoundingClientRect();
@@ -97,7 +113,11 @@
       tip.style.setProperty('--tip', (mid - right) + 'px');
     }
     function showTip() {
-      if (tipDone || !btn.offsetWidth) return;
+      if (tipDone || !btn.offsetWidth || tipsToday() >= TIP_MAX) return;
+      save(DAY_KEY, today() + '|' + (tipsToday() + 1));
+      tip.querySelector('p').innerHTML = sitting
+        ? '<b>Want her to run again?</b>Click the coffee cup and she\'ll get going.'
+        : '<b>Want her to stop running?</b>Click the coffee cup and she\'ll take a break.';
       aimTip(); tip.classList.add('on'); btn.classList.add('is-tipped');
     }
     /* keep it open while someone is reading it or has the focus on it */
@@ -160,6 +180,15 @@
         showTip();
       }, ms);
     }
+    /* she was left sitting: say how to get her going, once per visit */
+    function sitTip(ms) {
+      setTimeout(function () {
+        if (!sitting || tipDone) return;
+        if (document.hidden) { sitTip(3000); return; }
+        showTip(); closeTip();
+        setTimeout(function () { if (!tipDone) { tipDone = true; hideTip(); } }, SIT_TIP);
+      }, ms);
+    }
     /* the middle of the open space between the logo and the first control on the right */
     function freeSpot() {
       var nr = nav.getBoundingClientRect(), left = 0, right = nr.width;
@@ -197,6 +226,6 @@
     });
 
     label();
-    if (sitting) sit(); else schedule(FIRST_DELAY);
+    if (sitting) { sit(); sitTip(FIRST_DELAY); } else schedule(FIRST_DELAY);
   });
 })();
