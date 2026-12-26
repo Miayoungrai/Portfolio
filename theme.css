@@ -219,3 +219,18 @@ html[data-theme="light"] .sb-h { color: #818181; }
 html[data-theme="light"] .seg button.on { background: #1f66d1 !important; color: #fff !important; }
 .jb-step-desc, .proto-step-desc { color: #b5b0aa !important; }
 .mp-blk.dim { opacity: .9 !important; }
+
+/* Pictures and videos: no dragging, no long-press save menu on phones (see media-protect.js) */
+img, video { -webkit-user-drag: none; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+
+/* Big play button over a paused video. It covers the picture but leaves the video's own controls free. */
+.video-box { position: relative; max-width: 100%; min-width: 0; }
+.video-box video:not([hidden]) { display: block; }
+.video-play { position: absolute; left: 0; right: 0; top: 0; bottom: 80px; width: 100%; padding: 0; border: 0; background: none; -webkit-touch-callout: none; }
+.video-play[hidden] { display: none; }
+.video-play::before { content: ''; position: absolute; left: 50%; top: calc(50% + 40px); width: 76px; height: 76px; transform: translate(-50%, -50%); border-radius: 50%; background: rgba(10,10,10,.74); box-shadow: 0 0 0 2px rgba(255,255,255,.85), 0 6px 24px rgba(0,0,0,.45); transition: transform .2s; }
+.video-play::after { content: ''; position: absolute; left: calc(50% + 3px); top: calc(50% + 40px); transform: translate(-50%, -50%); border-style: solid; border-width: 14px 0 14px 22px; border-color: transparent transparent transparent #fff; }
+.video-play:hover::before { transform: translate(-50%, -50%) scale(1.08); }
+.video-play:focus-visible { outline: 3px solid #ff4d1c; outline-offset: -6px; border-radius: 10px; }
+@media (max-width: 640px) { .video-play::before { width: 60px; height: 60px; } }
+@media (prefers-reduced-motion: reduce) { .video-play::before { transition: none; } }
