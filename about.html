@@ -374,10 +374,11 @@
     .ab-photo { width: 220px; }
   }
 </style>
-<link rel="stylesheet" href="theme.css?v=c04de29e">
+<link rel="stylesheet" href="theme.css?v=1ee6979f">
 <link rel="stylesheet" href="flow.css?v=7d8e68a1">
 <link rel="stylesheet" href="case-gallery.css?v=634d2d59">
 <script src="theme.js?v=8a4d18b3"></script>
+<script src="media-protect.js?v=7d5e1cee"></script>
 <script src="mia-runner.js?v=e545fb0d" defer></script>
 <script src="flow.js?v=fe63b8f1" defer></script>
 </head>
@@ -560,11 +561,11 @@
   <p class="section-intro reveal">Grab some popcorn (or cake). Design talk on TV, and proof that a messy palette can still make a tidy tiger.</p>
   <div class="screens reveal">
     <figure class="screen wide">
-      <div class="screen-box"><video controls playsinline preload="none" poster="img/gallery/poster-design-center.jpg"><source src="media/design-center-segment.mp4" type="video/mp4">Your browser can't play this video.</video></div>
+      <div class="screen-box"><div class="video-box"><video controls playsinline preload="none" poster="img/gallery/poster-design-center.jpg"><source src="media/design-center-segment.mp4" type="video/mp4">Your browser can't play this video.</video><button type="button" class="video-play" aria-label="Play Cool vs. Warm, Live on TV"></button></div></div>
       <figcaption class="placard"><small>Feature presentation · TV segment</small><b>Cool vs. Warm, Live on TV</b><span>A Design Center segment on using cool and warm colors to set the mood of a space.</span></figcaption>
     </figure>
     <figure class="screen tall">
-      <div class="screen-box"><video controls playsinline muted loop preload="none" poster="img/gallery/poster-palette.jpg"><source src="media/palette-vs-art.mp4" type="video/mp4">Your browser can't play this video.</video></div>
+      <div class="screen-box"><div class="video-box"><video controls playsinline muted loop preload="none" poster="img/gallery/poster-palette.jpg"><source src="media/palette-vs-art.mp4" type="video/mp4">Your browser can't play this video.</video><button type="button" class="video-play" aria-label="Play The Palette vs. The Art"></button></div></div>
       <figcaption class="placard"><small>Short film · 8 seconds</small><b>The Palette vs. The Art</b><span>Spoiler: the palette is a mess. The tiger is not.</span></figcaption>
     </figure>
   </div>
@@ -645,7 +646,7 @@
   <div class="v-stage">
     <button type="button" class="v-nav v-prev" id="vPrev" aria-label="Previous piece"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
     <img id="vImg" src="" alt="">
-    <video id="vVid" controls playsinline preload="none" hidden></video>
+    <div class="video-box"><video id="vVid" controls playsinline preload="none" hidden></video><button type="button" class="video-play" aria-label="Play video" hidden></button></div>
     <button type="button" class="v-nav v-next" id="vNext" aria-label="Next piece"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
   <div class="v-cap">
